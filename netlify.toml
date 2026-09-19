@@ -1,0 +1,54 @@
+# ADA's Group — ada-s.com
+# Site statique, aucun build. Netlify publie la racine du repo telle quelle.
+
+[build]
+  publish = "."
+  command = ""
+
+# --- Redirections ---
+
+# Prise de rendez-vous. Lien unique, imprimable sur une carte de visite.
+# A remplacer par une page tunnel quand elle sera construite.
+[[redirects]]
+  from = "/rdv"
+  to = "https://bookings.cloud.microsoft/bookwithme/user/c5b29ecd9d694aa498afa74a64b1e0da@ada-s.com/meetingtype/gz1WuBI0xkG12f6QEdCmgw2"
+  status = 302
+  force = true
+
+[[redirects]]
+  from = "/rendez-vous"
+  to = "/rdv"
+  status = 301
+
+# Les sous-domaines gardent leurs sites dediés.
+[[redirects]]
+  from = "/experts"
+  to = "https://experts.ada-s.com"
+  status = 301
+[[redirects]]
+  from = "/first"
+  to = "https://first.ada-s.com"
+  status = 301
+[[redirects]]
+  from = "/boardpack"
+  to = "https://boardpack.ada-s.com"
+  status = 301
+[[redirects]]
+  from = "/next"
+  to = "https://next.ada-s.com"
+  status = 301
+
+# --- En-tetes ---
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    X-Frame-Options = "SAMEORIGIN"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Permissions-Policy = "geolocation=(), microphone=(), camera=()"
+
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
