@@ -35,7 +35,7 @@ body{
   color:var(--encre);
   font-family:var(--corps);
   font-size:16px;
-  line-height:1.5;
+  line-height:1.6;
   -webkit-font-smoothing:antialiased;
 }
 
@@ -146,22 +146,8 @@ a{ color:inherit; }
 /* ---------- Marque ---------- */
 
 .marque{ text-decoration:none; display:block; line-height:1; }
-.marque__mot{
-  font-family:var(--marque);
-  font-weight:500;
-  font-size:26px;
-  letter-spacing:.01em;
-}
-.marque__sous{
-  font-family:var(--corps);
-  font-weight:400;
-  font-size:9px;
-  letter-spacing:.42em;
-  text-transform:uppercase;
-  color:var(--acier-700);
-  margin-top:3px;
-  padding-left:2px;
-}
+.marque__img{ height:38px; width:auto; }
+.marque__img--pied{ height:56px; }
 
 /* ---------- Sections ---------- */
 
@@ -238,12 +224,11 @@ h1,h2,h3{
 
 /* ---------- QUI ? ---------- */
 
-.qui{ display:grid; grid-template-columns:240px 1fr; gap:48px; align-items:start; }
+.qui{ display:grid; grid-template-columns:280px 1fr; gap:56px; align-items:start; }
 
 .portrait{
-  border:1px solid var(--acier-200);
   border-radius:4px;
-  background:var(--blanc);
+  background:var(--acier-100);
   aspect-ratio:4/5;
   overflow:hidden;
   display:flex; align-items:center; justify-content:center;
@@ -257,7 +242,8 @@ h1,h2,h3{
 
 .qui h2{ font-size:28px; }
 .qui__role{ margin-top:10px; }
-.qui p{ color:var(--acier-700); max-width:62ch; }
+.qui p{ color:var(--acier-700); max-width:62ch; font-size:16px; }
+.qui h2{ letter-spacing:-.02em; }
 
 .vignettes{ display:grid; grid-template-columns:repeat(2,1fr); gap:16px; margin-top:40px; }
 .vignette{

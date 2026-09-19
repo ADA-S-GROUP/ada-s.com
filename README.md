@@ -21,7 +21,8 @@ netlify.toml             Redirections (dont /rdv) et en-têtes
 robots.txt               Autorise explicitement GPTBot, ClaudeBot, PerplexityBot
 sitemap.xml
 assets/css/style.css     Design system V0.1, fichier unique
-assets/img/              favicon.svg, amaury.jpg (à déposer)
+assets/img/              logo-adas-group.png, favicon-32/180.png, amaury.jpg
+                         amaury.png est la source du portrait, non utilisée par le site
 ```
 
 ## Publier un article
@@ -41,11 +42,12 @@ L'envoi automatique du PDF n'est pas branché : pour l'instant la ressource part
 
 ## Reste à faire
 
-- Déposer `assets/img/amaury.jpg` (portrait, cadrage vertical 4/5). Sans le fichier, la page affiche un bloc avec les initiales.
 - Fournir les URL LinkedIn, YouTube et Instagram. Elles sont en commentaire dans le pied de page, rien n'est inventé.
+- Ré-exporter le logo : dans `group_adas_com_logo_black.png`, l'encre touche le bord haut, donc les sommets du A, du D et du A sont coupés. Même défaut sur les fichiers first, next et experts.
+- Fournir un logo ADA's Board Pack. Il manque dans le dossier Design, c'est pour ça que les cartes portent le nom en texte et pas les quatre logos.
 - Page tunnel sur `/rdv` à la place de la redirection.
 - Analytics en V1.1.
-- Image Open Graph.
+- Image Open Graph dédiée. Pour l'instant le partage utilise le portrait.
 
 ## Design
 
