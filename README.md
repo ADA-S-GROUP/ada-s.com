@@ -11,7 +11,7 @@ Le blog est le second point d'entrée : quelqu'un arrive par un article depuis G
 ## Arborescence
 
 ```
-index.html               Accueil. 5 sections : Hook, Différenciants, Qui ?, Nos offres, CTA
+index.html               Accueil. 5 sections : Hook, Différenciants, Qui ?, Nos programmes, CTA
 blog/index.html          Liste des articles
 blog/modele-article.html Gabarit à copier pour chaque nouvel article (noindex)
 mentions-legales.html
