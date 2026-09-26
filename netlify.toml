@@ -11,7 +11,7 @@
 # A remplacer par une page tunnel quand elle sera construite.
 [[redirects]]
   from = "/rdv"
-  to = "https://bookings.cloud.microsoft/bookwithme/user/c5b29ecd9d694aa498afa74a64b1e0da@ada-s.com/meetingtype/gz1WuBI0xkG12f6QEdCmgw2"
+  to = "https://bookings.cloud.microsoft/bookwithme/user/c5b29ecd9d694aa498afa74a64b1e0da@ada-s.com/meetingtype/gz1WuBI0xkG12f6QEdCmgw2?anonymous&ismsaljsauthenabled&ep=mlink"
   status = 302
   force = true
 
