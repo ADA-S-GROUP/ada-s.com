@@ -21,7 +21,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700&family=Inter:wght@400;500&family=JetBrains+Mono:wght@500&family=Playfair+Display:wght@500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/css/style.css">
+<link rel="stylesheet" href="/assets/css/style.css?v=3">
 <script src="/assets/js/analytics.js" defer></script>
 
 <script type="application/ld+json">
@@ -269,7 +269,7 @@
       <textarea name="offre" rows="6" placeholder="Collez le texte de l&rsquo;annonce, ou son lien." required></textarea>
     </label>
     <button class="btn" type="submit">Envoyer mon offre</button>
-    <p class="form-offre__note">Votre email nous sert à vous répondre et à vous recontacter. Votre offre peut nous servir à affiner nos analyses.</p>
+    <p class="form-offre__note">Votre email nous sert à vous recontacter.</p>
   </form>
 </dialog>
 
@@ -281,7 +281,6 @@
   document.querySelectorAll('[data-ouvrir-offre]').forEach(function (b) { b.addEventListener('click', ouvrir); });
   m.querySelector('[data-fermer-offre]').addEventListener('click', function () { m.close(); });
   m.addEventListener('click', function (e) { if (e.target === m) m.close(); });
-  if (location.hash === '#analyser') ouvrir();
 })();
 </script>
 
