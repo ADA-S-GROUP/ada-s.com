@@ -20,7 +20,12 @@
   to = "/rdv"
   status = 301
 
-# Les sous-domaines gardent leurs sites dediés.
+# Board Pack vit sur ce site (board-pack.html). Les autres programmes gardent
+# leurs sous-domaines le temps de migrer.
+[[redirects]]
+  from = "/boardpack"
+  to = "/board-pack"
+  status = 301
 [[redirects]]
   from = "/experts"
   to = "https://experts.ada-s.com"
@@ -28,10 +33,6 @@
 [[redirects]]
   from = "/first"
   to = "https://first.ada-s.com"
-  status = 301
-[[redirects]]
-  from = "/boardpack"
-  to = "https://boardpack.ada-s.com"
   status = 301
 [[redirects]]
   from = "/next"

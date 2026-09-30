@@ -298,6 +298,35 @@ h1,h2,h3{
   border-color:var(--papier);
 }
 
+.cta p.cta__p{ margin-bottom:12px; }
+.cta p.cta__alt{ margin:24px auto 0; font-size:14px; color:var(--acier-400); }
+.cta__alt a{ color:var(--acier-200); }
+
+/* ---------- Page programme ---------- */
+
+.puce{
+  display:inline-flex; align-items:center; gap:10px;
+  margin:0 0 28px;
+  padding:8px 14px;
+  background:var(--blanc);
+  border:1px solid var(--acier-200);
+  border-radius:4px;
+  color:var(--acier-700);
+}
+.puce::before{ content:""; width:6px; height:6px; background:var(--encre); }
+
+.hero--programme h1{ max-width:18ch; }
+
+.pourqui{
+  margin-top:40px; padding-top:20px;
+  border-top:1px solid var(--acier-200);
+  display:grid; grid-template-columns:120px 1fr; gap:24px; align-items:baseline;
+  max-width:720px;
+}
+.pourqui p{ margin:0; color:var(--acier-700); }
+
+.vignettes--suite{ margin-top:16px; }
+
 /* ---------- Pied ---------- */
 
 .pied{ border-top:1px solid var(--acier-200); padding:56px 0 40px; }
@@ -418,6 +447,7 @@ h1,h2,h3{
   .section{ padding:64px 0; }
   .hero{ padding:72px 0 0; }
   .hero__graduee{ margin-top:64px; }
+  .pourqui{ grid-template-columns:1fr; gap:8px; }
   .nav{ gap:16px; }
   .nav a:not(.btn){ display:none; }
 }
