@@ -315,15 +315,15 @@ h1,h2,h3{
 }
 .puce::before{ content:""; width:6px; height:6px; background:var(--encre); }
 
-.hero--programme h1{ max-width:18ch; }
+.hero--programme h1{ font-size:clamp(36px,5.6vw,76px); max-width:none; }
 
-.pourqui{
-  margin-top:40px; padding-top:20px;
-  border-top:1px solid var(--acier-200);
-  display:grid; grid-template-columns:120px 1fr; gap:24px; align-items:baseline;
-  max-width:720px;
-}
-.pourqui p{ margin:0; color:var(--acier-700); }
+.section--serre{ padding:56px 0; }
+.section--serre .intro{ margin-bottom:0; }
+
+.programme .section__tag{ margin-bottom:28px; }
+.programme .bloc__num,
+.programme .vignette .mono{ margin-bottom:16px; }
+.programme .vignette h3{ margin-top:0; }
 
 .vignettes--suite{ margin-top:16px; }
 
@@ -447,7 +447,6 @@ h1,h2,h3{
   .section{ padding:64px 0; }
   .hero{ padding:72px 0 0; }
   .hero__graduee{ margin-top:64px; }
-  .pourqui{ grid-template-columns:1fr; gap:8px; }
   .nav{ gap:16px; }
   .nav a:not(.btn){ display:none; }
 }
