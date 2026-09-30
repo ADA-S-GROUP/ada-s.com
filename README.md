@@ -14,10 +14,12 @@ Le blog est le second point d'entrée : quelqu'un arrive par un article depuis G
 index.html               Accueil. 5 sections : Hook, Différenciants, Qui ?, Nos programmes, CTA
 board-pack.html          Page programme Board Pack, servie sur /board-pack (URL propres Netlify)
 first.html               Page programme First, servie sur /first
+next.html                Page programme Next, servie sur /next (formulaire d'analyse d'offre)
 blog/index.html          Liste des articles
 blog/modele-article.html Gabarit à copier pour chaque nouvel article (noindex)
 mentions-legales.html
-merci.html               Confirmation après envoi d'un formulaire
+merci.html               Confirmation après envoi d'un formulaire (ressource)
+merci-offre.html         Confirmation après envoi d'une offre d'emploi (Next)
 404.html
 netlify.toml             Redirections (dont /rdv) et en-têtes
 robots.txt               Autorise explicitement GPTBot, ClaudeBot, PerplexityBot
@@ -37,6 +39,8 @@ assets/img/              logo-adas-group.png, logo-adas-first.png, favicon-32/18
 6. Commit, push. Netlify déploie.
 
 ## Capture d'email
+
+Deux formulaires : `ressource-<slug>` (articles) et `analyse-offre` (page Next : email, offre collée, contexte facultatif). Les soumissions arrivent dans l'onglet Forms de Netlify. Pour être prévenu à chaque offre, ajouter une notification email sur le formulaire `analyse-offre` (Site configuration > Forms > Form notifications).
 
 Netlify Forms. Rien à installer : l'attribut `data-netlify="true"` suffit, Netlify détecte le formulaire au déploiement. Les soumissions arrivent dans l'onglet Forms du site. Le champ `societe` est un piège à robots, il doit rester invisible.
 
