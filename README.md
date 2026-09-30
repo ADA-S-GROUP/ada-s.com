@@ -13,6 +13,7 @@ Le blog est le second point d'entrée : quelqu'un arrive par un article depuis G
 ```
 index.html               Accueil. 5 sections : Hook, Différenciants, Qui ?, Nos programmes, CTA
 board-pack.html          Page programme Board Pack, servie sur /board-pack (URL propres Netlify)
+first.html               Page programme First, servie sur /first
 blog/index.html          Liste des articles
 blog/modele-article.html Gabarit à copier pour chaque nouvel article (noindex)
 mentions-legales.html
@@ -22,7 +23,7 @@ netlify.toml             Redirections (dont /rdv) et en-têtes
 robots.txt               Autorise explicitement GPTBot, ClaudeBot, PerplexityBot
 sitemap.xml
 assets/css/style.css     Design system V0.1, fichier unique
-assets/img/              logo-adas-group.png, favicon-32/180.png, amaury.jpg
+assets/img/              logo-adas-group.png, logo-adas-first.png, favicon-32/180.png, amaury.jpg
                          amaury.png est la source du portrait, non utilisée par le site
 ```
 
