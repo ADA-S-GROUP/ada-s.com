@@ -15,6 +15,8 @@ index.html               Accueil. 5 sections : Hook, Différenciants, Qui ?, Nos
 board-pack.html          Page programme Board Pack, servie sur /board-pack (URL propres Netlify)
 first.html               Page programme First, servie sur /first
 next.html                Page programme Next, servie sur /next (formulaire d'analyse d'offre)
+experts/index.html       Page Experts, servie sur /experts/ : une carte par outil (Attio actif, n8n en attente de certification)
+experts/attio.html       Page expert Attio, servie sur /experts/attio
 blog/index.html          Liste des articles
 blog/modele-article.html Gabarit à copier pour chaque nouvel article (noindex)
 mentions-legales.html
@@ -25,7 +27,8 @@ netlify.toml             Redirections (dont /rdv) et en-têtes
 robots.txt               Autorise explicitement GPTBot, ClaudeBot, PerplexityBot
 sitemap.xml
 assets/css/style.css     Design system V0.1, fichier unique
-assets/img/              logo-adas-group.png, logo-adas-first.png, favicon-32/180.png, amaury.jpg
+assets/img/              logo-adas-group.png, logo-adas-first.png, favicon-32/180.png, amaury.jpg,
+                         attio-logo.svg et attio-symbole.svg (kit presse Attio, page Experts)
                          amaury.png est la source du portrait, non utilisée par le site
 ```
 

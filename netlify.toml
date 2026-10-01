@@ -20,12 +20,7 @@
   to = "/rdv"
   status = 301
 
-# Board Pack, First et Next vivent sur ce site (board-pack.html, first.html, next.html), sans redirection.
-# Les autres programmes gardent leurs sous-domaines le temps de migrer.
-[[redirects]]
-  from = "/experts"
-  to = "https://experts.ada-s.com"
-  status = 301
+# Board Pack, First, Next et Experts vivent sur ce site (board-pack.html, first.html, next.html, experts/), sans redirection.
 
 # --- En-tetes ---
 

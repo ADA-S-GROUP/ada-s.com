@@ -141,7 +141,7 @@ a{ color:inherit; }
   color:var(--acier-700); text-decoration:none;
 }
 .nav a:hover{ color:var(--encre); }
-.nav .btn{ padding:10px 16px; }
+.nav .btn{ padding:10px 16px; color:var(--papier); }
 
 /* ---------- Marque ---------- */
 
@@ -568,3 +568,62 @@ h1,h2,h3{
 .cookies p{ margin:0; font-size:14px; line-height:1.5; color:var(--acier-700); flex:1 1 260px; }
 .cookies__actions{ display:flex; gap:8px; }
 .cookies .btn{ padding:10px 16px; cursor:pointer; }
+
+/* ---------- Pages Experts ---------- */
+
+.puce--logo::before{ display:none; }
+.puce__logo{ height:14px; width:auto; }
+
+.experts-cartes{ display:grid; grid-template-columns:repeat(2,1fr); gap:16px; }
+a.carte{ text-decoration:none; color:inherit; transition:border-color .15s ease; }
+a.carte:hover{ border-color:var(--encre); }
+.carte__tete{ display:flex; align-items:center; justify-content:space-between; gap:16px; flex-wrap:wrap; }
+.carte__logo{ height:34px; width:auto; }
+.carte__logo-texte{ font-family:var(--titre); font-weight:700; font-size:34px; line-height:34px; letter-spacing:-.03em; }
+.carte__lien{ margin-top:auto; padding-top:28px; font-family:var(--mono); font-size:12px; letter-spacing:.08em; text-transform:uppercase; }
+
+.etiquette{
+  display:inline-flex; align-items:center; gap:8px;
+  padding:6px 10px;
+  border:1px solid var(--encre);
+  border-radius:4px;
+  font-family:var(--mono); font-size:10px; font-weight:500;
+  letter-spacing:.12em; text-transform:uppercase;
+  color:var(--encre);
+}
+.etiquette::before{ content:""; width:6px; height:6px; background:var(--encre); }
+.etiquette--attente{ border-style:dashed; border-color:var(--acier-400); color:var(--acier-400); }
+.etiquette--attente::before{ background:transparent; border:1px solid var(--acier-400); }
+
+.carte--attente{ background:var(--papier); border-style:dashed; cursor:default; }
+.carte--attente .carte__logo-texte,
+.carte--attente h3{ color:var(--acier-400); }
+.carte--attente p{ color:var(--acier-400); }
+.carte--attente .carte__lien{ color:var(--acier-400); }
+
+.certif{
+  margin-top:16px;
+  background:var(--blanc);
+  border:1px solid var(--acier-200);
+  border-radius:4px;
+  padding:28px 32px;
+  display:grid; grid-template-columns:auto 1fr auto; gap:32px; align-items:center;
+}
+.certif__logo{ height:28px; width:auto; }
+.certif p{ margin:6px 0 0; color:var(--acier-700); font-size:15px; max-width:56ch; }
+.certif strong{ color:var(--encre); font-weight:500; }
+
+.chantiers{ display:grid; grid-template-columns:repeat(2,1fr); gap:16px; }
+.chantiers .vignette h3{ font-size:18px; line-height:1.2; }
+.chantiers .vignette p{ margin:10px 0 0; color:var(--acier-700); }
+
+.recit ul{ list-style:none; margin:20px 0 0; padding:0; max-width:64ch; }
+.recit li{ padding:10px 0; border-top:1px solid var(--acier-100); font-size:15px; color:var(--acier-700); }
+
+.barreau p.barreau__etape{ margin-top:20px; }
+.barreau__duree{ margin-top:20px; }
+
+@media (max-width:900px){
+  .experts-cartes,.chantiers{ grid-template-columns:1fr; }
+  .certif{ grid-template-columns:1fr; gap:16px; padding:24px; }
+}
