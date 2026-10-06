@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>Attribut, liste ou objet custom dans Attio : comment choisir ? — ADA's Group</title>
+<meta name="description" content="Vous lancez Attio ? Trois questions fermées pour savoir si une information va dans un attribut, une liste ou un objet custom, avec un exemple complet.">
+<link rel="canonical" href="https://ada-s.com/blog/comment-arbitrer-entre-liste-attribut-objet-dans-attio.html">
+
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://ada-s.com/blog/comment-arbitrer-entre-liste-attribut-objet-dans-attio.html">
+<meta property="og:site_name" content="ADA's Group">
+<meta property="og:title" content="Attribut, liste ou objet custom dans Attio : comment choisir ?">
+<meta property="og:description" content="Vous lancez Attio ? Trois questions fermées pour savoir si une information va dans un attribut, une liste ou un objet custom, avec un exemple complet.">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:image" content="https://ada-s.com/assets/img/amaury.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="article:published_time" content="2026-10-06">
+<meta property="article:author" content="Amaury Amal">
+
+<link rel="icon" href="/assets/img/favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="/assets/img/favicon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700&family=Inter:wght@400;500&family=JetBrains+Mono:wght@500&family=Playfair+Display:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/style.css?v=4">
+<script src="/assets/js/analytics.js" defer></script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "Attribut, liste ou objet custom dans Attio : comment choisir ?",
+      "description": "Vous lancez Attio ? Trois questions fermées pour savoir si une information va dans un attribut, une liste ou un objet custom, avec un exemple complet.",
+      "datePublished": "2026-10-06",
+      "dateModified": "2026-10-06",
+      "inLanguage": "fr-FR",
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://ada-s.com/blog/comment-arbitrer-entre-liste-attribut-objet-dans-attio.html"
+      },
+      "image": "https://ada-s.com/assets/img/amaury.jpg",
+      "articleSection": "Méthode",
+      "keywords": [
+        "Attio",
+        "objet custom Attio",
+        "liste Attio",
+        "attribut Attio",
+        "modèle de données CRM",
+        "Attio data model"
+      ],
+      "author": {
+        "@type": "Person",
+        "name": "Amaury Amal",
+        "jobTitle": "Ingénieur ops & automatisation IA",
+        "url": "https://ada-s.com/#qui",
+        "sameAs": [
+          "https://amauryamal.substack.com"
+        ]
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "ADA's Group",
+        "url": "https://ada-s.com/",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://ada-s.com/assets/img/logo-adas-group.png"
+        }
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Accueil",
+          "item": "https://ada-s.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://ada-s.com/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Attribut, liste ou objet custom dans Attio : comment choisir ?",
+          "item": "https://ada-s.com/blog/comment-arbitrer-entre-liste-attribut-objet-dans-attio.html"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Liste ou simple vue dans Attio ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Si vous voulez seulement voir un groupe de fiches (tous les comptes incomplets, par exemple), une vue filtrée suffit. Dès que vous voulez noter quelque chose sur ce groupe, comme le nombre de relances, passez à une liste. Et si de nouvelles fiches entrent dans ce groupe en permanence, un workflow peut les y ajouter automatiquement."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Quand éviter l'attribut à choix multiples ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Lorsque les options choisies sont amenées à changer, ou lorsque vous voulez caractériser un moment, par exemple pouvoir ajouter plusieurs fois le même élément. C'est souvent le signe qu'un objet manque."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Combien d'objets custom peut-on créer dans Attio ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Jusqu'à 3 sur Free, 5 sur Plus, 12 sur Pro, sans limite sur Enterprise, personnes et entreprises comprises (octobre 2026). D'où l'intérêt de réserver les objets aux choses qui existent vraiment par elles-mêmes."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Faut-il suivre ses appels dans des notes ou dans un objet ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Une note se lit, elle ne se compte pas. Dès que vous voulez mesurer vos appels, il vous faut un objet."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Quand une interaction mérite-t-elle son propre objet ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Quand vous voulez la décrire : sa date, sa durée, ses conditions, son issue."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+
+<header class="entete">
+  <div class="wrap entete__in">
+    <a class="marque" href="/">
+      <img class="marque__img" src="/assets/img/logo-adas-group.png" alt="ADA&rsquo;S Group" width="506" height="240">
+    </a>
+    <nav class="nav">
+      <a href="/#programmes">Nos programmes</a>
+      <a href="/#qui">Qui&nbsp;?</a>
+      <a href="/blog/">Blog</a>
+      <a class="btn" href="/rdv">Prendre RDV</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap" style="padding-top:72px;padding-bottom:96px">
+  <article class="article">
+
+    <div class="article__meta mono">
+      <span><a href="/blog/" style="text-decoration:none">&larr; Blog</a></span>
+      <span><time datetime="2026-10-06">6 octobre 2026</time></span>
+      <span>Méthode</span>
+      <span>7 min</span>
+    </div>
+
+    <h1>Attribut, liste ou objet custom dans Attio : comment choisir ?</h1>
+    <p class="article__chapo">Une même information peut se ranger à trois endroits dans Attio. Trois questions fermées, dans l'ordre, suffisent à choisir le bon.</p>
+
+    <div class="article__corps">
+      <p>Attio est un CRM dont vous construisez vous-même le modèle de données. Vous partez de deux objets standards, les personnes et les entreprises, vous en ajoutez d'autres, et chaque fiche (un « record ») est décrite par des attributs. À côté, les listes regroupent des fiches autour d'un processus précis : un recrutement, une campagne, un lancement.</p>
+      <p>Résultat : une même information peut se ranger à trois endroits. Dans un attribut sur la fiche, dans une liste, ou dans un objet custom. Et l'arbitrage n'est pas théorique, parce que les objets custom sont comptés : jusqu'à 3 sur le plan Free, 5 sur Plus, 12 sur Pro, illimités sur Enterprise, personnes et entreprises comprises.</p>
+
+      <h2>La réponse courte</h2>
+      <p>Si l'information ne sert que le temps d'une opération, elle va dans une liste. Si elle décrit la fiche avec un nombre fini de valeurs possibles, c'est un attribut. Sinon, c'est une chose à part entière, qui mérite son propre objet relié à la fiche, et un objet intermédiaire dès que vous voulez décrire ce lien lui-même.</p>
+
+      <h2>Attribut, relation, objet, liste : de quoi parle-t-on ?</h2>
+      <p>Prenons une voiture.</p>
+      <p><strong>Un attribut est une propriété.</strong> La voiture est rouge. Elle a quatre pneus de telle marque. Elle est en leasing ou achetée. Ces informations n'existent pas sans la voiture, et leurs valeurs possibles se connaissent à l'avance.</p>
+      <p><strong>Une relation relie deux objets.</strong> La voiture appartient à une personne. La personne existe sans la voiture, la voiture sans la personne : on ne range pas l'une dans un attribut de l'autre, on les relie.</p>
+      <p><strong>Un objet intermédiaire décrit ce qui se passe entre deux objets.</strong> Entre une voiture et un lieu, il y a un trajet : la part de route et de piste, le temps estimé, l'heure d'arrivée. Ces informations n'appartiennent ni à la voiture, ni au lieu. Elles appartiennent au trajet, qui devient un objet à part entière.</p>
+      <p><strong>Une liste sert à mener une opération.</strong> La révision annuelle de la flotte : quelles voitures sont passées au garage, lesquelles restent, combien de relances. Une fois la révision faite, ce suivi n'a plus d'intérêt. Selon l'aide d'Attio, une liste sert justement à suivre des attributs qui ne concernent qu'un groupe précis de fiches, sans toucher aux fiches elles-mêmes.</p>
+
+      <h2>Comment trancher en trois questions ?</h2>
+      <p>Prenez l'information à ranger et répondez par oui ou par non, dans l'ordre.</p>
+      <p><strong>1. Cette information ne sert-elle que le temps d'une opération ou d'une tâche précise ?</strong><br>Oui : une liste, avec ses propres attributs. Non : question 2.</p>
+      <p><strong>2. Ses valeurs possibles sont-elles connues à l'avance et en nombre fini ?</strong><br>Oui : un attribut sur la fiche (un type de compte, une source d'acquisition). Non : ce que vous décrivez est une chose à part entière. Elle a son objet, relié à votre fiche. Question 3.</p>
+      <p><strong>3. Avez-vous besoin de décrire le lien lui-même : quand, combien, avec quoi, s'il a abouti ?</strong><br>Non : une simple relation entre les deux objets suffit. Oui : créez un objet intermédiaire qui porte ces informations.</p>
+      <blockquote>Si vous sentez que vous allez ajouter des options à un champ au fil du temps, ce champ n'est pas un attribut.</blockquote>
+
+      <h2>Un exemple complet : une marque de vêtements qui lance un produit</h2>
+      <p>Une marque de vêtements vend en ligne et lance un nouveau sweat. Voici ce qu'elle veut suivre dans Attio, passé au crible des trois questions.</p>
+      <p><strong>Le type de compte (particulier ou professionnel).</strong> Il ne dépend d'aucune opération, et il n'a que deux valeurs. Attribut.</p>
+      <p><strong>La source d'acquisition.</strong> Même raisonnement : un nombre fini de canaux. Attribut.</p>
+      <p><strong>Ce que chaque client a acheté.</strong> La tentation est forte : un attribut à choix multiples, une option par produit, qu'on coche à chaque achat. C'est l'erreur classique. Les clients achètent par paniers, le catalogue change à chaque saison, et le champ s'édite en permanence. Question 2 : non, les valeurs ne sont pas finies. Le produit est une chose à part entière : il lui faut son objet, relié aux personnes. Et la relation va dans les deux sens, puisqu'une personne achète plusieurs produits et qu'un produit est acheté par plusieurs personnes.</p>
+      <p><strong>Le détail de chaque achat.</strong> La marque veut savoir à quelle date le sweat a été acheté, avec quoi dans le même panier, et qui l'a ajouté au panier sans aller au bout. Question 3 : oui, on veut décrire le lien. Ces informations n'appartiennent ni à la personne ni au produit : il faut un objet intermédiaire, la commande, qui relie les deux.</p>
+      <p><strong>Le suivi du lancement.</strong> Pendant quelques semaines, l'équipe relance une sélection de clients : contacté, intéressé, précommande passée, pas intéressé. Question 1 : oui, ce statut ne sert que le temps du lancement. Une liste « Lancement sweat », avec son propre statut. Quand le lancement est terminé, ce qui compte (qui a acheté) vit déjà dans les commandes.</p>
+
+      <h2>Où se trompe-t-on le plus souvent ?</h2>
+      <p>En voulant une seule liste pour toutes les opérations. Nous l'avons rencontré chez un client qui mène des opérations commerciales successives : une seule liste suivait tous les clients, avec un seul statut. À chaque nouvelle opération, l'équipe ajoutait ses étapes au statut : pitché, proposé, rendez-vous pris pour la première, puis les mêmes étapes pour la suivante. Le champ est vite devenu immense et illisible.</p>
+      <p>La tentation suivante aurait été pire : un attribut par opération sur la fiche personne, à recréer chaque fois. La fiche se serait remplie de champs morts.</p>
+      <p>La bonne réponse découle de la question 1 : une liste par opération. Chacune porte son propre cycle de vie et les informations qui n'ont de sens que pour elle (qui a ouvert la présentation, combien de temps, qui est venu au live). La fiche personne ne garde que ce qui reste vrai après.</p>
+
+      <h2>Questions fréquentes</h2>
+      <h3>Liste ou simple vue dans Attio ?</h3>
+      <p>Si vous voulez seulement voir un groupe de fiches (tous les comptes incomplets, par exemple), une vue filtrée suffit. Dès que vous voulez noter quelque chose sur ce groupe, comme le nombre de relances, passez à une liste. Et si de nouvelles fiches entrent dans ce groupe en permanence, un workflow peut les y ajouter automatiquement.</p>
+      <h3>Quand éviter l'attribut à choix multiples ?</h3>
+      <p>Lorsque les options choisies sont amenées à changer, ou lorsque vous voulez caractériser un moment, par exemple pouvoir ajouter plusieurs fois le même élément. C'est souvent le signe qu'un objet manque.</p>
+      <h3>Combien d'objets custom peut-on créer dans Attio ?</h3>
+      <p>Jusqu'à 3 sur Free, 5 sur Plus, 12 sur Pro, sans limite sur Enterprise, personnes et entreprises comprises (octobre 2026). D'où l'intérêt de réserver les objets aux choses qui existent vraiment par elles-mêmes.</p>
+      <h3>Faut-il suivre ses appels dans des notes ou dans un objet ?</h3>
+      <p>Une note se lit, elle ne se compte pas. Dès que vous voulez mesurer vos appels, il vous faut un objet.</p>
+      <h3>Quand une interaction mérite-t-elle son propre objet ?</h3>
+      <p>Quand vous voulez la décrire : sa date, sa durée, ses conditions, son issue.</p>
+    </div>
+
+    <div class="fin-article">
+      <div>
+        <div class="mono">La suite</div>
+        <p>Vous construisez votre modèle de données dans Attio et vous hésitez sur un cas précis ? C'est exactement le travail du programme <a href="/experts/attio">ADA&rsquo;s Experts</a>. On en parle en 30 minutes.</p>
+      </div>
+      <a class="btn" href="/rdv">Réserver l&rsquo;appel &rarr;</a>
+    </div>
+
+  </article>
+</main>
+
+<footer class="pied">
+  <div class="wrap">
+    <div class="pied__grille">
+      <div>
+        <a class="marque" href="/">
+          <img class="marque__img marque__img--pied" src="/assets/img/logo-adas-group.png" alt="ADA&rsquo;S Group" width="506" height="240">
+        </a>
+        <p class="mono" style="margin-top:20px">Cabinet d&rsquo;architecture opérationnelle</p>
+      </div>
+      <div>
+        <h4>Nous joindre</h4>
+        <ul>
+          <li><a href="/rdv">Prendre RDV</a></li>
+          <li><a href="mailto:amaury.amal@ada-s.com">amaury.amal@ada-s.com</a></li>
+          <li><a href="tel:+33679341331">+33 6 79 34 13 31</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Me suivre</h4>
+        <ul>
+          <li><a href="https://amauryamal.substack.com" target="_blank" rel="noopener">Substack</a></li>
+          <li><a href="https://forceclub.app" target="_blank" rel="noopener">Force Club</a></li>
+          <li><a href="/blog/">Blog</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="pied__bas mono">
+      <span>ADA&rsquo;S Group &middot; SASU &middot; Les Rousses</span>
+      <span><a href="/mentions-legales.html">Mentions légales</a></span>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
