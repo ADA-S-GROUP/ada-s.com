@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>Tableur, CRM, base SQL : comment faire grandir la donnée de votre entreprise ? — ADA's Group</title>
+<meta name="description" content="Tableurs, CRM, outils métiers, bac à sable, base SQL : les cinq étapes de maturité de la donnée d'une PME, et comment savoir laquelle franchir.">
+<link rel="canonical" href="https://ada-s.com/blog/faire-grandir-donnee-entreprise-tableur-crm-base-sql.html">
+
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://ada-s.com/blog/faire-grandir-donnee-entreprise-tableur-crm-base-sql.html">
+<meta property="og:site_name" content="ADA's Group">
+<meta property="og:title" content="Tableur, CRM, base SQL : comment faire grandir la donnée de votre entreprise ?">
+<meta property="og:description" content="Tableurs, CRM, outils métiers, bac à sable, base SQL : les cinq étapes de maturité de la donnée d'une PME, et comment savoir laquelle franchir.">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:image" content="https://ada-s.com/assets/img/amaury.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="article:published_time" content="2026-10-08">
+<meta property="article:author" content="Amaury Amal">
+
+<link rel="icon" href="/assets/img/favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="/assets/img/favicon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700&family=Inter:wght@400;500&family=JetBrains+Mono:wght@500&family=Playfair+Display:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/style.css?v=4">
+<script src="/assets/js/analytics.js" defer></script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "Tableur, CRM, base SQL : comment faire grandir la donnée de votre entreprise ?",
+      "description": "Tableurs, CRM, outils métiers, bac à sable, base SQL : les cinq étapes de maturité de la donnée d'une PME, et comment savoir laquelle franchir.",
+      "datePublished": "2026-10-08",
+      "dateModified": "2026-10-08",
+      "inLanguage": "fr-FR",
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://ada-s.com/blog/faire-grandir-donnee-entreprise-tableur-crm-base-sql.html"
+      },
+      "image": "https://ada-s.com/assets/img/amaury.jpg",
+      "articleSection": "Méthode",
+      "keywords": [
+        "tableur ou base de données",
+        "base SQL PME",
+        "source de vérité",
+        "CRM",
+        "tableau de bord PME",
+        "maturité de la donnée"
+      ],
+      "author": {
+        "@type": "Person",
+        "name": "Amaury Amal",
+        "jobTitle": "Ingénieur ops & automatisation IA",
+        "url": "https://ada-s.com/#qui",
+        "sameAs": [
+          "https://amauryamal.substack.com"
+        ]
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "ADA's Group",
+        "url": "https://ada-s.com/",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://ada-s.com/assets/img/logo-adas-group.png"
+        }
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Accueil",
+          "item": "https://ada-s.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://ada-s.com/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Tableur, CRM, base SQL : comment faire grandir la donnée de votre entreprise ?",
+          "item": "https://ada-s.com/blog/faire-grandir-donnee-entreprise-tableur-crm-base-sql.html"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Faut-il forcément passer par un tableur avant la base SQL ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Non. Si vous savez déjà quels indicateurs suivre et comment relier vos sources, vous pouvez construire la base SQL directement. Le bac à sable sert à trouver ces réponses quand vous ne les avez pas encore."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Pourquoi remplacer les feuilles entières plutôt que synchroniser les seuls changements ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Pour ne transférer que les changements, il faut une date de modification sur laquelle filtrer. Une mise à jour ligne à ligne (« insert or update ») ne détecte pas non plus les fiches supprimées, qui restent alors dans la feuille. Au stade du bac à sable, remplacer la feuille entière reste la solution la plus simple, et la seule qui ne puisse pas se désynchroniser. Avec une base SQL, on passe à une synchronisation par événements."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Que devient une fiche supprimée du CRM dans la base SQL ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Elle reste dans la base, marquée comme supprimée. Vous gardez ainsi l'historique, et une fiche effacée par erreur se retrouve facilement."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Un CRM peut-il remplacer un logiciel de stock ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Au démarrage, il peut faire illusion. Mais il atteint vite ses limites, et un logiciel dédié fait mieux le travail. Le CRM reste la référence sur la relation client."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Comment bien structurer ses données dans Attio ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "En choisissant, pour chaque information, entre un attribut, une liste et un objet custom. Nous détaillons ce choix dans l'article « Attribut, liste ou objet custom dans Attio : comment choisir ? »."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+
+<header class="entete">
+  <div class="wrap entete__in">
+    <a class="marque" href="/">
+      <img class="marque__img" src="/assets/img/logo-adas-group.png" alt="ADA&rsquo;S Group" width="506" height="240">
+    </a>
+    <nav class="nav">
+      <a href="/#programmes">Nos programmes</a>
+      <a href="/#qui">Qui&nbsp;?</a>
+      <a href="/blog/">Blog</a>
+      <a class="btn" href="/rdv">Prendre RDV</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap" style="padding-top:72px;padding-bottom:96px">
+  <article class="article">
+
+    <div class="article__meta mono">
+      <span><a href="/blog/" style="text-decoration:none">&larr; Blog</a></span>
+      <span>Mis à jour le <time datetime="2026-10-08">8 octobre 2026</time></span>
+      <span>Méthode</span>
+      <span>7 min</span>
+    </div>
+
+    <h1>Tableur, CRM, base SQL : comment faire grandir la donnée de votre entreprise ?</h1>
+    <p class="article__chapo">Tableurs, CRM, outils métiers, bac à sable, base SQL : les cinq étapes de maturité de la donnée d'une PME, et comment savoir laquelle franchir.</p>
+
+    <div class="article__corps">
+      <p>Pour piloter une entreprise, il faut des chiffres fiables. Or, dans la plupart des PME, ils sont dispersés : les ventes dans un tableur, les clients dans un CRM, le stock ou la production dans un logiciel métier. Chaque outil a ses propres tableaux de bord, aucun n'offre de vue d'ensemble, et chaque réunion de direction commence par la même question : quel est le bon chiffre ?</p>
+      <p><strong>La donnée d'une entreprise grandit par étapes : des tableurs au démarrage, un CRM dès que le suivi client l'exige, des outils métiers quand l'activité le demande, puis une base SQL qui rassemble tout et devient la source de vérité.</strong> Avant de construire cette base, un tableur peut servir de bac à sable pour tester vos indicateurs. Aucune étape n'est obligatoire : chacune répond à un besoin réel, jamais à une anticipation.</p>
+
+      <h2>Pourquoi ne pas tout construire dès le départ ?</h2>
+      <p>Un logiciel adopté trop tôt fige des process qui n'existent pas encore. Le bon moment pour adopter un outil, c'est quand le précédent ne suffit plus.</p>
+      <p>Surtout, aucun outil n'est la source de vérité de toute l'entreprise. Un CRM comme Attio peut devenir la référence sur vos clients. On peut l'étirer pour suivre un stock ou une production, mais il atteint vite ses limites, et des logiciels dédiés font ce travail bien mieux que lui. À terme, la seule source de vérité possible est celle qui rassemble les données de tous vos outils.</p>
+
+      <h2>Quelles sont les cinq étapes ?</h2>
+      <h3>Étape 1 : les tableurs, exploités à fond</h3>
+      <p>Excel avec Power Query, Google Sheets, Airtable : au démarrage, ces outils suffisent largement. En B2B, avec peu de clients, un simple outil de prise de notes peut même tenir quelques mois. L'enjeu de cette étape est d'avancer vite, et de découvrir à l'usage ce dont vous avez réellement besoin.</p>
+      <h3>Étape 2 : le CRM, premier logiciel à adopter</h3>
+      <p>Si vous ne deviez en adopter qu'un, ce serait celui-là. Sans CRM, le suivi des clients, des échanges et des relances finit par échapper à tout le monde. Le CRM devient la référence sur la relation client, et sur ce périmètre uniquement.</p>
+      <h3>Étape 3 : les outils métiers</h3>
+      <p>Viennent ensuite les logiciels propres à votre activité : gestion d'entrepôt (WMS), plateforme client, outil de production. Chacun apporte ses tableaux de bord, et le pilotage commence à se fragmenter. Pour suivre l'activité, il faut ouvrir trois outils, et les questions qui croisent leurs données restent sans réponse.</p>
+      <h3>Étape 4 : un tableur comme bac à sable</h3>
+      <p>Avant de construire une base, mieux vaut expérimenter. Les données du CRM et des autres outils sont exportées automatiquement vers un tableur (Excel, Google Sheets ou Airtable), par exemple avec des workflows n8n qui remplacent chaque feuille à chaque mise à jour. Sur ces feuilles, vous construisez les premières versions de vos tableaux de bord et vous tranchez trois questions : quels indicateurs suivre, quelles données y faire entrer, et comment relier vos sources entre elles.</p>
+      <p>Cette méthode a une limite. Plus le volume augmente, plus il devient lourd de réécrire chaque feuille en entier. C'est le signal qu'il est temps de passer à l'étape suivante.</p>
+      <h3>Étape 5 : une base SQL comme source de vérité</h3>
+      <p>La base SQL rassemble les données de la plateforme client, du CRM, du WMS et de vos autres outils. Vos tableaux de bord et l'intranet de l'équipe s'appuient sur elle. Ils se déploient sur un hébergeur comme Railway, Vercel ou Netlify, et un assistant IA comme Claude en écrit le code. Pour la base elle-même, un hébergeur français vous permet de garder vos données en France et simplifie la conformité au RGPD.</p>
+      <p>La synchronisation change aussi de logique. Plutôt que de tout recharger, chaque modification faite dans le CRM est envoyée à la base au moment où elle se produit : Attio, par exemple, déclenche un événement à chaque mise à jour et à chaque suppression d'une fiche. Une fiche supprimée dans le CRM n'est pas effacée de la base. Elle y est marquée comme supprimée, ce qui conserve l'historique et sert de sauvegarde.</p>
+      <p>Si vous avez pris le temps de l'étape 4, vous connaissez déjà vos tables, vos colonnes et vos jointures. Un agent IA peut alors construire la base en très peu de temps.</p>
+
+      <h2>Comment savoir quelle étape franchir ?</h2>
+      <p>Cinq questions, dans l'ordre.</p>
+      <p><strong>1. Vos tableurs suffisent-ils encore pour suivre vos clients, vos échanges et vos relances ?</strong><br>Oui : restez à l'étape 1. Non : adoptez un CRM.</p>
+      <p><strong>2. Une partie de votre activité (stock, production, plateforme client) dépasse-t-elle ce que votre CRM sait gérer ?</strong><br>Non : exploitez pleinement votre CRM. Oui : question 3.</p>
+      <p><strong>3. Cette partie se gère-t-elle encore simplement sans outil dédié ?</strong><br>Oui : restez sur votre CRM, sans outil supplémentaire. Non : adoptez l'outil métier adapté.</p>
+      <p><strong>4. Avez-vous besoin de croiser les données de plusieurs outils, ou de réunir vos tableaux de bord au même endroit pour piloter ?</strong><br>Non : les tableaux de bord de chaque outil suffisent. Oui : question 5.</p>
+      <p><strong>5. Savez-vous déjà précisément quels indicateurs suivre, quelles données y faire entrer et comment relier vos sources ?</strong><br>Non : passez par un tableur bac à sable. Oui : construisez directement la base SQL.</p>
+      <p>Une nuance sur la question 4. Réunir des tableaux de bord dispersés apporte un vrai confort, mais ce confort seul ne justifie pas toujours une transformation complète. Le besoin de croiser les données, lui, la justifie.</p>
+
+      <h2>Qu'avons-nous construit pour l'un de nos clients ?</h2>
+      <p>L'un de nos clients est une fintech. Son CRM, Attio, reçoit les données de sa plateforme, de ses webinaires, de son outil d'appels et, de façon plus manuelle, de ses événements. Pour chaque personne, l'équipe voit ses différents comptes sur la plateforme (à titre personnel ou via une société), ses investissements, les webinaires auxquels elle a assisté et le temps passé sur les présentations de chaque opération. Elle voit aussi jusqu'où la personne est allée : présentation faite, intérêt exprimé, signature restée sans suite, rendez-vous pris ou non.</p>
+      <p>Ces données alimentent une base SQL, elle-même reliée à un intranet. On s'y connecte avec son compte Google, et seulement avec une adresse au nom de domaine de l'entreprise. Les tableaux de bord exécutent directement des requêtes SQL : l'intranet n'effectue aucun calcul, ce qui le rend très léger. L'équipe peut aussi y saisir de l'information, par exemple marquer une tâche comme faite. Et chaque alerte, comme une erreur de paiement, renvoie d'un clic vers la bonne fiche ou la bonne vue du CRM, où l'équipe vérifie la donnée puis agit.</p>
+
+      <h2>Questions fréquentes</h2>
+      <h3>Faut-il forcément passer par un tableur avant la base SQL ?</h3>
+      <p>Non. Si vous savez déjà quels indicateurs suivre et comment relier vos sources, vous pouvez construire la base SQL directement. Le bac à sable sert à trouver ces réponses quand vous ne les avez pas encore.</p>
+      <h3>Pourquoi remplacer les feuilles entières plutôt que synchroniser les seuls changements ?</h3>
+      <p>Pour ne transférer que les changements, il faut une date de modification sur laquelle filtrer. Une mise à jour ligne à ligne (« insert or update ») ne détecte pas non plus les fiches supprimées, qui restent alors dans la feuille. Au stade du bac à sable, remplacer la feuille entière reste la solution la plus simple, et la seule qui ne puisse pas se désynchroniser. Avec une base SQL, on passe à une synchronisation par événements.</p>
+      <h3>Que devient une fiche supprimée du CRM dans la base SQL ?</h3>
+      <p>Elle reste dans la base, marquée comme supprimée. Vous gardez ainsi l'historique, et une fiche effacée par erreur se retrouve facilement.</p>
+      <h3>Un CRM peut-il remplacer un logiciel de stock ?</h3>
+      <p>Au démarrage, il peut faire illusion. Mais il atteint vite ses limites, et un logiciel dédié fait mieux le travail. Le CRM reste la référence sur la relation client.</p>
+      <h3>Comment bien structurer ses données dans Attio ?</h3>
+      <p>En choisissant, pour chaque information, entre un attribut, une liste et un objet custom. Nous détaillons ce choix dans <a href="/blog/comment-arbitrer-entre-liste-attribut-objet-dans-attio.html">Attribut, liste ou objet custom dans Attio : comment choisir ?</a></p>
+    </div>
+
+    <div class="fin-article">
+      <div>
+        <div class="mono">Obtenez votre roadmap</div>
+        <p>À quelle étape en est votre entreprise, et laquelle franchir ensuite ? Décrivez-nous votre situation : votre secteur, les outils que vous utilisez, ce que vous suivez aujourd'hui et ce que vous aimeriez voir. Nous vous envoyons en retour une roadmap offerte : votre étape actuelle, la prochaine marche, les indicateurs à suivre en priorité et la stack adaptée.</p>
+        <p>Vous utilisez déjà Attio, depuis quelques semaines ou depuis des années ? Notre offre <a href="/experts/attio">ADA&rsquo;s Experts</a> vous aide à en tirer le meilleur.</p>
+      </div>
+      <a class="btn" href="/rdv">Obtenir ma roadmap &rarr;</a>
+    </div>
+
+  </article>
+</main>
+
+<footer class="pied">
+  <div class="wrap">
+    <div class="pied__grille">
+      <div>
+        <a class="marque" href="/">
+          <img class="marque__img marque__img--pied" src="/assets/img/logo-adas-group.png" alt="ADA&rsquo;S Group" width="506" height="240">
+        </a>
+        <p class="mono" style="margin-top:20px">Cabinet d&rsquo;architecture opérationnelle</p>
+      </div>
+      <div>
+        <h4>Nous joindre</h4>
+        <ul>
+          <li><a href="/rdv">Prendre RDV</a></li>
+          <li><a href="mailto:amaury.amal@ada-s.com">amaury.amal@ada-s.com</a></li>
+          <li><a href="tel:+33679341331">+33 6 79 34 13 31</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Me suivre</h4>
+        <ul>
+          <li><a href="https://amauryamal.substack.com" target="_blank" rel="noopener">Substack</a></li>
+          <li><a href="https://forceclub.app" target="_blank" rel="noopener">Force Club</a></li>
+          <li><a href="/blog/">Blog</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="pied__bas mono">
+      <span>ADA&rsquo;S Group &middot; SASU &middot; Les Rousses</span>
+      <span><a href="/mentions-legales.html">Mentions légales</a></span>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
