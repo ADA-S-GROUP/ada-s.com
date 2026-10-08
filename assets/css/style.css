@@ -506,6 +506,7 @@ h1,h2,h3{
 .form-offre__champ{ display:flex; flex-direction:column; gap:8px; width:100%; }
 .form-offre__champ span{ display:block; font-family:var(--corps); font-size:14px; font-weight:500; color:var(--encre); }
 .form-offre input,
+.form-offre select,
 .form-offre textarea{
   display:block;
   width:100%;
@@ -518,6 +519,7 @@ h1,h2,h3{
 }
 .form-offre textarea{ resize:vertical; min-height:160px; }
 .form-offre input:focus,
+.form-offre select:focus,
 .form-offre textarea:focus{ outline:none; border-color:var(--encre); background:var(--blanc); }
 .form-offre .btn{ align-self:center; margin-top:4px; cursor:pointer; }
 .form-offre__note{ margin:0; font-size:13px; line-height:1.5; color:var(--acier-400); text-align:center; }

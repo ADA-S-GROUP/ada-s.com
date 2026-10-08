@@ -32,8 +32,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700&family=Inter:wght@400;500&family=JetBrains+Mono:wght@500&family=Playfair+Display:wght@500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/css/style.css?v=4">
+<link rel="stylesheet" href="/assets/css/style.css?v=5">
 <script src="/assets/js/analytics.js" defer></script>
+<script src="/assets/js/lead-magnet.js?v=1" defer></script>
 
 <script type="application/ld+json">
 {
@@ -98,22 +99,16 @@
         <li>[[…]]</li>
       </ul>
 
-      <!-- ============ BLOC RESSOURCE (article "méthode" seulement) ============ -->
+      <!-- ============ BLOC RESSOURCE (article "méthode" seulement) ============
+           Le bouton ouvre la pop-up de /assets/js/lead-magnet.js (formulaire
+           "blog-ressource", notification par email Netlify). Garder le script
+           lead-magnet.js dans le <head>. Pour une demande sur mesure, utiliser
+           data-lead="roadmap" à la place. -->
       <div class="ressource coins">
         <div class="mono">Ressource à télécharger</div>
         <h3>[[Nom de la ressource]]</h3>
-        <p>[[Ce que contient le PDF, en une phrase.]] Laissez votre email, le fichier arrive tout de suite.</p>
-
-        <form name="ressource-[[slug]]" method="POST" data-netlify="true" netlify-honeypot="societe" action="/merci.html">
-          <input type="hidden" name="form-name" value="ressource-[[slug]]">
-          <input type="hidden" name="ressource" value="[[Nom de la ressource]]">
-          <p class="cachette"><label>Ne pas remplir : <input name="societe"></label></p>
-          <div class="champ">
-            <input type="email" name="email" placeholder="vous@entreprise.com" required aria-label="Votre email">
-            <button class="btn" type="submit">Recevoir le PDF</button>
-          </div>
-          <p class="consentement">Votre email sert à vous envoyer cette ressource et, si vous le souhaitez, les suivantes. Désinscription en un clic.</p>
-        </form>
+        <p>[[Ce que contient la ressource, en une phrase.]] Laissez votre email, nous vous l&rsquo;envoyons.</p>
+        <a class="btn" href="/rdv" data-lead="ressource" data-lead-ressource="[[Nom de la ressource]]" data-lead-titre="[[Nom de la ressource]]">Recevoir la ressource &rarr;</a>
       </div>
       <!-- ====================================================================== -->
 

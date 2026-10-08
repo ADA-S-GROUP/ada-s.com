@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Formulaires du blog — ADA's Group</title>
+<meta name="robots" content="noindex, nofollow">
+</head>
+<body>
+<!-- Page technique, jamais liée. Netlify ne détecte que les formulaires écrits en HTML
+     statique : la pop-up de /assets/js/lead-magnet.js est construite en JavaScript,
+     donc ses deux formulaires sont déclarés ici avec tous leurs champs.
+     Ajouter un champ dans le script = l'ajouter ici aussi, sinon Netlify l'ignore. -->
+
+<form name="blog-ressource" data-netlify="true" netlify-honeypot="societe" hidden>
+  <input name="societe">
+  <input type="email" name="email">
+  <input name="article">
+  <input name="ressource">
+</form>
+
+<form name="blog-roadmap" data-netlify="true" netlify-honeypot="societe" hidden>
+  <input name="societe">
+  <input type="email" name="email">
+  <input name="article">
+  <select name="role"><option>Dirigeant</option></select>
+  <input name="secteur">
+  <input name="taille">
+  <textarea name="outils"></textarea>
+  <textarea name="suivi"></textarea>
+  <textarea name="souhait"></textarea>
+  <textarea name="hesitation"></textarea>
+</form>
+</body>
+</html>
