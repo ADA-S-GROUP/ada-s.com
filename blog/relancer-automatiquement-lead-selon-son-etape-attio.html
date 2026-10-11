@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>Comment relancer automatiquement chaque lead selon son étape dans Attio ? — ADA's Group</title>
+<meta name="description" content="Un workflow par étape : trigger, delay, filter, puis cycle de vie et séquence. Relancez chaque lead Attio au bon moment, sans gâcher de crédits.">
+<link rel="canonical" href="https://ada-s.com/blog/relancer-automatiquement-lead-selon-son-etape-attio.html">
+
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://ada-s.com/blog/relancer-automatiquement-lead-selon-son-etape-attio.html">
+<meta property="og:site_name" content="ADA's Group">
+<meta property="og:title" content="Comment relancer automatiquement chaque lead selon son étape dans Attio ?">
+<meta property="og:description" content="Un workflow par étape : trigger, delay, filter, puis cycle de vie et séquence. Relancez chaque lead Attio au bon moment, sans gâcher de crédits.">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:image" content="https://ada-s.com/assets/img/amaury.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="article:published_time" content="2026-10-11">
+<meta property="article:author" content="Amaury Amal">
+
+<link rel="icon" href="/assets/img/favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="/assets/img/favicon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700&family=Inter:wght@400;500&family=JetBrains+Mono:wght@500&family=Playfair+Display:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/style.css?v=5">
+<script src="/assets/js/analytics.js" defer></script>
+<script src="/assets/js/lead-magnet.js?v=3" defer></script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "Comment relancer automatiquement chaque lead selon son étape dans Attio ?",
+      "description": "Un workflow par étape : trigger, delay, filter, puis cycle de vie et séquence. Relancez chaque lead Attio au bon moment, sans gâcher de crédits.",
+      "datePublished": "2026-10-11",
+      "dateModified": "2026-10-11",
+      "inLanguage": "fr-FR",
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://ada-s.com/blog/relancer-automatiquement-lead-selon-son-etape-attio.html"
+      },
+      "image": "https://ada-s.com/assets/img/amaury.jpg",
+      "articleSection": "Méthode",
+      "keywords": [
+        "Attio",
+        "workflow Attio",
+        "séquence Attio",
+        "cycle de vie client",
+        "nurturing Attio",
+        "crédits Attio"
+      ],
+      "author": {
+        "@type": "Person",
+        "name": "Amaury Amal",
+        "jobTitle": "Ingénieur ops & automatisation IA",
+        "url": "https://ada-s.com/#qui",
+        "sameAs": [
+          "https://amauryamal.substack.com"
+        ]
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "ADA's Group",
+        "url": "https://ada-s.com/",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://ada-s.com/assets/img/logo-adas-group.png"
+        }
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Accueil",
+          "item": "https://ada-s.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://ada-s.com/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Comment relancer automatiquement chaque lead selon son étape dans Attio ?",
+          "item": "https://ada-s.com/blog/relancer-automatiquement-lead-selon-son-etape-attio.html"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Le trigger Attribute value changed se déclenche-t-il à la création d'un record ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Oui, si l'attribut reçoit une valeur au moment de la création. C'est ce qui le rend préférable à Record updated, qui ne se déclenche pas dans ce cas."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Le delay et le filter consomment-ils des crédits dans Attio ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Pas dans le nouveau builder de workflows : un bloc ne consomme de crédit que s'il écrit une donnée, envoie ou reçoit quelque chose à l'extérieur, ou utilise l'IA. Dans les anciens workflows, le delay coûte un crédit."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Peut-on sortir un contact de toutes ses séquences Attio d'un coup ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Non. Le bloc Exit from sequence vise une séquence précise. Pour ne sortir le contact que de la bonne, placez un switch sur son étape actuelle, avant de mettre son cycle de vie à jour."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Un lead sort-il automatiquement d'une séquence quand il répond ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Oui, ce critère de sortie est toujours actif, à condition que la réponse arrive sur le fil d'emails de la séquence. La sortie quand il réserve un rendez-vous avec l'expéditeur existe aussi, mais il faut l'ajouter dans chaque séquence."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+
+<header class="entete">
+  <div class="wrap entete__in">
+    <a class="marque" href="/">
+      <img class="marque__img" src="/assets/img/logo-adas-group.png" alt="ADA&rsquo;S Group" width="506" height="240">
+    </a>
+    <nav class="nav">
+      <a href="/#programmes">Nos programmes</a>
+      <a href="/#qui">Qui&nbsp;?</a>
+      <a href="/blog/">Blog</a>
+      <a class="btn" href="/rdv">Prendre RDV</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap" style="padding-top:72px;padding-bottom:96px">
+  <article class="article">
+
+    <div class="article__meta mono">
+      <span><a href="/blog/" style="text-decoration:none">&larr; Blog</a></span>
+      <span><time datetime="2026-10-11">11 octobre 2026</time></span>
+      <span>Méthode</span>
+      <span>9 min</span>
+    </div>
+
+    <h1>Comment relancer automatiquement chaque lead selon son étape dans Attio&nbsp;?</h1>
+    <p class="article__chapo">Un workflow par étape du cycle de vie, qui change l'étape et inscrit le lead dans la bonne séquence. L'ordre des blocs fait tout : il empêche les retours en arrière et ne dépense un crédit que quand il se passe vraiment quelque chose.</p>
+
+    <div class="article__corps">
+      <p>Dans Attio, un workflow réagit à un changement sur une fiche, et une séquence envoie une suite d'emails à une personne. Relancer un lead selon son étape, c'est relier les deux : savoir où il en est, et lui envoyer le message qui le fait passer à l'étape suivante. Simple sur le papier. En pratique, les leads sautent des étapes, arrivent déjà avancés, déclenchent plusieurs workflows à la fois, et chaque bloc qui agit coûte un crédit.</p>
+
+      <h2>La réponse courte</h2>
+      <p>Construisez <strong>un workflow par étape du cycle de vie</strong>, et faites-lui tout faire : changer l'étape et inscrire le lead dans la séquence qui va avec. Chaque workflow suit le même ordre : un trigger <strong>Attribute value changed</strong> sur la donnée que votre équipe saisit, un <strong>delay</strong> (plus court pour les étapes les plus avancées), un <strong>filter</strong> qui vérifie l'étape actuelle et la nouvelle valeur, un <strong>switch</strong> qui sort le lead de sa séquence en cours, puis la mise à jour du cycle de vie et l'inscription dans la nouvelle séquence. Dans le nouveau builder d'Attio, delay, filter et switch ne consomment aucun crédit : un lead qui n'est pas concerné ne coûte rien.</p>
+
+      <h2>Quel est le prérequis avant de construire quoi que ce soit&nbsp;?</h2>
+      <p>Vous ne pouvez relancer par étape que si l'étape se lit dans vos données. Avant de toucher à un workflow, répondez précisément à une question : qu'est-ce qui fait qu'un lead est à telle étape plutôt qu'à telle autre&nbsp;?</p>
+      <p>Si aucun attribut ne porte cette réponse, il faut la trouver ou la connecter. Parfois c'est un travail de recherche dans vos outils, parfois une connexion technique entre votre plateforme et le CRM. Il n'existe pas de raccourci : une séquence branchée sur une étape mal définie envoie le bon message aux mauvaises personnes.</p>
+
+      <h2>Pourquoi le cycle de vie doit-il être écrit par le CRM, et pas par l'équipe&nbsp;?</h2>
+      <p>Parce que votre équipe a mieux à faire. Elle doit saisir la donnée que personne d'autre ne peut capturer : la date d'un rendez-vous, le résultat d'un appel, une case cochée. Pas un statut.</p>
+      <p>Fixez des règles claires, et laissez le CRM recouper ces informations pour attribuer l'étape lui-même. Vous y gagnez deux choses : un cycle de vie toujours juste, et la preuve que vous avez réellement compris comment vos leads avancent. Si une règle ne s'écrit pas, c'est que le process n'est pas encore clair.</p>
+      <blockquote>Le cycle de vie, c'est le CRM qui l'écrit. Jamais l'équipe.</blockquote>
+
+      <h2>Faut-il des workflows séparés pour le cycle de vie et pour les relances&nbsp;?</h2>
+      <p>Non. La tentation est grande de construire d'un côté les workflows qui tiennent le cycle de vie, et de l'autre ceux qui déclenchent les relances. Vous vous retrouvez alors avec deux systèmes qui observent les mêmes données et doivent rester d'accord entre eux.</p>
+      <p>Prenons un cycle de vie courant pour une plateforme en ligne : nouveau lead, lead qualifié, compte créé, profil rempli, en closing, client, repeater. Les relances suivent exactement ces étapes. Tant que le lead n'a pas de compte, on l'invite à en créer un. Une fois le compte créé, on l'aide à remplir son profil. Le workflow qui fait passer un lead à l'étape « compte créé » est donc le mieux placé pour l'inscrire dans la séquence « remplir son profil ». Un seul workflow par étape, et deux systèmes en moins à synchroniser.</p>
+      <p>Toutes les étapes n'ont pas besoin d'une séquence. Un client ou un repeater n'a pas forcément de relance : son workflow se contente de mettre à jour l'étape.</p>
+
+      <h2>Quel déclencheur utiliser&nbsp;?</h2>
+      <p><strong>Attribute value changed</strong>, sur l'attribut métier qui fait avancer le lead : la date de création du compte, la case « profil complété », la date de signature. Jamais sur le cycle de vie lui-même : c'est lui que le workflow s'apprête à écrire.</p>
+      <p>Ce trigger a une propriété décisive : il se déclenche aussi à la <strong>création</strong> du record, si l'attribut reçoit une valeur à ce moment-là. Un lead importé depuis votre plateforme, ou créé à la main, avec un compte déjà ouvert, est donc bien pris en charge. Le trigger Record updated, lui, ne se déclenche pas dans ce cas.</p>
+
+      <h2>Pourquoi ajouter un delay, et dans quel ordre&nbsp;?</h2>
+      <p>Parce que plusieurs workflows peuvent partir en même temps. Un lead créé directement à l'étape « profil rempli » porte déjà la date de création de compte et la case profil complété : les workflows de plusieurs étapes se déclenchent à la même seconde. S'ils s'exécutent dans le désordre, l'étape finale dépend du hasard.</p>
+      <p>La règle : <strong>un delay dans chaque workflow, plus court pour l'étape la plus avancée</strong>, un peu plus long pour l'étape précédente, et ainsi de suite jusqu'à la plus jeune. Le workflow de l'étape la plus avancée passe donc toujours en premier. Quand les autres arrivent, leur filter lit l'étape actuelle, constate qu'elle est déjà plus avancée que celle qu'ils voulaient écrire, et s'arrête là. On remonte ainsi la chaîne de la fin vers le début, sans qu'aucun workflow n'écrase le travail d'un autre.</p>
+      <p>Quelques secondes d'écart entre deux étapes suffisent. Deux secondes fonctionnent ; cinq secondes vous laissent plus de marge. Avec sept étapes, cela donne par exemple 5 secondes pour repeater, 10 pour client, 15 pour en closing, et ainsi de suite jusqu'à 35 pour nouveau lead. Un écart régulier a un autre avantage : le jour où une étape s'ajoute entre deux autres, elle trouve sa place sans que vous retouchiez tous les workflows. Et comme le cycle de vie tourne en arrière-plan, quelques secondes de plus ne gênent personne.</p>
+
+      <h2>Que doit vérifier le filter&nbsp;?</h2>
+      <p>Deux choses, pas une :</p>
+      <ol>
+        <li><strong>La nouvelle valeur</strong> répond-elle aux critères de cette étape&nbsp;?</li>
+        <li><strong>L'étape actuelle</strong> est-elle bien moins avancée que celle que le workflow s'apprête à écrire&nbsp;?</li>
+      </ol>
+      <p>C'est le second contrôle qui empêche les retours en arrière. Un trigger peut se déclencher plusieurs fois, et une même action vaut souvent pour deux étapes. L'action qui fait d'un prospect un client est aussi celle qui fait d'un client un repeater, un client qui revient. Sans contrôle de l'étape actuelle, chaque nouveau déclenchement fait retomber le repeater au rang de client. Un repeater est un repeater pour toujours.</p>
+      <p>Le filter porte aussi vos exclusions avant toute inscription dans une séquence :</p>
+      <ul>
+        <li><strong>Le lead est perdu.</strong> On ne relance pas.</li>
+        <li><strong>Il a demandé à ne plus recevoir de relances, tout en restant intéressé.</strong> Il n'est pas perdu pour autant, il ne veut simplement plus d'emails.</li>
+        <li><strong>Une date de rappel est fixée dans le futur.</strong> Le contacter avant cette date n'a aucun sens.</li>
+      </ul>
+
+      <h2>Combien de crédits ce système consomme-t-il&nbsp;?</h2>
+      <p>Dans le nouveau builder d'Attio, un bloc ne consomme de crédit que s'il écrit une donnée, envoie ou reçoit quelque chose à l'extérieur, ou utilise l'IA. Le trigger, le delay, le filter et le switch sont donc gratuits. Seuls les blocs qui agissent coûtent un crédit chacun : la sortie d'une séquence, la mise à jour du cycle de vie, l'inscription dans une séquence.</p>
+      <p>C'est ce qui rend l'ordre trigger, delay, filter si efficace. Un lead qui ne remplit pas les conditions s'arrête au filter et ne coûte rien. Les crédits ne partent que pour les leads qui changent réellement d'étape. Attention : dans les anciens workflows d'Attio, le delay coûte un crédit. Cette construction vaut pour le nouveau builder.</p>
+
+      <h2>Comment sortir le lead de la séquence précédente&nbsp;?</h2>
+      <p>C'est le point délicat. Le bloc <strong>Exit from sequence</strong> vise une séquence précise : il n'existe pas de bloc « sortir de toutes les séquences ». Et chaque sortie coûte un crédit. Enchaîner un bloc de sortie par séquence existante, au cas où, coûte cher pour rien.</p>
+      <p>La parade tient dans la structure elle-même. Puisque chaque étape a sa séquence, <strong>l'étape actuelle du lead vous dit dans quelle séquence il se trouve</strong>. Juste après le filter, et avant de mettre à jour le cycle de vie, placez un switch sur l'étape actuelle : une branche par étape qui possède une séquence, avec un seul bloc Exit from sequence au bout. Le lead ne sort que de la séquence où il est, pour un seul crédit, même s'il saute directement de « nouveau lead » à « profil rempli ».</p>
+      <p>Le workflow complet d'une étape :</p>
+      <ol>
+        <li><strong>Trigger</strong> Attribute value changed, sur l'attribut métier.</li>
+        <li><strong>Delay</strong>, selon le rang de l'étape.</li>
+        <li><strong>Filter</strong> : nouvelle valeur, étape actuelle, exclusions.</li>
+        <li><strong>Switch</strong> sur l'étape actuelle, puis <strong>Exit from sequence</strong> de la séquence correspondante.</li>
+        <li><strong>Update record</strong> : le cycle de vie prend la nouvelle étape.</li>
+        <li><strong>Enroll in sequence</strong> : la séquence de la nouvelle étape, si elle en a une.</li>
+      </ol>
+      <p>Deux sorties se font sans aucun workflow, grâce aux critères de sortie des séquences Attio : quand le lead répond à un email de la séquence (toujours actif), et quand il réserve un rendez-vous avec l'expéditeur (à ajouter dans chaque séquence). Pensez à ajouter le second : un lead qui a pris rendez-vous n'a plus besoin d'être relancé.</p>
+
+      <h2>Faut-il toujours se baser sur le cycle de vie&nbsp;?</h2>
+      <p>Par défaut, oui. Si l'information peut vivre dans le cycle de vie, mettez-la dans le cycle de vie. C'est d'ailleurs souvent la bonne réponse quand vous hésitez : détaillez un peu plus le cycle de vie, plutôt que de construire un système de relance à côté.</p>
+      <p>On descend à un attribut plus fin uniquement quand le message doit changer à l'intérieur d'une même étape. Une personne qui a commencé à remplir son profil ne doit pas recevoir le même rappel que celle qui ne l'a jamais ouvert : elles sont à la même étape, mais la relance n'est pas la même.</p>
+
+      <h2>Comment écrire la séquence elle-même&nbsp;?</h2>
+      <p>Aussi personnelle que possible, aussi générique que nécessaire pour rester juste pour tous ceux qui y entrent. Trouver cet équilibre, c'est le vrai travail.</p>
+      <p>La mécanique décrite plus haut garantit que le bon lead reçoit la bonne séquence au bon moment. La séquence, elle, doit lui donner une raison de passer à l'étape suivante.</p>
+
+      <h2>À quoi ça ressemble sur le terrain&nbsp;?</h2>
+      <p>Nous avons construit ce système chez une société d'investissement en marchés privés, dont nous avons monté le CRM Attio depuis zéro. Son cycle de vie client va du nouveau lead au repeater, et il est tenu entièrement par des workflows : personne dans l'équipe ne le modifie à la main. Quelques secondes d'écart séparent chaque étape, et la sortie de séquence passe par un switch sur l'étape actuelle.</p>
+
+      <h2>Que retenir&nbsp;?</h2>
+      <ul>
+        <li>L'étape doit se lire dans vos données avant toute construction.</li>
+        <li>Un cycle de vie écrit par les workflows, jamais par l'équipe.</li>
+        <li>Un seul workflow par étape, qui tient à la fois le cycle de vie et la relance.</li>
+        <li>Trigger Attribute value changed sur l'attribut métier, jamais sur le cycle de vie.</li>
+        <li>Un delay par workflow, du plus court (étape la plus avancée) au plus long.</li>
+        <li>Un filter sur la nouvelle valeur et l'étape actuelle : aucun retour en arrière, aucun crédit gâché.</li>
+        <li>Un switch sur l'étape actuelle pour sortir le lead de la seule séquence où il se trouve.</li>
+      </ul>
+
+      <h2>Questions fréquentes</h2>
+      <h3>Le trigger Attribute value changed se déclenche-t-il à la création d'un record&nbsp;?</h3>
+      <p>Oui, si l'attribut reçoit une valeur au moment de la création. C'est ce qui le rend préférable à Record updated, qui ne se déclenche pas dans ce cas.</p>
+      <h3>Le delay et le filter consomment-ils des crédits dans Attio&nbsp;?</h3>
+      <p>Pas dans le nouveau builder de workflows : un bloc ne consomme de crédit que s'il écrit une donnée, envoie ou reçoit quelque chose à l'extérieur, ou utilise l'IA. Dans les anciens workflows, le delay coûte un crédit.</p>
+      <h3>Peut-on sortir un contact de toutes ses séquences Attio d'un coup&nbsp;?</h3>
+      <p>Non. Le bloc Exit from sequence vise une séquence précise. Pour ne sortir le contact que de la bonne, placez un switch sur son étape actuelle, avant de mettre son cycle de vie à jour.</p>
+      <h3>Un lead sort-il automatiquement d'une séquence quand il répond&nbsp;?</h3>
+      <p>Oui, ce critère de sortie est toujours actif, à condition que la réponse arrive sur le fil d'emails de la séquence. La sortie quand il réserve un rendez-vous avec l'expéditeur existe aussi, mais il faut l'ajouter dans chaque séquence.</p>
+    </div>
+
+    <div class="fin-article">
+      <div>
+        <div class="mono">Recevez la carte de votre cycle de vie</div>
+        <p>Décrivez-nous votre parcours client, nous vous renvoyons la carte de votre cycle de vie : les étapes, la donnée qui prouve qu'un lead est à chacune d'elles, et la vue d'ensemble des workflows pour le faire vivre dans <a href="/experts/attio">Attio</a>. Vous la mettez en place seul, ou avec nous. Si votre description est assez précise, pas besoin d'appel.</p>
+      </div>
+      <a class="btn" href="/rdv" data-lead="cycle-de-vie" data-lead-titre="La carte de votre cycle de vie" data-lead-intro="Quelques lignes sur votre activité et votre parcours client. Nous vous renvoyons vos étapes, la donnée qui prouve chacune d’elles et la vue d’ensemble des workflows.">Recevoir ma carte &rarr;</a>
+    </div>
+
+  </article>
+</main>
+
+<footer class="pied">
+  <div class="wrap">
+    <div class="pied__grille">
+      <div>
+        <a class="marque" href="/">
+          <img class="marque__img marque__img--pied" src="/assets/img/logo-adas-group.png" alt="ADA&rsquo;S Group" width="506" height="240">
+        </a>
+        <p class="mono" style="margin-top:20px">Cabinet d&rsquo;architecture opérationnelle</p>
+      </div>
+      <div>
+        <h4>Nous joindre</h4>
+        <ul>
+          <li><a href="/rdv">Prendre RDV</a></li>
+          <li><a href="mailto:amaury.amal@ada-s.com">amaury.amal@ada-s.com</a></li>
+          <li><a href="tel:+33679341331">+33 6 79 34 13 31</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Me suivre</h4>
+        <ul>
+          <li><a href="https://amauryamal.substack.com" target="_blank" rel="noopener">Substack</a></li>
+          <li><a href="https://forceclub.app" target="_blank" rel="noopener">Force Club</a></li>
+          <li><a href="/blog/">Blog</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="pied__bas mono">
+      <span>ADA&rsquo;S Group &middot; SASU &middot; Les Rousses</span>
+      <span><a href="/mentions-legales.html">Mentions légales</a></span>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

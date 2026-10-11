@@ -4,7 +4,7 @@
    sans quoi Netlify ne les détecte pas au déploiement.
 
    Réglages du bouton :
-     data-lead            ressource | roadmap | diagnostic-recrutement
+     data-lead            ressource | roadmap | diagnostic-recrutement | cycle-de-vie
      data-lead-titre      titre de la pop-up (par défaut : le texte du bouton)
      data-lead-intro      phrase sous le titre (facultatif)
      data-lead-ressource  nom du fichier demandé (ressource seulement)
@@ -67,13 +67,21 @@
         'D. Stabiliser et consolider l’existant'] },
       { nom: 'situation', label: 'En une phrase, la situation qui vous a poussé à faire ce diagnostic', type: 'textarea', requis: true },
       { nom: 'entreprise', label: 'Nom de l’entreprise ou site (facultatif)' }
+    ],
+    // Carte du cycle de vie (article relancer-automatiquement-lead-selon-son-etape-attio).
+    // Amaury renvoie la carte à la main, ou propose un appel si la description ne suffit pas.
+    'cycle-de-vie': [
+      { nom: 'parcours', label: 'Votre activité et votre parcours client', type: 'textarea', requis: true,
+        placeholder: 'Votre entreprise, vos clients (B2B, B2C), ce que vous vendez (un produit, un service, plusieurs), vos campagnes, et les étapes entre le premier contact et l’achat.' },
+      { nom: 'disponibilites', label: 'Vos disponibilités dans les 15 prochains jours (facultatif, seulement si vous préférez nous l’expliquer de vive voix)', type: 'textarea' }
     ]
   };
 
   var MERCI = {
     ressource: 'Merci, c’est noté. Vous recevrez la ressource par email.',
     roadmap: 'Merci, c’est noté. Vous recevrez votre roadmap par email.',
-    'diagnostic-recrutement': 'Merci, c’est noté. Vous recevrez votre diagnostic par email.'
+    'diagnostic-recrutement': 'Merci, c’est noté. Vous recevrez votre diagnostic par email.',
+    'cycle-de-vie': 'Merci, c’est noté. Vous recevrez la carte de votre cycle de vie par email, ou un message pour caler un échange si nous avons besoin de précisions.'
   };
 
   function el(tag, attrs, texte) {
@@ -92,7 +100,7 @@
       input.appendChild(el('option', { value: '' }, 'Choisir'));
       c.options.forEach(function (o) { input.appendChild(el('option', { value: o }, o)); });
     } else if (c.type === 'textarea') {
-      input = el('textarea', { name: c.nom, rows: '3', style: 'min-height:96px', required: c.requis ? '' : null });
+      input = el('textarea', { name: c.nom, rows: '3', style: 'min-height:96px', required: c.requis ? '' : null, placeholder: c.placeholder || null });
     } else {
       input = el('input', { type: 'text', name: c.nom, required: c.requis ? '' : null });
     }
