@@ -8,7 +8,7 @@
 <body>
 <!-- Page technique, jamais liée. Netlify ne détecte que les formulaires écrits en HTML
      statique : la pop-up de /assets/js/lead-magnet.js est construite en JavaScript,
-     donc ses deux formulaires sont déclarés ici avec tous leurs champs.
+     donc ses formulaires sont déclarés ici avec tous leurs champs.
      Ajouter un champ dans le script = l'ajouter ici aussi, sinon Netlify l'ignore. -->
 
 <form name="blog-ressource" data-netlify="true" netlify-honeypot="societe" hidden>
@@ -29,6 +29,20 @@
   <textarea name="suivi"></textarea>
   <textarea name="souhait"></textarea>
   <textarea name="hesitation"></textarea>
+</form>
+<form name="blog-diagnostic-recrutement" data-netlify="true" netlify-honeypot="societe" hidden>
+  <input name="societe">
+  <input type="email" name="email">
+  <input name="article">
+  <select name="q1_stade"><option>A</option></select>
+  <select name="q2_goulot"><option>A</option></select>
+  <select name="q3_temps"><option>A</option></select>
+  <select name="q4_equipe"><option>A</option></select>
+  <select name="q5_symptome"><option>A</option></select>
+  <select name="q6_format"><option>A</option></select>
+  <select name="q7_trajectoire"><option>A</option></select>
+  <textarea name="situation"></textarea>
+  <input name="entreprise">
 </form>
 </body>
 </html>

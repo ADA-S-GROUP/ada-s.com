@@ -4,7 +4,7 @@
    sans quoi Netlify ne les détecte pas au déploiement.
 
    Réglages du bouton :
-     data-lead            ressource | roadmap
+     data-lead            ressource | roadmap | diagnostic-recrutement
      data-lead-titre      titre de la pop-up (par défaut : le texte du bouton)
      data-lead-intro      phrase sous le titre (facultatif)
      data-lead-ressource  nom du fichier demandé (ressource seulement)
@@ -27,12 +27,53 @@
       { nom: 'suivi', label: 'Ce que vous suivez aujourd’hui, et comment', type: 'textarea' },
       { nom: 'souhait', label: 'Ce que vous aimeriez voir et ne voyez pas', type: 'textarea' },
       { nom: 'hesitation', label: 'Ce qui vous fait hésiter à passer à l’étape suivante', type: 'textarea' }
+    ],
+    // Diagnostic « La Séquence » (article qui-recruter-en-premier-start-up).
+    // Les valeurs commencent par la lettre de la réponse : le barème est dans la note Attio de l'article.
+    'diagnostic-recrutement': [
+      { nom: 'q1_stade', label: '1. Où en êtes-vous aujourd’hui ?', type: 'select', options: [
+        'A. Pas encore de MVP ni de clients payants : je teste mon marché',
+        'B. Un MVP et quelques premiers clients, rien de récurrent ni de prévisible',
+        'C. Du revenu récurrent qui grandit, mais pas encore rentable',
+        'D. Un revenu solide et croissant, nous passons à l’échelle'] },
+      { nom: 'q2_goulot', label: '2. Si vous pouviez débloquer une seule chose demain matin, ce serait laquelle ?', type: 'select', options: [
+        'A. Avoir un produit qui tient vraiment sa promesse, ou tenir la dette technique',
+        'B. Trouver plus de clients, vendre plus',
+        'C. Arrêter de tout faire moi-même : le chaos interne me freine',
+        'D. Sécuriser du cash ou structurer une levée',
+        'E. Me débarrasser des tâches administratives'] },
+      { nom: 'q3_temps', label: '3. Sur quoi partent la plupart de vos journées en ce moment ?', type: 'select', options: [
+        'A. Je construis le produit, je code',
+        'B. Je vends, je prospecte, je fais des démos',
+        'C. Je coordonne, j’éteins des feux, je gère les imprévus',
+        'D. Facturation, support, relances, paperasse',
+        'E. Je cours après des financements ou des investisseurs'] },
+      { nom: 'q4_equipe', label: '4. Combien êtes-vous dans l’équipe ?', type: 'select', options: [
+        'A. Seul, ou à deux', 'B. 3 à 8', 'C. 9 à 20', 'D. Plus de 20'] },
+      { nom: 'q5_symptome', label: '5. Lequel de ces symptômes vous parle le plus ?', type: 'select', options: [
+        'A. Des choses tombent entre les mailles, il n’y a pas de process',
+        'B. On sait quoi faire, mais on manque de bras',
+        'C. On ne sait pas quoi prioriser, tout semble urgent',
+        'D. Le produit casse, les clients remontent des bugs',
+        'E. On ne signe pas assez, ou les clients ne reviennent pas'] },
+      { nom: 'q6_format', label: '6. Qu’est-ce qui vous arrange, maintenant ?', type: 'select', options: [
+        'A. Je ne peux pas encore financer un recrutement',
+        'B. Je peux financer un freelance ou un temps partiel senior',
+        'C. Je peux recruter un temps plein'] },
+      { nom: 'q7_trajectoire', label: '7. Quel est le plan pour les 12 prochains mois ?', type: 'select', options: [
+        'A. Lever des fonds',
+        'B. Atteindre la rentabilité en autofinancement',
+        'C. Grandir vite, quitte à consommer du cash',
+        'D. Stabiliser et consolider l’existant'] },
+      { nom: 'situation', label: 'En une phrase, la situation qui vous a poussé à faire ce diagnostic', type: 'textarea', requis: true },
+      { nom: 'entreprise', label: 'Nom de l’entreprise ou site (facultatif)' }
     ]
   };
 
   var MERCI = {
     ressource: 'Merci, c’est noté. Vous recevrez la ressource par email.',
-    roadmap: 'Merci, c’est noté. Vous recevrez votre roadmap par email.'
+    roadmap: 'Merci, c’est noté. Vous recevrez votre roadmap par email.',
+    'diagnostic-recrutement': 'Merci, c’est noté. Vous recevrez votre diagnostic par email.'
   };
 
   function el(tag, attrs, texte) {
@@ -51,9 +92,9 @@
       input.appendChild(el('option', { value: '' }, 'Choisir'));
       c.options.forEach(function (o) { input.appendChild(el('option', { value: o }, o)); });
     } else if (c.type === 'textarea') {
-      input = el('textarea', { name: c.nom, rows: '3', style: 'min-height:96px' });
+      input = el('textarea', { name: c.nom, rows: '3', style: 'min-height:96px', required: c.requis ? '' : null });
     } else {
-      input = el('input', { type: 'text', name: c.nom });
+      input = el('input', { type: 'text', name: c.nom, required: c.requis ? '' : null });
     }
     label.appendChild(input);
     return label;
@@ -79,7 +120,7 @@
     f.appendChild(piege);
 
     var email = el('label', { 'class': 'form-offre__champ' });
-    email.appendChild(el('span', {}, type === 'roadmap' ? 'Email professionnel' : 'Votre email'));
+    email.appendChild(el('span', {}, type === 'ressource' ? 'Votre email' : 'Email professionnel'));
     email.appendChild(el('input', { type: 'email', name: 'email', placeholder: 'vous@entreprise.com', required: '', autocomplete: 'email' }));
     f.appendChild(email);
     CHAMPS[type].forEach(function (c) { f.appendChild(champ(c)); });
