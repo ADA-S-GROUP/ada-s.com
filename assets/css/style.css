@@ -258,6 +258,8 @@ h1,h2,h3{
 /* ---------- Offres ---------- */
 
 .offres{ display:grid; grid-template-columns:repeat(2,1fr); gap:16px; }
+.offres__groupe{ margin:0 0 16px; }
+.offres + .offres__groupe{ margin-top:48px; }
 .carte{
   background:var(--blanc);
   border:1px solid var(--acier-200);
