@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>Attio : relation many-to-many ou objet intermédiaire, comment choisir ? — ADA's Group</title>
+<meta name="description" content="Dans Attio, une relation many-to-many suffit pour savoir qui a acheté quoi. Pour décrire chaque achat, il faut un objet intermédiaire. Trois questions.">
+<link rel="canonical" href="https://ada-s.com/blog/relation-many-to-many-ou-objet-intermediaire-attio.html">
+
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://ada-s.com/blog/relation-many-to-many-ou-objet-intermediaire-attio.html">
+<meta property="og:site_name" content="ADA's Group">
+<meta property="og:title" content="Attio : relation many-to-many ou objet intermédiaire, comment choisir ?">
+<meta property="og:description" content="Dans Attio, une relation many-to-many suffit pour savoir qui a acheté quoi. Pour décrire chaque achat, il faut un objet intermédiaire. Trois questions.">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:image" content="https://ada-s.com/assets/img/amaury.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="article:published_time" content="2026-10-17">
+<meta property="article:author" content="Amaury Amal">
+
+<link rel="icon" href="/assets/img/favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="/assets/img/favicon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700&family=Inter:wght@400;500&family=JetBrains+Mono:wght@500&family=Playfair+Display:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/style.css?v=5">
+<script src="/assets/js/analytics.js" defer></script>
+<script src="/assets/js/lead-magnet.js?v=3" defer></script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "Attio : relation many-to-many ou objet intermédiaire, comment choisir ?",
+      "description": "Dans Attio, une relation many-to-many suffit pour savoir qui a acheté quoi. Pour décrire chaque achat, il faut un objet intermédiaire. Trois questions.",
+      "datePublished": "2026-10-17",
+      "dateModified": "2026-10-17",
+      "inLanguage": "fr-FR",
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://ada-s.com/blog/relation-many-to-many-ou-objet-intermediaire-attio.html"
+      },
+      "image": "https://ada-s.com/assets/img/amaury.jpg",
+      "articleSection": "Méthode",
+      "keywords": [
+        "Attio",
+        "modèle de données Attio",
+        "relation many-to-many",
+        "objet intermédiaire",
+        "objet custom Attio",
+        "multi-select Attio"
+      ],
+      "author": {
+        "@type": "Person",
+        "name": "Amaury Amal",
+        "jobTitle": "Ingénieur ops & automatisation IA",
+        "url": "https://ada-s.com/#qui",
+        "sameAs": [
+          "https://amauryamal.substack.com"
+        ]
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "ADA's Group",
+        "url": "https://ada-s.com/",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://ada-s.com/assets/img/logo-adas-group.png"
+        }
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Accueil",
+          "item": "https://ada-s.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://ada-s.com/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Attio : relation many-to-many ou objet intermédiaire, comment choisir ?",
+          "item": "https://ada-s.com/blog/relation-many-to-many-ou-objet-intermediaire-attio.html"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Une note sur le record ne suffit-elle pas pour suivre un achat ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Une note se lit, mais elle ne se compte pas. Dès que vous voulez mesurer quelque chose, il vous faut un objet."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Quand le multi-select devient-il un problème ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Quand vous ajoutez des options au fil du temps, ou quand vous voulez déclencher des workflows sur une valeur précise."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Liste ou objet intermédiaire ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Une liste si l'information ne sert que le temps d'une action, un objet intermédiaire si vous voulez encore l'analyser ensuite."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Comment créer les commandes sans saisie manuelle ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Par un workflow ou une intégration qui crée un record à chaque commande passée dans votre boutique."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+
+<header class="entete">
+  <div class="wrap entete__in">
+    <a class="marque" href="/">
+      <img class="marque__img" src="/assets/img/logo-adas-group.png" alt="ADA&rsquo;S Group" width="506" height="240">
+    </a>
+    <nav class="nav">
+      <a href="/#programmes">Nos programmes</a>
+      <a href="/#qui">Qui&nbsp;?</a>
+      <a href="/blog/">Blog</a>
+      <a class="btn" href="/rdv">Prendre RDV</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap" style="padding-top:72px;padding-bottom:96px">
+  <article class="article">
+
+    <div class="article__meta mono">
+      <span><a href="/blog/" style="text-decoration:none">&larr; Blog</a></span>
+      <span><time datetime="2026-10-17">17 octobre 2026</time></span>
+      <span>Méthode</span>
+      <span>6 min</span>
+    </div>
+
+    <h1>Attio : relation many-to-many ou objet intermédiaire, comment choisir&nbsp;?</h1>
+    <p class="article__chapo">Une relation many-to-many dit quelle cliente a acheté quel produit. Dès que vous voulez décrire chaque achat, il vous faut un objet intermédiaire. Trois questions pour savoir lequel choisir.</p>
+
+    <div class="article__corps">
+
+      <p>Dans Attio, vous construisez vous-même votre modèle de données. Vous partez des deux objets standards, les personnes et les entreprises, puis vous ajoutez des objets personnalisés qui correspondent à votre activité : des produits, des contrats, des événements. Chaque élément d'un objet est un record, par exemple une cliente ou un produit, et vous reliez ces records entre eux par des relations. Nous avons expliqué dans <a href="/blog/comment-arbitrer-entre-liste-attribut-objet-dans-attio.html">Attribut, liste ou objet custom dans Attio : comment choisir&nbsp;?</a> comment ranger une information qui décrit une personne ou une entreprise.</p>
+      <p>Il reste pourtant un cas plus délicat : celui où l'information ne décrit ni la cliente, ni le produit, mais ce qui s'est passé entre les deux. Une cliente a acheté un sweat, et vous voulez savoir quand, à quel prix et avec quoi dans le même panier. Cette information n'appartient à aucun des deux objets, et c'est là que la question se pose.</p>
+
+      <h2>La réponse courte</h2>
+      <p>Une relation many-to-many suffit tant que vous voulez seulement savoir quels records sont liés : quelle cliente a acheté quel produit. En revanche, dès que vous voulez décrire chaque lien (sa date, sa quantité, son contexte) ou enregistrer plusieurs fois le même lien entre les deux mêmes records, il vous faut un objet intermédiaire, relié aux deux objets, qui porte ces informations.</p>
+
+      <h2>Qu'est-ce qu'un objet intermédiaire&nbsp;?</h2>
+      <p>Un objet intermédiaire est un objet qui n'existe que pour relier deux autres objets et pour décrire ce qui se passe entre eux. Il se distingue ainsi d'un objet comme une personne ou une entreprise, qui existe par lui-même.</p>
+      <p>Prenons une marque de vêtements. Ses clientes existent sans ses produits, et ses produits existent sans ses clientes. Une commande, au contraire, n'a de sens que parce qu'elle relie une cliente à un ou plusieurs produits. C'est elle qui porte la date d'achat, le montant, le contenu du panier. Et comme une même cliente peut acheter le même sweat deux fois, il y a deux commandes, donc deux records.</p>
+      <p>Ce principe ne dépend pas d'Attio. En modélisation de données, on parle d'entité associative ; dans une base SQL, de table de jonction. Attio vous laisse simplement le construire sans écrire une ligne de code.</p>
+
+      <h2>Comment arrive-t-on, en général, à l'objet intermédiaire&nbsp;?</h2>
+      <p>Rarement du premier coup. La plupart des équipes y arrivent par étapes, parce que chaque solution finit par atteindre sa limite.</p>
+      <p>Au départ, la marque crée un attribut select «&nbsp;produit acheté&nbsp;» sur la personne. Cela fonctionne jusqu'au jour où une cliente achète un second produit : avec un select, la nouvelle valeur efface la précédente.</p>
+      <p>L'équipe passe donc au multi-select. Désormais, une cliente peut avoir plusieurs produits cochés. Cependant, chaque nouveau produit oblige à ajouter une option à la main, et les workflows deviennent pénibles : quand une option est cochée ou décochée, l'attribut porte plusieurs valeurs avant et plusieurs valeurs après, si bien qu'il devient difficile de déclencher une action sur un achat précis.</p>
+      <p>L'étape suivante consiste à créer un objet Produit, relié aux personnes par une relation many-to-many : une cliente achète plusieurs produits, et un produit est acheté par plusieurs clientes. Le catalogue vit alors dans son propre objet. Vous pouvez même connecter votre boutique en ligne pour que chaque nouveau produit crée automatiquement son record dans Attio.</p>
+      <p>Enfin, la marque veut savoir à quelle date le sweat a été acheté, avec quoi dans le même panier, et qui l'a ajouté au panier sans aller jusqu'au paiement. Or la relation many-to-many n'a aucun endroit où ranger ces informations. C'est à ce stade qu'il faut l'objet intermédiaire : la commande.</p>
+
+      <h2>Comment savoir si une relation many-to-many vous suffit&nbsp;?</h2>
+      <p>Trois questions, à poser dans l'ordre.</p>
+      <ol>
+        <li><strong>Un même record peut-il être lié à plusieurs valeurs&nbsp;?</strong> Non : un attribut select suffit. Oui : passez à la question 2.</li>
+        <li><strong>Ces valeurs sont-elles peu nombreuses, stables, et sans workflow à déclencher dessus&nbsp;?</strong> Oui : un multi-select fait l'affaire. Non : créez un objet pour ces valeurs (l'objet Produit), relié par une relation many-to-many, puis passez à la question 3.</li>
+        <li><strong>Voulez-vous décrire chaque lien, ou enregistrer plusieurs fois le même lien&nbsp;?</strong> Non : la relation many-to-many suffit. Oui : créez un objet intermédiaire (l'objet Commande), relié aux deux objets, avec ses propres attributs.</li>
+      </ol>
+      <p>Avant de créer un objet, vérifiez toutefois qu'il vous reste de la place. Les objets custom sont comptés dans Attio : jusqu'à 3 sur Free, 5 sur Plus, 12 sur Pro, illimités sur Enterprise, personnes et entreprises comprises (octobre 2026).</p>
+
+      <h2>À quoi ressemble l'objet intermédiaire, une fois construit&nbsp;?</h2>
+      <p>Pour la marque de vêtements, l'objet Commande comporte :</p>
+      <ul>
+        <li><strong>une relation vers la personne</strong> qui a passé la commande ;</li>
+        <li><strong>une relation vers les produits</strong> de la commande ;</li>
+        <li><strong>ses propres attributs</strong> : la date, le montant, le statut (payée, abandonnée au panier) ;</li>
+        <li><strong>un record par commande</strong>, si bien qu'un second achat du même sweat crée un second record au lieu d'écraser le premier.</li>
+      </ul>
+      <p>Grâce à ce modèle, les questions de l'équipe deviennent des filtres : quelles clientes ont racheté dans les trois mois, quels produits partent ensemble, combien de paniers ont été abandonnés cette semaine.</p>
+
+      <h2>Et si ces détails ne servent qu'une seule fois&nbsp;?</h2>
+      <p>Dans certains cas, vous voulez capturer ce qui se passe entre deux objets, sans avoir besoin de le garder pour des analyses futures. La liste est alors un bon joker.</p>
+      <p>Imaginons que la marque organise une soirée de lancement pour son sweat. Elle a déjà un objet Événement, relié aux personnes en many-to-many : elle saura toujours qui est venu. En revanche, les détails de l'organisation (qui s'est inscrit, qui est venu accompagné, qui relancer) ne lui serviront plus une fois la soirée passée. Ils peuvent donc vivre dans une liste «&nbsp;Soirée de lancement&nbsp;», avec ses attributs de liste, plutôt que dans un objet intermédiaire.</p>
+      <p>Gardez en tête une limite : dans Attio, une liste n'est rattachée qu'à un seul objet. Elle ne crée pas de relation entre deux objets, elle ajoute seulement des attributs aux records d'un objet le temps d'une action.</p>
+
+      <h2>Un autre exemple : le transport dans une PME industrielle</h2>
+      <p>Prenons maintenant une PME qui fabrique dans son usine et stocke dans son entrepôt. Elle veut suivre ses transports : quels produits partent, quand ils doivent partir et quand ils partent réellement, quand ils doivent arriver et quand ils arrivent, combien de temps a duré le trajet, et quel transporteur a été mandaté.</p>
+      <p>Ces informations n'appartiennent ni aux produits, ni à l'usine, ni à l'entrepôt. Elles décrivent le trajet qui les relie. L'entreprise crée donc un objet intermédiaire Transport, relié aux produits et aux deux lieux, avec ses dates prévues et réelles et son transporteur. Ce type de suivi vit souvent dans un logiciel de gestion d'entrepôt ; néanmoins, Attio est assez flexible pour le porter quand l'entreprise démarre.</p>
+
+      <h2>Questions fréquentes</h2>
+      <h3>Une note sur le record ne suffit-elle pas pour suivre un achat&nbsp;?</h3>
+      <p>Une note se lit, mais elle ne se compte pas. Dès que vous voulez mesurer quelque chose, il vous faut un objet.</p>
+      <h3>Quand le multi-select devient-il un problème&nbsp;?</h3>
+      <p>Quand vous ajoutez des options au fil du temps, ou quand vous voulez déclencher des workflows sur une valeur précise.</p>
+      <h3>Liste ou objet intermédiaire&nbsp;?</h3>
+      <p>Une liste si l'information ne sert que le temps d'une action, un objet intermédiaire si vous voulez encore l'analyser ensuite. Voir <a href="/blog/comment-arbitrer-entre-liste-attribut-objet-dans-attio.html">Attribut, liste ou objet custom dans Attio : comment choisir&nbsp;?</a></p>
+      <h3>Comment créer les commandes sans saisie manuelle&nbsp;?</h3>
+      <p>Par un workflow ou une intégration qui crée un record à chaque commande passée dans votre boutique.</p>
+    </div>
+
+    <div class="fin-article">
+      <div>
+        <div class="mono">Une question sur votre modèle Attio&nbsp;?</div>
+        <p>Vous hésitez entre une relation et un objet intermédiaire pour votre propre cas&nbsp;? Appelez Amaury ou écrivez-lui directement : en dix minutes, il vous dit où ranger votre information. Par téléphone ou WhatsApp au <a href="tel:+33679341331">+33&nbsp;6&nbsp;79&nbsp;34&nbsp;13&nbsp;31</a> (<a href="https://wa.me/33679341331" target="_blank" rel="noopener">WhatsApp</a>), ou sur <a href="https://www.linkedin.com/in/amaury-amal" target="_blank" rel="noopener">LinkedIn</a>. Pour aller plus loin, le programme <a href="/experts/attio">ADA's Experts pour Attio</a> accompagne les équipes qui construisent leur Attio depuis zéro.</p>
+      </div>
+      <a class="btn" href="/rdv">Réserver 15 minutes &rarr;</a>
+    </div>
+
+  </article>
+</main>
+
+<footer class="pied">
+  <div class="wrap">
+    <div class="pied__grille">
+      <div>
+        <a class="marque" href="/">
+          <img class="marque__img marque__img--pied" src="/assets/img/logo-adas-group.png" alt="ADA&rsquo;S Group" width="506" height="240">
+        </a>
+        <p class="mono" style="margin-top:20px">Cabinet d&rsquo;architecture opérationnelle</p>
+      </div>
+      <div>
+        <h4>Nous joindre</h4>
+        <ul>
+          <li><a href="/rdv">Prendre RDV</a></li>
+          <li><a href="mailto:amaury.amal@ada-s.com">amaury.amal@ada-s.com</a></li>
+          <li><a href="tel:+33679341331">+33 6 79 34 13 31</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Me suivre</h4>
+        <ul>
+          <li><a href="https://amauryamal.substack.com" target="_blank" rel="noopener">Substack</a></li>
+          <li><a href="https://forceclub.app" target="_blank" rel="noopener">Force Club</a></li>
+          <li><a href="/blog/">Blog</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="pied__bas mono">
+      <span>ADA&rsquo;S Group &middot; SASU &middot; Les Rousses</span>
+      <span><a href="/mentions-legales.html">Mentions légales</a></span>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
