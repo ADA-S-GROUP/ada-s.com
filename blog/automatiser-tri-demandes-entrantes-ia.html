@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>Comment automatiser le tri des demandes entrantes avec l&#x27;IA ? — ADA's Group</title>
+<meta name="description" content="Emails, leads, tickets : confiez le tri à un modèle de décision. Quelles demandes automatiser, comment le mettre en place, et quel contrôle garder.">
+<link rel="canonical" href="https://ada-s.com/blog/automatiser-tri-demandes-entrantes-ia.html">
+
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://ada-s.com/blog/automatiser-tri-demandes-entrantes-ia.html">
+<meta property="og:site_name" content="ADA's Group">
+<meta property="og:title" content="Comment automatiser le tri des demandes entrantes avec l&#x27;IA ?">
+<meta property="og:description" content="Emails, leads, tickets : confiez le tri à un modèle de décision. Quelles demandes automatiser, comment le mettre en place, et quel contrôle garder.">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:image" content="https://ada-s.com/assets/img/amaury.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="article:published_time" content="2026-10-18">
+<meta property="article:author" content="Amaury Amal">
+
+<link rel="icon" href="/assets/img/favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="/assets/img/favicon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700&family=Inter:wght@400;500&family=JetBrains+Mono:wght@500&family=Playfair+Display:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/style.css?v=5">
+<script src="/assets/js/analytics.js" defer></script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "Comment automatiser le tri des demandes entrantes avec l'IA ?",
+      "description": "Emails, leads, tickets : confiez le tri à un modèle de décision. Quelles demandes automatiser, comment le mettre en place, et quel contrôle garder.",
+      "datePublished": "2026-10-18",
+      "dateModified": "2026-10-18",
+      "inLanguage": "fr-FR",
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://ada-s.com/blog/automatiser-tri-demandes-entrantes-ia.html"
+      },
+      "image": "https://ada-s.com/assets/img/amaury.jpg",
+      "articleSection": "Méthode",
+      "keywords": [
+        "trier ses emails avec l'IA",
+        "tri automatique des emails",
+        "qualification de leads",
+        "automatisation IA",
+        "Jev",
+        "TypeSafe AI",
+        "modèle de décision"
+      ],
+      "author": {
+        "@type": "Person",
+        "name": "Amaury Amal",
+        "jobTitle": "Ingénieur process & automatisation IA",
+        "url": "https://ada-s.com/#qui",
+        "sameAs": [
+          "https://amauryamal.substack.com"
+        ]
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "ADA's Group",
+        "url": "https://ada-s.com/",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://ada-s.com/assets/img/logo-adas-group.png"
+        }
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Accueil",
+          "item": "https://ada-s.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://ada-s.com/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Comment automatiser le tri des demandes entrantes avec l'IA ?",
+          "item": "https://ada-s.com/blog/automatiser-tri-demandes-entrantes-ia.html"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Faut-il un développeur pour mettre en place ce tri ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Il faut savoir brancher le modèle à votre boîte mail ou à votre CRM, par exemple avec un outil d'automatisation comme n8n. La partie la plus importante reste pourtant de définir les questions, les options et le brief de contexte."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Quel seuil de confiance choisir ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Il dépend du coût d'une erreur. Commencez haut, observez les demandes qui restent en vérification, puis abaissez-le progressivement si les résultats le permettent."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Jev fonctionne-t-il en français ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Oui, mais moins bien qu'en anglais. Un brief de contexte qui explique vos catégories améliore nettement ses réponses, et un test sur vos propres données reste indispensable."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Le tri automatique coûte-t-il cher ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Beaucoup moins qu'avec un modèle génératif, puisque le modèle de décision n'écrit rien. Mais l'économie ne justifie pas toujours un outil de plus : voir Comment réduire le coût de l'IA dans votre entreprise ?"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Le tri ne concerne-t-il que les emails ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Non. La même logique s'applique à toute étape de tri à l'intérieur d'un processus. Voir Comment intégrer un nouveau modèle d'IA dans un processus existant ?"
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+
+<header class="entete">
+  <div class="wrap entete__in">
+    <a class="marque" href="/">
+      <img class="marque__img" src="/assets/img/logo-adas-group.png" alt="ADA&rsquo;S Group" width="506" height="240">
+    </a>
+    <nav class="nav">
+      <a href="/#programmes">Nos programmes</a>
+      <a href="/#qui">Qui&nbsp;?</a>
+      <a href="/blog/">Blog</a>
+      <a class="btn" href="/rdv">Prendre RDV</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap" style="padding-top:72px;padding-bottom:96px">
+  <article class="article">
+
+    <div class="article__meta mono">
+      <span><a href="/blog/" style="text-decoration:none">&larr; Blog</a></span>
+      <span><time datetime="2026-10-18">18 octobre 2026</time></span>
+      <span>Méthode</span>
+      <span>5 min</span>
+    </div>
+
+    <h1>Comment automatiser le tri des demandes entrantes avec l'IA&nbsp;?</h1>
+    <p class="article__chapo">Lire un email pour savoir à qui il revient, qualifier un lead, prioriser un ticket : ces décisions de tri peuvent partir vers un modèle de décision. Trois questions pour savoir lesquelles, et comment garder le contrôle.</p>
+
+    <div class="article__corps">
+      <p>Dans une PME, une partie du temps de l'équipe part à trier : lire un email pour savoir à qui il revient, décider si un lead mérite un appel, choisir quel ticket traiter en premier. Chaque décision ne prend que quelques secondes, mais elle se répète des dizaines de fois par jour et interrompt le travail de fond. Depuis septembre 2026, une catégorie de modèles d'IA est conçue spécialement pour ces décisions. Le plus connu, Jev, développé par la start-up américaine TypeSafe AI, ne rédige rien : il choisit.</p>
+      <h2>La réponse courte</h2>
+      <p>Pour automatiser le tri des demandes entrantes, confiez-le à un modèle de décision plutôt qu'à un chatbot. Vous lui donnez la demande, la question à trancher et la liste des réponses possibles, et il renvoie une probabilité pour chacune. Au-dessus d'un seuil de confiance que vous fixez, la demande part automatiquement au bon endroit ; en dessous, elle revient à une personne.</p>
+      <h2>Pourquoi ne pas simplement utiliser ChatGPT pour trier&nbsp;?</h2>
+      <p>C'est possible, mais l'outil n'est pas fait pour cette tâche. Un modèle génératif comme ChatGPT ou Claude répond en rédigeant : pour décider si un email est un spam, il produit souvent un raisonnement complet avant de conclure. Or chaque mot écrit prend du temps et se facture. Ces modèles ont été pensés pour converser et pour coder, pas pour trancher entre quelques options.</p>
+      <p>Un modèle de décision fonctionne autrement. Il reçoit trois éléments : le contexte (l'email, les informations du client, un tableau de données), la question, et les réponses possibles. Il ne renvoie aucune phrase, seulement un chiffre par option. Ce fonctionnement le rend plus rapide et moins cher sur cette tâche précise. Surtout, il le rend plus facile à encadrer, puisque la probabilité indique à quel point la réponse est sûre.</p>
+      <p>Le tri n'est d'ailleurs pas propre à un service. On le retrouve aux ventes, au support, à la comptabilité comme en production. C'est donc un gain disponible partout dans l'entreprise, à condition d'aller le chercher décision par décision.</p>
+      <h2>Quelles demandes confier à un modèle de décision&nbsp;?</h2>
+      <p>Pour chaque décision de tri que votre équipe prend aujourd'hui, posez trois questions, dans cet ordre.</p>
+      <ol>
+        <li><strong>La décision revient-elle plusieurs fois par semaine&nbsp;?</strong> Si non, l'automatiser ne vaut pas l'effort : gardez-la à la main. Si oui, passez à la question 2.</li>
+        <li><strong>La réponse tient-elle dans une liste finie d'options (oui ou non, une catégorie parmi cinq, une note sur une échelle)&nbsp;?</strong> Si non, ce n'est pas une tâche de tri : elle demande un modèle génératif ou une personne. Si oui, passez à la question 3.</li>
+        <li><strong>Une erreur se rattrape-t-elle facilement&nbsp;?</strong> Si oui, le modèle peut agir seul au-dessus de son seuil de confiance. Si non, le modèle propose et une personne valide, au moins pendant les premières semaines.</li>
+      </ol>
+      <p>C'est la troisième question qui fixe le niveau de contrôle. Un lead mal qualifié se rattrape au prochain échange ; en revanche, une réclamation client classée en spam se rattrape beaucoup moins bien.</p>
+      <h2>Comment mettre en place le tri, concrètement&nbsp;?</h2>
+      <ul>
+        <li><strong>Écrivez la question et les options.</strong> Par exemple : « Cet email est-il une demande commerciale, une demande de support, une facture fournisseur, une candidature ou un spam&nbsp;? »</li>
+        <li><strong>Expliquez votre vocabulaire.</strong> Le modèle ne connaît ni votre entreprise ni vos outils. Si l'une de vos catégories s'appelle « Substack » parce que votre newsletter y est publiée, ce mot ne lui dit rien tant que vous ne l'avez pas expliqué. Ce brief de contexte ajoute un peu de texte à chaque demande, mais il est indispensable, en particulier quand vos données sont en français.</li>
+        <li><strong>Donnez le contexte utile, et seulement lui.</strong> À l'inverse, le modèle perd en qualité quand on le noie sous des informations qui ne servent pas la décision.</li>
+        <li><strong>Testez sur un historique déjà trié.</strong> Faites tourner le modèle sur des demandes que l'équipe a déjà classées à la main, puis comparez.</li>
+        <li><strong>Fixez le seuil de confiance.</strong> Au-dessus, la demande part automatiquement vers la bonne personne ou le bon outil ; en dessous, elle reste dans une file de vérification.</li>
+        <li><strong>Vérifiez la confidentialité.</strong> Jev est développé par une entreprise américaine : assurez-vous que votre politique interne autorise l'envoi de ces données chez ce prestataire.</li>
+      </ul>
+      <blockquote>Le modèle trie. Le seuil de confiance décide quand il a le droit d'agir seul.</blockquote>
+      <h2>À quoi ressemble ce tri sur une boîte mail&nbsp;?</h2>
+      <p>Shubham Sharma, créateur de vidéos sur la tech, a d'abord testé Jev sur sa boîte mail, la première tâche de tri à laquelle on pense. Au lieu d'une seule question, il peut en poser plusieurs à la fois sur chaque email entrant : quelle catégorie, quelle priorité, s'agit-il d'un spam, une réponse est-elle attendue&nbsp;? Pour chacune, le modèle renvoie la probabilité de chaque option, par exemple 3 % de chances que l'email soit un spam et 96 % qu'une réponse soit attendue. L'email arrive ainsi déjà classé et priorisé, et la personne qui ouvre la boîte ne traite plus que ce qui lui revient.</p>
+      <p>Le coût de ce tri reste très faible : un test indépendant a classé 100 000 titres d'articles pour une cinquantaine de centimes. Ces mêmes tests montrent cependant les limites de l'outil, puisqu'un testeur l'a vu classer des éléments hors sujet avec 99 % de confiance. C'est pour cette raison que le test sur un historique déjà trié n'est pas facultatif.</p>
+
+      <h2>Questions fréquentes</h2>
+      <h3>Faut-il un développeur pour mettre en place ce tri&nbsp;?</h3>
+      <p>Il faut savoir brancher le modèle à votre boîte mail ou à votre CRM, par exemple avec un outil d'automatisation comme n8n. La partie la plus importante reste pourtant de définir les questions, les options et le brief de contexte.</p>
+      <h3>Quel seuil de confiance choisir&nbsp;?</h3>
+      <p>Il dépend du coût d'une erreur. Commencez haut, observez les demandes qui restent en vérification, puis abaissez-le progressivement si les résultats le permettent.</p>
+      <h3>Jev fonctionne-t-il en français&nbsp;?</h3>
+      <p>Oui, mais moins bien qu'en anglais. Un brief de contexte qui explique vos catégories améliore nettement ses réponses, et un test sur vos propres données reste indispensable.</p>
+      <h3>Le tri automatique coûte-t-il cher&nbsp;?</h3>
+      <p>Beaucoup moins qu'avec un modèle génératif, puisque le modèle de décision n'écrit rien. Mais l'économie ne justifie pas toujours un outil de plus : voir <a href="/blog/reduire-cout-ia-entreprise.html">Comment réduire le coût de l'IA dans votre entreprise&nbsp;?</a></p>
+      <h3>Le tri ne concerne-t-il que les emails&nbsp;?</h3>
+      <p>Non. La même logique s'applique à toute étape de tri à l'intérieur d'un processus. Voir <a href="/blog/integrer-nouveau-modele-ia-processus-existant.html">Comment intégrer un nouveau modèle d'IA dans un processus existant&nbsp;?</a></p>
+    </div>
+
+    <div class="fin-article">
+      <div>
+        <div class="mono">Vos demandes entrantes&nbsp;?</div>
+        <p>Vous reconnaissez ces décisions de tri dans votre équipe, mais la mise en place n'est pas encore claire&nbsp;? Prenez 30 minutes avec Amaury pour regarder votre cas ensemble : quelles décisions automatiser, avec quel contrôle, et par où commencer. Par téléphone ou WhatsApp au <a href="tel:+33679341331">+33&nbsp;6&nbsp;79&nbsp;34&nbsp;13&nbsp;31</a> (<a href="https://wa.me/33679341331" target="_blank" rel="noopener">WhatsApp</a>), ou sur <a href="https://www.linkedin.com/in/amaury-amal" target="_blank" rel="noopener">LinkedIn</a>.</p>
+      </div>
+      <a class="btn" href="/rdv">Réserver un créneau &rarr;</a>
+    </div>
+
+  </article>
+</main>
+
+<footer class="pied">
+  <div class="wrap">
+    <div class="pied__grille">
+      <div>
+        <a class="marque" href="/">
+          <img class="marque__img marque__img--pied" src="/assets/img/logo-adas-group.png" alt="ADA&rsquo;S Group" width="506" height="240">
+        </a>
+        <p class="mono" style="margin-top:20px">Cabinet de conseil en organisation et méthodes</p>
+      </div>
+      <div>
+        <h4>Nous joindre</h4>
+        <ul>
+          <li><a href="/rdv">Prendre RDV</a></li>
+          <li><a href="mailto:amaury.amal@ada-s.com">amaury.amal@ada-s.com</a></li>
+          <li><a href="tel:+33679341331">+33 6 79 34 13 31</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Me suivre</h4>
+        <ul>
+          <li><a href="https://amauryamal.substack.com" target="_blank" rel="noopener">Substack</a></li>
+          <li><a href="https://forceclub.app" target="_blank" rel="noopener">Force Club</a></li>
+          <li><a href="/blog/">Blog</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="pied__bas mono">
+      <span>ADA&rsquo;S Group &middot; SASU &middot; Les Rousses</span>
+      <span><a href="/mentions-legales.html">Mentions légales</a></span>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

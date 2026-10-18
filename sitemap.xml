@@ -32,7 +32,7 @@
   </url>
   <url>
     <loc>https://ada-s.com/blog/</loc>
-    <lastmod>2026-10-11</lastmod>
+    <lastmod>2026-10-18</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
@@ -63,6 +63,21 @@
   <url>
     <loc>https://ada-s.com/blog/relation-many-to-many-ou-objet-intermediaire-attio.html</loc>
     <lastmod>2026-10-17</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://ada-s.com/blog/integrer-nouveau-modele-ia-processus-existant.html</loc>
+    <lastmod>2026-10-18</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://ada-s.com/blog/automatiser-tri-demandes-entrantes-ia.html</loc>
+    <lastmod>2026-10-18</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://ada-s.com/blog/reduire-cout-ia-entreprise.html</loc>
+    <lastmod>2026-10-18</lastmod>
     <priority>0.7</priority>
   </url>
   <!-- Ajouter ici chaque article publie :
