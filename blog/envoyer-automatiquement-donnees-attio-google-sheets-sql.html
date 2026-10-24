@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>Comment envoyer automatiquement vos données Attio vers Google Sheets ou une base SQL ? — ADA's Group</title>
+<meta name="description" content="Copie complète par API, workflow Attio, outil de synchro ou connecteur SQL : quatre façons d’envoyer vos données Attio vers un tableur ou une base SQL.">
+<link rel="canonical" href="https://ada-s.com/blog/envoyer-automatiquement-donnees-attio-google-sheets-sql.html">
+
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://ada-s.com/blog/envoyer-automatiquement-donnees-attio-google-sheets-sql.html">
+<meta property="og:site_name" content="ADA's Group">
+<meta property="og:title" content="Comment envoyer automatiquement vos données Attio vers Google Sheets ou une base SQL ?">
+<meta property="og:description" content="Copie complète par API, workflow Attio, outil de synchro ou connecteur SQL : quatre façons d’envoyer vos données Attio vers un tableur ou une base SQL.">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:image" content="https://ada-s.com/assets/img/amaury.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="article:published_time" content="2026-10-24">
+<meta property="article:author" content="Amaury Amal">
+
+<link rel="icon" href="/assets/img/favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="/assets/img/favicon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700&family=Inter:wght@400;500&family=JetBrains+Mono:wght@500&family=Playfair+Display:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/style.css?v=5">
+<script src="/assets/js/analytics.js" defer></script>
+<script src="/assets/js/lead-magnet.js?v=3" defer></script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "Comment envoyer automatiquement vos données Attio vers Google Sheets ou une base SQL ?",
+      "description": "Copie complète par API, workflow Attio, outil de synchro ou connecteur SQL : quatre façons d’envoyer vos données Attio vers un tableur ou une base SQL.",
+      "datePublished": "2026-10-24",
+      "dateModified": "2026-10-24",
+      "inLanguage": "fr-FR",
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://ada-s.com/blog/envoyer-automatiquement-donnees-attio-google-sheets-sql.html"
+      },
+      "image": "https://ada-s.com/assets/img/amaury.jpg",
+      "articleSection": "Méthode",
+      "keywords": [
+        "Attio",
+        "export Attio",
+        "Attio Google Sheets",
+        "Attio n8n",
+        "Attio SQL",
+        "Attio data connectors",
+        "API Attio",
+        "workflows Attio"
+      ],
+      "author": {
+        "@type": "Person",
+        "name": "Amaury Amal",
+        "jobTitle": "Ingénieur process & automatisation IA",
+        "url": "https://ada-s.com/#qui",
+        "sameAs": [
+          "https://amauryamal.substack.com",
+          "https://attio.com/experts/adas-experts"
+        ]
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "ADA's Group",
+        "url": "https://ada-s.com/",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://ada-s.com/assets/img/logo-adas-group.png"
+        }
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Accueil",
+          "item": "https://ada-s.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://ada-s.com/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Comment envoyer automatiquement vos données Attio vers Google Sheets ou une base SQL ?",
+          "item": "https://ada-s.com/blog/envoyer-automatiquement-donnees-attio-google-sheets-sql.html"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Pourquoi ne pas mettre à jour seulement les lignes modifiées avec n8n ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Parce que l'API d'Attio ne permet pas de filtrer sur une date de modification. Il faudrait donc tout lire de toute façon, et une mise à jour ligne par ligne ne détecterait pas les records supprimés. Tant que le volume le permet, vider puis réécrire reste plus simple et plus sûr."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Existe-t-il un node Attio dans n8n ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Nous passons par un node HTTP Request générique, qui donne accès à tout l'API d'Attio. Des nodes communautaires existent, mais ils ne sont pas maintenus par n8n."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Comment bien structurer Attio avant d'exporter ses données ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Un export ne vaut que ce que vaut la structure : si vos données sont rangées au mauvais endroit, vos tableaux de bord le seront aussi. Le choix entre attribut, liste et objet custom est détaillé dans un article dédié."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+
+<header class="entete">
+  <div class="wrap entete__in">
+    <a class="marque" href="/">
+      <img class="marque__img" src="/assets/img/logo-adas-group.png" alt="ADA&rsquo;S Group" width="506" height="240">
+    </a>
+    <nav class="nav">
+      <a href="/#programmes">Nos programmes</a>
+      <a href="/#qui">Qui&nbsp;?</a>
+      <a href="/blog/">Blog</a>
+      <a class="btn" href="/rdv">Prendre RDV</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap" style="padding-top:72px;padding-bottom:96px">
+  <article class="article">
+
+    <div class="article__meta mono">
+      <span><a href="/blog/" style="text-decoration:none">&larr; Blog</a></span>
+      <span><time datetime="2026-10-24">24 octobre 2026</time></span>
+      <span>Méthode</span>
+      <span>8 min</span>
+    </div>
+
+    <h1>Comment envoyer automatiquement vos données Attio vers Google Sheets ou une base SQL&nbsp;?</h1>
+    <p class="article__chapo">Copie complète avec n8n, workflow Attio, outil de synchronisation ou data connectors SQL : quatre façons de sortir vos données d'Attio, avec ce que chacune coûte, ce qu'elle rate et le moment où elle cesse de suffire.</p>
+
+    <div class="article__corps">
+
+      <p class="mono" style="margin-bottom:24px">Mis à jour le 24/10/2026</p>
+
+      <p>Les rapports natifs d'Attio répondent aux questions courantes. Tôt ou tard, pourtant, la direction veut autre chose : la performance de chaque commercial, un funnel complet, ou un tableau de bord qui croise le CRM avec le reste de l'activité. Il faut alors sortir les données d'Attio, vers Google Sheets, Excel ou une base SQL, sans que personne ne les recopie à la main.</p>
+      <p>Nous suivrons un seul cas tout au long de cet article : une fintech dont nous avons construit le système Attio depuis zéro. L'activité d'appel de l'équipe remonte sur les records du CRM, et la direction voulait mesurer chaque liste d'appel, commercial par commercial, dans la même vue que le reste du funnel.</p>
+
+      <h2>La réponse courte</h2>
+      <p>Il existe quatre façons d'envoyer automatiquement vos données Attio ailleurs : recopier toute la base à intervalle régulier par l'API (avec n8n, par exemple), envoyer chaque modification au moment où elle se produit avec un workflow Attio, passer par un outil de synchronisation tiers, ou, sur le plan Enterprise, brancher vos outils d'analyse directement sur Attio grâce aux data connectors. La première est gratuite mais lourde dès que le volume grossit, la deuxième consomme un crédit Attio à chaque envoi, et la quatrième supprime la synchronisation elle-même.</p>
+
+      <h2>Pourquoi ne peut-on pas envoyer seulement ce qui a changé&nbsp;?</h2>
+      <p>Pour transférer uniquement les changements, il faudrait demander à l'API «&nbsp;donne-moi les records modifiés depuis une heure&nbsp;». Or l'API d'Attio ne propose pas cette question. Vous pouvez filtrer sur la date de création d'un record (<code>created_at</code>) ou sur la valeur de ses attributs, mais aucune date de modification n'est documentée comme filtre. Vous êtes donc obligé de tout reprendre, ou bien de réagir à chaque modification au moment où elle a lieu.</p>
+      <p>Ce constat donne trois logiques, qui restent vraies quel que soit l'outil. Soit vous <strong>recopiez tout</strong> : la destination est une copie jetable, que l'on vide et que l'on réécrit à chaque passage. Soit vous <strong>réagissez à chaque événement</strong> : chaque modification déclenche un envoi, et la destination met à jour la bonne ligne, ou la crée si elle n'existe pas encore (c'est l'«&nbsp;insert or update&nbsp;», ou upsert). Soit, enfin, vous <strong>lisez la source directement</strong>, sans copie du tout.</p>
+
+      <h2>Comment recopier toute la base avec l'API et n8n&nbsp;?</h2>
+      <p>C'est la méthode que nous avons mise en place en premier chez la fintech. On construit un workflow n8n par objet Attio, nommé d'après le slug de l'objet, et une feuille Google Sheets par objet, dans un dossier «&nbsp;Database&nbsp;» auquel personne ne touche. Les tableaux de bord vivent dans un autre dossier et importent leurs données depuis ces feuilles.</p>
+      <p>Chaque workflow tient en six étapes&nbsp;:</p>
+      <ol>
+        <li><strong>Un déclencheur planifié</strong> (Schedule Trigger). La fréquence se règle objet par objet : chez la fintech, l'objet le plus suivi tournait toutes les 30 minutes, les autres toutes les 2&nbsp;h&nbsp;30.</li>
+        <li><strong>Une requête HTTP</strong> en POST sur <code>api.attio.com/v2/objects/{slug}/records/query</code>, authentifiée par un token API créé dans Attio et stocké une seule fois comme credential dans n8n. En options, des lots de 50 items espacés de 500&nbsp;ms.</li>
+        <li><strong>Un éclatement de la réponse</strong> (Split Out) : un item par record.</li>
+        <li><strong>Une sélection explicite des attributs</strong> (Edit Fields). Vos tableaux de bord ciblent les colonnes par leur position : l'ordre des champs est donc un contrat. Une nouvelle donnée s'ajoute tout en bas de la liste, pour arriver à droite sans rien décaler.</li>
+        <li><strong>Deux branches</strong> : l'une vide la feuille (opération Clear) en conservant la ligne d'en-têtes, l'autre attend.</li>
+        <li><strong>Une fusion, puis un ajout des lignes</strong> (Append) sous les en-têtes.</li>
+      </ol>
+      <p>Deux points méritent votre attention. D'abord, la requête renvoie 500 records par défaut : au-delà, il faut une boucle de pagination (limit et offset), sans quoi les records en trop disparaissent sans aucune erreur, et vos totaux deviennent faux. Ensuite, ce qui coûte, c'est l'appel à l'API, pas le traitement dans n8n. Si vous ne voulez qu'une partie des records, filtrez donc dans le corps de la requête ; filtrer une fois les données arrivées dans n8n ne fait rien gagner.</p>
+      <p>Cette méthode ne se désynchronise jamais : un record supprimé dans Attio disparaît de la feuille au passage suivant. En revanche, plus le volume grossit, plus il devient lourd de tout transvaser. Le même principe vaut avec Excel ou Airtable, puisque n8n propose pour chacun des opérations équivalentes.</p>
+
+      <h2>Comment envoyer chaque modification avec un workflow Attio&nbsp;?</h2>
+      <p>La deuxième méthode se construit dans Attio lui-même. Un workflow démarre sur le déclencheur «&nbsp;Record updated&nbsp;» de l'objet choisi, puis envoie la donnée : soit avec l'app Google Sheets d'Attio («&nbsp;Find or create row&nbsp;», puis «&nbsp;Update row&nbsp;»), soit avec un bloc «&nbsp;Send HTTP request&nbsp;» vers l'outil de votre choix. C'est un vrai upsert : la ligne du record est retrouvée et mise à jour, ou créée si elle manque. Notez que ce déclencheur ne réagit pas aux valeurs saisies à la création du record : il faut un second workflow sur «&nbsp;Record created&nbsp;».</p>
+      <p>Le problème, ce sont les crédits. Dans Attio, chaque bloc qui écrit dans une app connectée ou qui envoie une requête HTTP consomme un crédit. Les plans incluent 250 crédits par mois sur Free, 1&nbsp;500 sur Plus et 10&nbsp;000 sur Pro (octobre 2026). Or chaque modification d'un record déclenche un envoi. Une équipe qui modifie 200 records par jour consomme donc environ 6&nbsp;000 crédits par mois pour ce seul workflow.</p>
+      <p>Cette méthode convient très bien à une entreprise qui démarre, dont le CRM est rempli à la main et peu modifié. En revanche, dès qu'un agent IA ou une intégration modifie vos records en permanence, elle montre vite ses limites. Chez la fintech, dont le CRM reçoit en continu les données de la plateforme, de l'outil d'appels et des webinaires, chaque écriture aurait déclenché un envoi, et donc un crédit.</p>
+
+      <h2>Un outil de synchronisation comme SyncPenguin peut-il faire le travail&nbsp;?</h2>
+      <p>Les outils de synchronisation tiers qui ont un connecteur Attio sont rares. SyncPenguin en fait partie : il synchronise les contacts d'Attio, dans un sens ou dans les deux, avec d'autres applications (Salesforce, HubSpot, Zoho CRM, Outlook et Office 365, Google Contacts, Notion, Shopify, entre autres). Il est facturé au nombre de flux et de mises à jour synchronisées par mois.</p>
+      <p>En revanche, d'après sa page Attio, il ne vise ni les tableurs ni les bases SQL. C'est donc une bonne solution pour faire parler Attio avec vos autres logiciels (agenda, contacts, stock), surtout si vous avez plusieurs usages de ce type, mais pas pour alimenter un reporting.</p>
+
+      <h2>Que changent les data connectors SQL d'Attio&nbsp;?</h2>
+      <p>C'est la nouveauté la plus importante. Attio <a href="https://attio.com/architecture" target="_blank" rel="noopener">annonce qu'il «&nbsp;parle SQL&nbsp;»</a> : les jointures, les calculs et les agrégations s'exécutent directement dans Attio. Les data connectors exposent vos données Attio en direct, sur le protocole PostgreSQL, avec des identifiants en lecture seule. N'importe quel outil capable de se connecter à une base PostgreSQL peut donc lire Attio comme une base : Metabase, Looker, Hex ou dbt, par exemple. Attio résume l'idée ainsi : «&nbsp;Skip the sync and go straight to the source.&nbsp;»</p>
+      <p>Pour le reporting, l'effet est considérable. Il n'y a plus de copie, donc plus de délai, plus de pagination à surveiller et plus de crédits consommés à chaque modification : vos tableaux de bord lisent la source elle-même. Trois limites demeurent toutefois. SQL n'est disponible que sur le plan Enterprise. L'accès est en lecture seule, avec un seul data connector par workspace. Et si vous voulez croiser Attio avec vos autres outils, il vous faut toujours un endroit où ces données se rencontrent, votre outil de BI ou votre propre base SQL. La direction prise par Attio reste claire : le CRM devient une source de données que l'on interroge, et non plus un logiciel dont on exporte des fichiers.</p>
+
+      <h2>Quelle méthode choisir&nbsp;?</h2>
+      <p>Si vous êtes sur le plan Enterprise, branchez vos outils d'analyse directement avec un data connector. Sinon, tout dépend du nombre de modifications : un CRM rempli à la main, avec peu de mouvements, se contente d'un workflow Attio ; un CRM alimenté par des intégrations ou des agents IA passe par une copie complète avec n8n, tant que le volume reste raisonnable. Au-delà de plusieurs dizaines de milliers de lignes, il est temps de construire une base SQL, alimentée par les événements d'Attio.</p>
+      <p>C'est exactement le chemin qu'a suivi la fintech. La copie complète vers Google Sheets a servi en premier, pour construire les tableaux de bord. Ses données alimentent aujourd'hui une base SQL, synchronisée à chaque modification et à chaque suppression, et reliée à un intranet de pilotage. Nous décrivons ces étapes dans <a href="/blog/faire-grandir-donnee-entreprise-tableur-crm-base-sql.html">Tableur, CRM, base SQL : comment faire grandir la donnée de votre entreprise&nbsp;?</a></p>
+
+      <h2>Questions fréquentes</h2>
+      <h3>Pourquoi ne pas mettre à jour seulement les lignes modifiées avec n8n&nbsp;?</h3>
+      <p>Parce que l'API d'Attio ne permet pas de filtrer sur une date de modification. Il faudrait donc tout lire de toute façon, et une mise à jour ligne par ligne ne détecterait pas les records supprimés. Tant que le volume le permet, vider puis réécrire reste plus simple et plus sûr.</p>
+      <h3>Existe-t-il un node Attio dans n8n&nbsp;?</h3>
+      <p>Nous passons par un node HTTP Request générique, qui donne accès à tout l'API d'Attio. Des nodes communautaires existent, mais ils ne sont pas maintenus par n8n.</p>
+      <h3>Comment bien structurer Attio avant d'exporter ses données&nbsp;?</h3>
+      <p>Un export ne vaut que ce que vaut la structure : si vos données sont rangées au mauvais endroit, vos tableaux de bord le seront aussi. Voir <a href="/blog/comment-arbitrer-entre-liste-attribut-objet-dans-attio.html">Attribut, liste ou objet custom dans Attio : comment choisir&nbsp;?</a></p>
+    </div>
+
+    <div class="fin-article">
+      <div>
+        <div class="mono">Vos données Attio ne sortent pas comme vous le voudriez&nbsp;?</div>
+        <p>Un export qui oublie des records, des crédits qui fondent, un passage à une base SQL à préparer&nbsp;? Appelez Amaury ou écrivez-lui directement : en dix minutes, il vous dit quelle méthode convient à votre volume. Par téléphone ou WhatsApp au <a href="tel:+33679341331">+33&nbsp;6&nbsp;79&nbsp;34&nbsp;13&nbsp;31</a> (<a href="https://wa.me/33679341331" target="_blank" rel="noopener">WhatsApp</a>), ou sur <a href="https://www.linkedin.com/in/amaury-amal" target="_blank" rel="noopener">LinkedIn</a>. Pour aller plus loin, le programme <a href="/experts/attio">ADA's Experts pour Attio</a> accompagne les équipes qui construisent leur Attio depuis zéro, et vous trouverez aussi <a href="https://attio.com/experts/adas-experts" target="_blank" rel="noopener">notre page dans l'annuaire des experts Attio</a>.</p>
+      </div>
+      <a class="btn" href="/rdv">Réserver 15 minutes &rarr;</a>
+    </div>
+
+
+  </article>
+</main>
+
+<footer class="pied">
+  <div class="wrap">
+    <div class="pied__grille">
+      <div>
+        <a class="marque" href="/">
+          <img class="marque__img marque__img--pied" src="/assets/img/logo-adas-group.png" alt="ADA&rsquo;S Group" width="506" height="240">
+        </a>
+        <p class="mono" style="margin-top:20px">Cabinet de conseil en organisation et méthodes</p>
+      </div>
+      <div>
+        <h4>Nous joindre</h4>
+        <ul>
+          <li><a href="/rdv">Prendre RDV</a></li>
+          <li><a href="mailto:amaury.amal@ada-s.com">amaury.amal@ada-s.com</a></li>
+          <li><a href="tel:+33679341331">+33 6 79 34 13 31</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Me suivre</h4>
+        <ul>
+          <li><a href="https://amauryamal.substack.com" target="_blank" rel="noopener">Substack</a></li>
+          <li><a href="https://forceclub.app" target="_blank" rel="noopener">Force Club</a></li>
+          <li><a href="/blog/">Blog</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="pied__bas mono">
+      <span>ADA&rsquo;S Group &middot; SASU &middot; Les Rousses</span>
+      <span><a href="/mentions-legales.html">Mentions légales</a></span>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
