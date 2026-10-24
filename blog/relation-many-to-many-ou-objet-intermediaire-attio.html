@@ -181,7 +181,7 @@
       <h2>Comment arrive-t-on, en général, à l'objet intermédiaire&nbsp;?</h2>
       <p>Rarement du premier coup. La plupart des équipes y arrivent par étapes, parce que chaque solution finit par atteindre sa limite.</p>
       <p>Au départ, la marque crée un attribut select «&nbsp;produit acheté&nbsp;» sur la personne. Cela fonctionne jusqu'au jour où une cliente achète un second produit : avec un select, la nouvelle valeur efface la précédente.</p>
-      <p>L'équipe passe donc au multi-select. Désormais, une cliente peut avoir plusieurs produits cochés. Cependant, chaque nouveau produit oblige à ajouter une option à la main, et les workflows deviennent pénibles : quand une option est cochée ou décochée, l'attribut porte plusieurs valeurs avant et plusieurs valeurs après, si bien qu'il devient difficile de déclencher une action sur un achat précis.</p>
+      <p>L'équipe passe donc au multi-select. Désormais, une cliente peut avoir plusieurs produits cochés. Cependant, chaque nouveau produit oblige à ajouter une option à la main, et les workflows deviennent pénibles : quand une option est cochée ou décochée, l'attribut porte plusieurs valeurs avant et plusieurs valeurs après, si bien qu'il devient difficile de déclencher une action sur un achat précis. Nous détaillons ces limites dans <a href="/blog/quand-eviter-le-multi-select-dans-attio.html">Multi-select dans Attio : ce qu'il permet, ses limites, et quand le garder</a>.</p>
       <p>L'étape suivante consiste à créer un objet Produit, relié aux personnes par une relation many-to-many : une cliente achète plusieurs produits, et un produit est acheté par plusieurs clientes. Le catalogue vit alors dans son propre objet. Vous pouvez même connecter votre boutique en ligne pour que chaque nouveau produit crée automatiquement son record dans Attio.</p>
       <p>Enfin, la marque veut savoir à quelle date le sweat a été acheté, avec quoi dans le même panier, et qui l'a ajouté au panier sans aller jusqu'au paiement. Or la relation many-to-many n'a aucun endroit où ranger ces informations. C'est à ce stade qu'il faut l'objet intermédiaire : la commande.</p>
 
@@ -217,7 +217,7 @@
       <h3>Une note sur le record ne suffit-elle pas pour suivre un achat&nbsp;?</h3>
       <p>Une note se lit, mais elle ne se compte pas. Dès que vous voulez mesurer quelque chose, il vous faut un objet.</p>
       <h3>Quand le multi-select devient-il un problème&nbsp;?</h3>
-      <p>Quand vous ajoutez des options au fil du temps, ou quand vous voulez déclencher des workflows sur une valeur précise.</p>
+      <p>Quand vous ajoutez des options au fil du temps, ou quand vous voulez déclencher des workflows sur une valeur précise. Voir <a href="/blog/quand-eviter-le-multi-select-dans-attio.html">Multi-select dans Attio : ce qu'il permet, ses limites, et quand le garder</a>.</p>
       <h3>Liste ou objet intermédiaire&nbsp;?</h3>
       <p>Une liste si l'information ne sert que le temps d'une action, un objet intermédiaire si vous voulez encore l'analyser ensuite. Voir <a href="/blog/comment-arbitrer-entre-liste-attribut-objet-dans-attio.html">Attribut, liste ou objet custom dans Attio : comment choisir&nbsp;?</a></p>
       <h3>Comment créer les commandes sans saisie manuelle&nbsp;?</h3>

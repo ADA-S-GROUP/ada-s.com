@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>Multi-select dans Attio : ce qu'il permet, ses limites, et quand le garder — ADA's Group</title>
+<meta name="description" content="Dans Attio, le multi-select se crée vite mais complique workflows, exports et saisie en masse. Ses limites, quand le garder et comment en sortir.">
+<link rel="canonical" href="https://ada-s.com/blog/quand-eviter-le-multi-select-dans-attio.html">
+
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://ada-s.com/blog/quand-eviter-le-multi-select-dans-attio.html">
+<meta property="og:site_name" content="ADA's Group">
+<meta property="og:title" content="Multi-select dans Attio : ce qu'il permet, ses limites, et quand le garder">
+<meta property="og:description" content="Dans Attio, le multi-select se crée vite mais complique workflows, exports et saisie en masse. Ses limites, quand le garder et comment en sortir.">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:image" content="https://ada-s.com/assets/img/amaury.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="article:published_time" content="2026-10-24">
+<meta property="article:author" content="Amaury Amal">
+
+<link rel="icon" href="/assets/img/favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="/assets/img/favicon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700&family=Inter:wght@400;500&family=JetBrains+Mono:wght@500&family=Playfair+Display:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/style.css?v=5">
+<script src="/assets/js/analytics.js" defer></script>
+<script src="/assets/js/lead-magnet.js?v=3" defer></script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "Multi-select dans Attio : ce qu'il permet, ses limites, et quand le garder",
+      "description": "Dans Attio, le multi-select se crée vite mais complique workflows, exports et saisie en masse. Ses limites, quand le garder et comment en sortir.",
+      "datePublished": "2026-10-24",
+      "dateModified": "2026-10-24",
+      "inLanguage": "fr-FR",
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://ada-s.com/blog/quand-eviter-le-multi-select-dans-attio.html"
+      },
+      "image": "https://ada-s.com/assets/img/amaury.jpg",
+      "articleSection": "Méthode",
+      "keywords": [
+        "Attio",
+        "multi-select Attio",
+        "attribut select Attio",
+        "workflows Attio",
+        "export Attio",
+        "modèle de données Attio"
+      ],
+      "author": {
+        "@type": "Person",
+        "name": "Amaury Amal",
+        "jobTitle": "Ingénieur process & automatisation IA",
+        "url": "https://ada-s.com/#qui",
+        "sameAs": [
+          "https://amauryamal.substack.com"
+        ]
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "ADA's Group",
+        "url": "https://ada-s.com/",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://ada-s.com/assets/img/logo-adas-group.png"
+        }
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Accueil",
+          "item": "https://ada-s.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://ada-s.com/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Multi-select dans Attio : ce qu'il permet, ses limites, et quand le garder",
+          "item": "https://ada-s.com/blog/quand-eviter-le-multi-select-dans-attio.html"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Combien d'options un multi-select peut-il contenir dans Attio ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Jusqu'à 5 000 options par attribut, selon l'aide d'Attio. En pratique, ce n'est jamais cette limite qui gêne, mais la maintenance d'une liste qui s'allonge."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Une relation à plusieurs valeurs pose-t-elle les mêmes problèmes ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "En partie. Dans les workflows, il faut aussi boucler sur les records reliés, et une vue affiche une bulle par record relié, non modifiable depuis la cellule. Mais chaque valeur reste un vrai record, que vous pouvez décrire et compter."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Par quoi remplacer un multi-select ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Par un objet relié en many-to-many si les options sont des choses à part entière, et par un objet intermédiaire si vous voulez décrire chaque lien."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+
+<header class="entete">
+  <div class="wrap entete__in">
+    <a class="marque" href="/">
+      <img class="marque__img" src="/assets/img/logo-adas-group.png" alt="ADA&rsquo;S Group" width="506" height="240">
+    </a>
+    <nav class="nav">
+      <a href="/#programmes">Nos programmes</a>
+      <a href="/#qui">Qui&nbsp;?</a>
+      <a href="/blog/">Blog</a>
+      <a class="btn" href="/rdv">Prendre RDV</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap" style="padding-top:72px;padding-bottom:96px">
+  <article class="article">
+
+    <div class="article__meta mono">
+      <span><a href="/blog/" style="text-decoration:none">&larr; Blog</a></span>
+      <span><time datetime="2026-10-24">24 octobre 2026</time></span>
+      <span>Méthode</span>
+      <span>6 min</span>
+    </div>
+
+    <h1>Multi-select dans Attio : ce qu'il permet, ses limites, et quand le garder</h1>
+    <p class="article__chapo">Un multi-select se crée en deux clics. Le coût arrive plus tard, dans les workflows, les exports et la saisie en masse. Voici ce qu'il bloque concrètement, les rares cas où il reste le bon choix, et comment en sortir quand il est déjà rempli.</p>
+
+    <div class="article__corps">
+
+      <p>Dans Attio, un attribut select peut accepter une seule valeur ou plusieurs. Dans le second cas, on parle de multi-select : vous créez une liste d'options, puis vous en cochez autant que nécessaire sur chaque record. C'est souvent le premier réflexe quand une personne doit pouvoir porter plusieurs valeurs à la fois.</p>
+      <p>Dans <a href="/blog/relation-many-to-many-ou-objet-intermediaire-attio.html">Attio : relation many-to-many ou objet intermédiaire, comment choisir&nbsp;?</a>, nous avons suivi une marque de vêtements qui passe d'un select à un multi-select pour noter les produits achetés par chaque cliente, puis à un objet Produit, et enfin à un objet Commande. Cet article s'arrête sur l'étape du multi-select : ce qu'il fait réellement, pourquoi il pose autant de problèmes, et dans quels cas vous pouvez le garder.</p>
+
+      <h2>La réponse courte</h2>
+      <p>Le multi-select fonctionne bien dans l'interface d'Attio, pour filtrer et afficher. En revanche, il devient pénible dès que la donnée sort de l'écran : dans un workflow, dans un export ou lors d'une modification en masse, parce qu'un même champ contient plusieurs valeurs à la fois. Gardez-le donc pour une liste d'options courte, qui ne bougera jamais, et sur laquelle aucun workflow ne doit réagir option par option. Dans les autres cas, préférez un objet relié.</p>
+
+      <h2>Que contient vraiment un multi-select&nbsp;?</h2>
+      <p>Un multi-select ne range pas une valeur, mais une liste de valeurs dans une seule case. Pour la marque de vêtements, la cliente qui a acheté un sweat et une parka porte «&nbsp;Sweat, Parka&nbsp;» dans son attribut «&nbsp;Produits achetés&nbsp;». En informatique, on appelle cela un tableau (un array).</p>
+      <p>Tant que vous restez dans les vues d'Attio, ce tableau ne se voit pas : vous filtrez sur «&nbsp;contient Sweat&nbsp;» et la vue affiche les bonnes clientes. Or tout ce qui sort de l'interface doit traiter ce tableau comme un ensemble, et c'est là que les difficultés commencent. Ce principe ne dépend pas d'Attio : les numéros de téléphone et les adresses email multiples posent exactement les mêmes problèmes, dans Attio comme dans n'importe quel outil.</p>
+
+      <h2>Pourquoi un multi-select complique-t-il les workflows&nbsp;?</h2>
+      <p>Imaginons que la marque veuille envoyer une séquence de conseils d'entretien à chaque cliente qui achète la parka. Avec un multi-select, ce scénario devient étonnamment difficile à construire, pour trois raisons.</p>
+      <p>D'abord, le déclencheur porte sur l'attribut entier, et non sur l'option ajoutée. Le workflow sait que «&nbsp;Produits achetés&nbsp;» a changé, mais il voit plusieurs valeurs avant et plusieurs valeurs après.</p>
+      <p>Ensuite, dans un bloc de condition, Attio ne propose que l'opérateur «&nbsp;is&nbsp;» sur un multi-select, là où les vues offrent «&nbsp;contient&nbsp;». Selon la documentation d'Attio, une condition sur un attribut à plusieurs valeurs est vraie dès qu'une des valeurs correspond. Ainsi, «&nbsp;is Parka&nbsp;» sera vrai pour une cliente qui vient d'ajouter un bonnet, si elle avait déjà la parka : la condition ne distingue pas ce qui vient d'être ajouté de ce qui était déjà là.</p>
+      <p>Enfin, pour déclencher des actions différentes selon l'option, vous ne pouvez pas brancher directement un switch. Il faut d'abord boucler sur toutes les valeurs du champ, puis placer un switch dans la boucle, et sur chaque branche la suite d'actions propre à cette option. Le workflow fonctionne, mais il devient lourd à maintenir.</p>
+      <p>Les mises à jour posent aussi problème. Dans le bloc qui modifie un record, les nouvelles valeurs s'ajoutent par défaut aux anciennes ; avec l'option «&nbsp;Replace existing values&nbsp;», elles les remplacent toutes. En revanche, aucun bloc ne retire une seule option. Notez enfin que les relations à plusieurs valeurs (une entreprise reliée à plusieurs contrats, par exemple) se comportent de la même façon dans les workflows.</p>
+
+      <h2>Que devient un multi-select quand vous exportez vos données&nbsp;?</h2>
+      <p>À l'export, Attio écrit toutes les valeurs dans une seule cellule, séparées par des virgules : «&nbsp;Sweat, Parka, Bonnet&nbsp;». L'information est bien là, mais elle n'est plus structurée.</p>
+      <p>Dans Excel ou Google Sheets, il faut alors des formules de recherche de texte pour savoir si une cliente a acheté la parka. Pire, un tableau croisé dynamique traite «&nbsp;Sweat, Parka&nbsp;» comme une valeur à part entière, distincte de «&nbsp;Sweat&nbsp;» et de «&nbsp;Parka&nbsp;». La parka n'est donc pas comptée là où vous l'attendez, et vos comptages deviennent faux sans que rien ne vous prévienne.</p>
+      <p>L'import pose le problème inverse. D'après le guide d'import d'Attio, les valeurs d'un multi-select se séparent par des virgules, si bien qu'un nom d'option ne peut pas en contenir. De plus, quand l'import met à jour des records existants, les valeurs importées s'ajoutent à celles déjà présentes, au lieu de les remplacer.</p>
+
+      <h2>Pourquoi la saisie en masse est-elle piégeuse&nbsp;?</h2>
+      <p>Supposons que la marque veuille ajouter «&nbsp;Bonnet&nbsp;» à cinquante clientes d'un coup. Le réflexe consiste à copier l'option et à la coller dans la colonne. Or le collage remplace le contenu de la cellule : chaque cliente se retrouve avec «&nbsp;Bonnet&nbsp;» seul, et ses achats précédents disparaissent.</p>
+      <p>De même, supprimer une option n'est pas anodin. La documentation d'Attio précise que la suppression retire aussi les données qui l'utilisaient, et qu'elle est irréversible. Un simple nettoyage de la liste d'options peut donc effacer une partie de votre historique.</p>
+
+      <h2>Dans quels cas pouvez-vous garder un multi-select&nbsp;?</h2>
+      <p>En pratique, nous en gardons très peu. Le cas le plus net est celui des canaux de publication. Prenons la même marque de vêtements, qui suit ses contenus dans un objet Contenu : chaque vidéo ou chaque post porte un multi-select «&nbsp;Canaux&nbsp;» (TikTok, Instagram, LinkedIn, compte de la marque ou compte du fondateur). Une agence marketing qui gère les contenus de ses clients a exactement le même besoin.</p>
+      <p>Ce multi-select tient parce que la liste est finie et ne bougera pas : il n'existe pas trente-six réseaux sociaux, et l'on n'ajoute pas un canal chaque mois. Par ailleurs, l'équipe veut seulement savoir sur quels canaux un contenu part, sans rien noter d'autre sur chaque canal.</p>
+      <p>Vous pouvez donc garder un multi-select si les quatre conditions suivantes sont réunies :</p>
+      <ul>
+        <li>la liste d'options est courte et vous ne prévoyez pas de l'allonger ;</li>
+        <li>aucun workflow ne doit réagir à l'ajout d'une option précise ;</li>
+        <li>vous n'avez rien à décrire sur chaque option cochée (ni date, ni quantité, ni résultat) ;</li>
+        <li>vous n'aurez pas besoin de compter finement ces valeurs dans un tableur.</li>
+      </ul>
+      <p>Dès qu'une condition tombe, le multi-select devient une dette. Si la marque voulait par exemple noter la date de publication et le nombre de vues sur chaque canal, il lui faudrait un objet Publication, relié au contenu et au canal, comme l'explique <a href="/blog/relation-many-to-many-ou-objet-intermediaire-attio.html">l'article sur l'objet intermédiaire</a>.</p>
+
+      <h2>Comment sortir d'un multi-select déjà rempli&nbsp;?</h2>
+      <p>Deux méthodes existent, selon le volume et la structure cible.</p>
+      <p>La première passe par un workflow. Vous créez la nouvelle structure (par exemple l'objet Produit relié aux personnes), puis un workflow boucle sur les valeurs du multi-select de chaque record et crée la relation correspondante. Elle s'impose quand la cible est un objet.</p>
+      <p>La seconde se fait à la main, directement dans une vue, et reste raisonnable jusqu'à une quinzaine d'options. Vous créez d'abord les nouveaux attributs. Ensuite, vous filtrez la vue sur «&nbsp;contient l'option A&nbsp;» : tous les records affichés portent cette option, vous pouvez donc coller la valeur dans la nouvelle colonne sans risque. Puis vous recommencez avec l'option B, puis la C. Comme chaque collage ne concerne que des records filtrés, vous êtes sûr d'obtenir la bonne donnée.</p>
+      <p>Avant de commencer, regardez si vos options ne combinent pas deux informations. Supposons que la marque ait créé des options comme «&nbsp;Sweat précommandé&nbsp;», «&nbsp;Sweat livré&nbsp;», «&nbsp;Parka précommandée&nbsp;», «&nbsp;Parka livrée&nbsp;». Il y a en réalité deux niveaux : le produit et l'étape. Vous pouvez alors créer un attribut par produit, puis filtrer sur «&nbsp;Sweat précommandé&nbsp;» et coller «&nbsp;précommandé&nbsp;» dans la colonne Sweat, et ainsi de suite. En traitant les étapes dans l'ordre, la dernière collée écrase la précédente, ce qui laisse bien l'étape la plus avancée. Si toutefois la liste des produits continue de grandir, un attribut par produit ne fera que déplacer le problème : visez plutôt un objet.</p>
+
+      <h2>Questions fréquentes</h2>
+      <h3>Combien d'options un multi-select peut-il contenir dans Attio&nbsp;?</h3>
+      <p>Jusqu'à 5&nbsp;000 options par attribut, selon l'aide d'Attio. En pratique, ce n'est jamais cette limite qui gêne, mais la maintenance d'une liste qui s'allonge.</p>
+      <h3>Une relation à plusieurs valeurs pose-t-elle les mêmes problèmes&nbsp;?</h3>
+      <p>En partie. Dans les workflows, il faut aussi boucler sur les records reliés. Dans une vue, si vous affichez un attribut des records reliés (une date, par exemple), Attio montre une bulle par record, que vous ne pouvez pas modifier depuis cette cellule puisqu'il ne sait pas de quel record il s'agit. La relation garde toutefois un avantage décisif : chaque valeur est un vrai record, que vous pouvez décrire et compter.</p>
+      <h3>Par quoi remplacer un multi-select&nbsp;?</h3>
+      <p>Par un objet relié en many-to-many si les options sont des choses à part entière, et par un objet intermédiaire si vous voulez décrire chaque lien. Le cheminement complet est dans <a href="/blog/relation-many-to-many-ou-objet-intermediaire-attio.html">Attio : relation many-to-many ou objet intermédiaire, comment choisir&nbsp;?</a></p>
+    </div>
+
+    <div class="fin-article">
+      <div>
+        <div class="mono">Un multi-select vous bloque&nbsp;?</div>
+        <p>Un workflow qui ne se déclenche pas comme prévu, un export inexploitable, un champ à migrer&nbsp;? Appelez Amaury ou écrivez-lui directement : en dix minutes, il vous dit comment vous y prendre. Par téléphone ou WhatsApp au <a href="tel:+33679341331">+33&nbsp;6&nbsp;79&nbsp;34&nbsp;13&nbsp;31</a> (<a href="https://wa.me/33679341331" target="_blank" rel="noopener">WhatsApp</a>), ou sur <a href="https://www.linkedin.com/in/amaury-amal" target="_blank" rel="noopener">LinkedIn</a>. Pour aller plus loin, le programme <a href="/experts/attio">ADA's Experts pour Attio</a> accompagne les équipes qui construisent leur Attio depuis zéro.</p>
+      </div>
+      <a class="btn" href="/rdv">Réserver 15 minutes &rarr;</a>
+    </div>
+
+
+  </article>
+</main>
+
+<footer class="pied">
+  <div class="wrap">
+    <div class="pied__grille">
+      <div>
+        <a class="marque" href="/">
+          <img class="marque__img marque__img--pied" src="/assets/img/logo-adas-group.png" alt="ADA&rsquo;S Group" width="506" height="240">
+        </a>
+        <p class="mono" style="margin-top:20px">Cabinet de conseil en organisation et méthodes</p>
+      </div>
+      <div>
+        <h4>Nous joindre</h4>
+        <ul>
+          <li><a href="/rdv">Prendre RDV</a></li>
+          <li><a href="mailto:amaury.amal@ada-s.com">amaury.amal@ada-s.com</a></li>
+          <li><a href="tel:+33679341331">+33 6 79 34 13 31</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Me suivre</h4>
+        <ul>
+          <li><a href="https://amauryamal.substack.com" target="_blank" rel="noopener">Substack</a></li>
+          <li><a href="https://forceclub.app" target="_blank" rel="noopener">Force Club</a></li>
+          <li><a href="/blog/">Blog</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="pied__bas mono">
+      <span>ADA&rsquo;S Group &middot; SASU &middot; Les Rousses</span>
+      <span><a href="/mentions-legales.html">Mentions légales</a></span>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
