@@ -114,7 +114,7 @@
           "name": "Existe-t-il un node Attio dans n8n ?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Nous passons par un node HTTP Request générique, qui donne accès à tout l'API d'Attio. Des nodes communautaires existent, mais ils ne sont pas maintenus par n8n."
+            "text": "Nous passons par un node HTTP Request générique, qui donne accès à toute l'API d'Attio. Des nodes communautaires existent, mais ils ne sont pas maintenus par n8n."
           }
         },
         {
@@ -186,7 +186,7 @@
         <li><strong>Une fusion, puis un ajout des lignes</strong> (Append) sous les en-têtes.</li>
       </ol>
       <p>Deux points méritent votre attention. D'abord, la requête renvoie 500 records par défaut : au-delà, il faut une boucle de pagination (limit et offset), sans quoi les records en trop disparaissent sans aucune erreur, et vos totaux deviennent faux. Ensuite, ce qui coûte, c'est l'appel à l'API, pas le traitement dans n8n. Si vous ne voulez qu'une partie des records, filtrez donc dans le corps de la requête ; filtrer une fois les données arrivées dans n8n ne fait rien gagner.</p>
-      <p>Cette méthode ne se désynchronise jamais : un record supprimé dans Attio disparaît de la feuille au passage suivant. En revanche, plus le volume grossit, plus il devient lourd de tout transvaser. Le même principe vaut avec Excel ou Airtable, puisque n8n propose pour chacun des opérations équivalentes.</p>
+      <p>Cette méthode ne se désynchronise jamais : un record supprimé dans Attio disparaît de la feuille au passage suivant. En revanche, plus le volume grossit, plus il devient lourd de tout transvaser. Le même principe vaut avec Excel, pour lequel n8n propose aussi une opération Clear. Airtable n'en a pas dans n8n : on y passe plutôt par «&nbsp;Create or Update&nbsp;», un upsert sur l'identifiant du record.</p>
 
       <h2>Comment envoyer chaque modification avec un workflow Attio&nbsp;?</h2>
       <p>La deuxième méthode se construit dans Attio lui-même. Un workflow démarre sur le déclencheur «&nbsp;Record updated&nbsp;» de l'objet choisi, puis envoie la donnée : soit avec l'app Google Sheets d'Attio («&nbsp;Find or create row&nbsp;», puis «&nbsp;Update row&nbsp;»), soit avec un bloc «&nbsp;Send HTTP request&nbsp;» vers l'outil de votre choix. C'est un vrai upsert : la ligne du record est retrouvée et mise à jour, ou créée si elle manque. Notez que ce déclencheur ne réagit pas aux valeurs saisies à la création du record : il faut un second workflow sur «&nbsp;Record created&nbsp;».</p>
@@ -209,7 +209,7 @@
       <h3>Pourquoi ne pas mettre à jour seulement les lignes modifiées avec n8n&nbsp;?</h3>
       <p>Parce que l'API d'Attio ne permet pas de filtrer sur une date de modification. Il faudrait donc tout lire de toute façon, et une mise à jour ligne par ligne ne détecterait pas les records supprimés. Tant que le volume le permet, vider puis réécrire reste plus simple et plus sûr.</p>
       <h3>Existe-t-il un node Attio dans n8n&nbsp;?</h3>
-      <p>Nous passons par un node HTTP Request générique, qui donne accès à tout l'API d'Attio. Des nodes communautaires existent, mais ils ne sont pas maintenus par n8n.</p>
+      <p>Nous passons par un node HTTP Request générique, qui donne accès à toute l'API d'Attio. Des nodes communautaires existent, mais ils ne sont pas maintenus par n8n.</p>
       <h3>Comment bien structurer Attio avant d'exporter ses données&nbsp;?</h3>
       <p>Un export ne vaut que ce que vaut la structure : si vos données sont rangées au mauvais endroit, vos tableaux de bord le seront aussi. Voir <a href="/blog/comment-arbitrer-entre-liste-attribut-objet-dans-attio.html">Attribut, liste ou objet custom dans Attio : comment choisir&nbsp;?</a></p>
     </div>
