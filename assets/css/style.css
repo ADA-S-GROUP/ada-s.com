@@ -121,6 +121,10 @@ a{ color:inherit; }
 }
 .btn--ligne:hover{ border-color:var(--encre); opacity:1; }
 
+/* Vert WhatsApp assombri pour garder un texte blanc lisible */
+.btn--whatsapp{ background:#1a8f47; border-color:#1a8f47; color:#fff; gap:8px; }
+.btn--whatsapp svg{ flex:none; }
+
 /* ---------- En-tete ---------- */
 
 .entete{
@@ -254,6 +258,7 @@ h1,h2,h3{
 }
 .vignette h3{ font-size:16px; letter-spacing:-.01em; }
 .vignette p{ font-size:14px; margin:8px 0 18px; }
+.vignette__boutons{ display:flex; flex-wrap:wrap; gap:8px; }
 
 /* ---------- Offres ---------- */
 
