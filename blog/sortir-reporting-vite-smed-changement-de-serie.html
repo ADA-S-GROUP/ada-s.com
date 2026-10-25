@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>Comment sortir un reporting aussi vite qu'une usine change de série ? — ADA's Group</title>
+<meta name="description" content="Une presse Volkswagen change de série en 3 minutes. La méthode SMED appliquée à vos données : standardiser, brancher, et sortir un reporting en minutes.">
+<link rel="canonical" href="https://ada-s.com/blog/sortir-reporting-vite-smed-changement-de-serie.html">
+
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://ada-s.com/blog/sortir-reporting-vite-smed-changement-de-serie.html">
+<meta property="og:site_name" content="ADA's Group">
+<meta property="og:title" content="Comment sortir un reporting aussi vite qu'une usine change de série ?">
+<meta property="og:description" content="Une presse Volkswagen change de série en 3 minutes. La méthode SMED appliquée à vos données : standardiser, brancher, et sortir un reporting en minutes.">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:image" content="https://ada-s.com/assets/img/blog/press-shop-volkswagen-bratislava.webp">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="article:published_time" content="2026-10-25">
+<meta property="article:author" content="Amaury Amal">
+
+<link rel="icon" href="/assets/img/favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="/assets/img/favicon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700&family=Inter:wght@400;500&family=JetBrains+Mono:wght@500&family=Playfair+Display:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/style.css?v=5">
+<script src="/assets/js/analytics.js" defer></script>
+<script src="/assets/js/lead-magnet.js?v=2" defer></script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "Comment sortir un reporting aussi vite qu'une usine change de série ?",
+      "description": "Une presse Volkswagen change de série en 3 minutes. La méthode SMED appliquée à vos données : standardiser, brancher, et sortir un reporting en minutes.",
+      "datePublished": "2026-10-25",
+      "dateModified": "2026-10-25",
+      "inLanguage": "fr-FR",
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://ada-s.com/blog/sortir-reporting-vite-smed-changement-de-serie.html"
+      },
+      "image": "https://ada-s.com/assets/img/blog/press-shop-volkswagen-bratislava.webp",
+      "articleSection": "Méthode",
+      "keywords": [
+        "SMED",
+        "changement de série",
+        "Lean Office",
+        "reporting",
+        "standardisation des données",
+        "poka-yoke"
+      ],
+      "author": {
+        "@type": "Person",
+        "name": "Amaury Amal",
+        "jobTitle": "Ingénieur process & automatisation IA",
+        "url": "https://ada-s.com/#qui",
+        "sameAs": [
+          "https://amauryamal.substack.com"
+        ]
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "ADA's Group",
+        "url": "https://ada-s.com/",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://ada-s.com/assets/img/logo-adas-group.png"
+        }
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Accueil", "item": "https://ada-s.com/" },
+        { "@type": "ListItem", "position": 2, "name": "Blog", "item": "https://ada-s.com/blog/" },
+        { "@type": "ListItem", "position": 3, "name": "Comment sortir un reporting aussi vite qu'une usine change de série ?", "item": "https://ada-s.com/blog/sortir-reporting-vite-smed-changement-de-serie.html" }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Qu'est-ce que le SMED ?",
+          "acceptedAnswer": { "@type": "Answer", "text": "C'est une méthode du Lean, formalisée par Shigeo Shingo, pour réduire le temps de changement de série d'une machine à moins de dix minutes. Elle sépare les opérations qui exigent l'arrêt de la machine de celles qui peuvent se faire avant, puis fait passer le maximum d'opérations du second côté." }
+        },
+        {
+          "@type": "Question",
+          "name": "Qu'est-ce que le Lean Office ?",
+          "acceptedAnswer": { "@type": "Answer", "text": "C'est l'application du Lean management aux processus administratifs et de service : traitement des demandes, validations, facturation, reporting. Les principes restent ceux de l'usine, seul l'objet change : on fait circuler de l'information plutôt que des pièces." }
+        },
+        {
+          "@type": "Question",
+          "name": "Faut-il un outil particulier pour construire la tuyauterie ?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Non. On commence par standardiser le rapport et la saisie, car c'est ce qui rend la tuyauterie possible. L'outil dépend ensuite de la maturité de votre donnée, du tableur à la base SQL : nous le détaillons dans l'article « Tableur, CRM, base SQL : comment faire grandir la donnée de votre entreprise ? »." }
+        },
+        {
+          "@type": "Question",
+          "name": "Par quel rapport commencer ?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Par celui qui vous coûte le plus à chaque édition, ou par celui qui vous oblige à relancer le plus de monde. C'est souvent le reporting qui remonte jusqu'au dirigeant." }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+
+<header class="entete">
+  <div class="wrap entete__in">
+    <a class="marque" href="/">
+      <img class="marque__img" src="/assets/img/logo-adas-group.png" alt="ADA&rsquo;S Group" width="506" height="240">
+    </a>
+    <nav class="nav">
+      <a href="/#programmes">Nos programmes</a>
+      <a href="/#qui">Qui&nbsp;?</a>
+      <a href="/blog/">Blog</a>
+      <a class="btn" href="/rdv">Prendre RDV</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap" style="padding-top:72px;padding-bottom:96px">
+  <article class="article">
+
+    <div class="article__meta mono">
+      <span><a href="/blog/" style="text-decoration:none">&larr; Blog</a></span>
+      <span>Mis à jour le <time datetime="2026-10-25">25 octobre 2026</time></span>
+      <span>Méthode</span>
+      <span>7 min</span>
+    </div>
+
+    <h1>Comment sortir un reporting aussi vite qu'une usine change de série ?</h1>
+    <p class="article__chapo">Une presse Volkswagen change de série en trois minutes parce que tout est prêt avant l'arrêt. La même méthode, appliquée à vos données, permet de sortir un reporting en quelques minutes.</p>
+
+    <!-- Droits des photos press shop et presse OP.40 à confirmer avant publication (visuels Volkswagen ou ILSSI ?). Ajouter un crédit dans la légende si besoin. -->
+    <figure style="margin:48px 0 0">
+      <img src="/assets/img/blog/press-shop-volkswagen-bratislava.webp" alt="Atelier d'emboutissage de l'usine Volkswagen de Bratislava : presses Schuler et outils de presse rangés au plus près de la ligne" width="1600" height="1065" style="height:auto;border-radius:4px">
+      <figcaption class="mono" style="margin-top:12px;font-size:12px;color:var(--acier-700)">L'atelier d'emboutissage de Volkswagen à Bratislava. Les blocs orange sont des outils de presse.</figcaption>
+    </figure>
+
+    <div class="article__corps">
+      <p>Le Lean management est né dans l'industrie automobile, pour faire circuler des pièces sans attente ni gaspillage. Depuis, il a quitté l'usine : appliqué aux processus de bureau, on l'appelle le Lean Office. Ce qui circule n'y est plus une pièce, mais une information : une demande, une validation, un chiffre, un reporting.</p>
+      <p>En septembre 2026, nous étions à Bratislava pour la conférence de l'International Lean Six Sigma Institute (ILSSI), consacrée au futur du Lean et du Six Sigma avec l'IA. Au programme, entre autres, la visite de l'usine Volkswagen de la ville. Et c'est dans son atelier d'emboutissage que nous avons trouvé la réponse la plus concrète à une question que se posent beaucoup de dirigeants : pourquoi faut-il des jours pour sortir un reporting que l'on refait pourtant tous les mois ?</p>
+
+      <figure style="margin:40px 0">
+        <img src="/assets/img/blog/groupe-ilssi-volkswagen-slovakia.webp" alt="Participants de la conférence ILSSI 2026 devant l'usine Volkswagen Slovakia à Bratislava" width="1600" height="1200" loading="lazy" style="height:auto;border-radius:4px">
+        <figcaption class="mono" style="margin-top:12px;font-size:12px;color:var(--acier-700)">Les participants de la conférence ILSSI 2026 devant l'usine Volkswagen Slovakia.</figcaption>
+      </figure>
+
+      <p><strong>La vitesse se prépare avant, pas pendant. À l'usine, les presses changent de série en quelques minutes parce que tout est prêt avant l'arrêt. Pour vos données, c'est la même chose : on standardise qui saisit quelle donnée et quand, on construit la tuyauterie qui l'amène au bon endroit, puis on branche un rapport standardisé.</strong> Dès lors, le reporting se lance en quelques minutes au lieu d'être reconstruit à la main à chaque fois.</p>
+
+      <h2>Qu'avons-nous vu dans l'atelier d'emboutissage ?</h2>
+      <p>Six presses travaillent côte à côte. Un robot dépose une tôle d'acier et, avant même qu'il soit reparti, la presse descend déjà. Elle remonte, et le robot est déjà là pour prendre la pièce et la passer à la presse suivante. Autrement dit, rien n'attend : ni la tôle, ni la presse, ni le robot.</p>
+
+      <figure style="margin:40px 0">
+        <img src="/assets/img/blog/presse-en-action-op40.webp" alt="Outil d'emboutissage en action : un bras robotisé transfère la pièce vers l'opération suivante" width="1600" height="895" loading="lazy" style="height:auto;border-radius:4px">
+        <figcaption class="mono" style="margin-top:12px;font-size:12px;color:var(--acier-700)">Un outil de presse en action : le bras robotisé emmène déjà la pièce vers l'opération suivante.</figcaption>
+      </figure>
+
+      <p>Mais le plus impressionnant n'était pas la cadence. C'était le changement de série : pour passer les six presses sur une nouvelle pièce, il faut environ trois minutes. Or changer de série, c'est sortir des outils massifs et en installer d'autres. Comment est-ce possible ?</p>
+
+      <h2>Pourquoi un changement de série peut-il prendre trois minutes ?</h2>
+      <p>Grâce au SMED (Single Minute Exchange of Die), la méthode formalisée par Shigeo Shingo pour changer de série en moins de dix minutes. Son idée de départ est simple : un changement de série se compose de deux types d'opérations.</p>
+      <ul>
+        <li><strong>Les opérations internes</strong>, qui ne peuvent se faire que machine arrêtée : sortir l'ancien outil, mettre le nouveau en place.</li>
+        <li><strong>Les opérations externes</strong>, qui peuvent se faire pendant que la machine tourne encore : aller chercher l'outil, le préparer, vérifier qu'il ne manque rien.</li>
+      </ul>
+      <p>Le SMED consiste donc à faire passer le maximum d'opérations du côté externe, puis à standardiser ce qui reste : mêmes fixations, mêmes réglages, même séquence à chaque fois. Ainsi, quand la presse s'arrête, il ne reste presque plus rien à faire. D'ailleurs, sur la photo d'ouverture, on voit les outils de presse (les blocs orange) rangés au plus près de la ligne.</p>
+
+      <h2>Quel est l'équivalent du changement de série dans un bureau ?</h2>
+      <p>Transposons terme à terme :</p>
+      <ul>
+        <li><strong>la presse</strong>, c'est votre rapport : le reporting mensuel, le tableau de bord du comité, le point investisseurs ;</li>
+        <li><strong>l'outil</strong>, c'est le modèle de ce rapport : ses indicateurs, leurs calculs, leur mise en forme ;</li>
+        <li><strong>la tôle</strong>, c'est la donnée qui alimente le rapport ;</li>
+        <li><strong>le changement de série</strong>, c'est passer au mois suivant, à un autre client, à une autre équipe.</li>
+      </ul>
+      <p>Dans la plupart des entreprises, pourtant, tout se fait « machine arrêtée ». La veille de l'échéance, quelqu'un cherche les chiffres, exporte trois outils, recopie, corrige les écarts, remet en forme. Ce sont des opérations internes : elles commencent seulement quand on a besoin du rapport, et c'est pourquoi le rapport prend des jours.</p>
+
+      <h2>Comment préparer vos données comme un changement de série ?</h2>
+      <p>L'objectif est le même qu'à l'usine : que tout soit prêt avant l'arrêt. Concrètement, en quatre étapes.</p>
+      <p><strong>1. Standardiser le rapport final.</strong> C'est l'outil de la presse. On fixe une fois pour toutes les indicateurs, leur définition et leur calcul. Tant que le rapport change de forme à chaque édition, rien d'autre ne peut se standardiser.</p>
+      <p><strong>2. Standardiser la saisie.</strong> Pour chaque donnée du rapport : qui la saisit, dans quel outil, à quel moment, sous quelle forme. La donnée est alors saisie au fil de l'eau, par la personne qui la connaît, pendant que « la machine tourne ». C'est l'opération externe du SMED.</p>
+      <p><strong>3. Construire la tuyauterie.</strong> La donnée saisie doit remonter seule jusqu'au rapport, sans export ni copier-coller : c'est le robot qui transfère la tôle d'une presse à l'autre.</p>
+      <p><strong>4. Brancher le rapport sur la tuyauterie.</strong> Le modèle standardisé lit directement les données. Dès lors, sortir le rapport revient à changer de série : on lance, et il est prêt.</p>
+      <p>Enfin, un dernier principe de l'usine s'applique : une pièce mal positionnée ne doit pas pouvoir entrer dans l'outil. Le Lean appelle ça un poka-yoke, ou détrompeur. Au bureau, c'est un champ obligatoire, une liste de choix fermée, un format imposé à la saisie. Ainsi, l'erreur est bloquée à l'entrée au lieu d'être corrigée la veille de l'échéance.</p>
+
+      <h2>À quoi ça ressemble sur un cas concret ?</h2>
+      <p>Prenons le reporting mensuel d'une PME, présenté au comité de direction.</p>
+      <p>Avant, chaque fin de mois ressemble à un changement de série fait entièrement machine arrêtée. Les ventes viennent du CRM, la trésorerie de la banque, les effectifs d'un tableur RH. Quelqu'un exporte, recopie, découvre qu'un commercial n'a pas renseigné ses montants, relance, corrige, puis remet en forme. Le rapport sort, mais il a mobilisé une personne pendant des jours, et personne n'est sûr qu'il ne contient pas d'erreur.</p>
+      <p>Après, le modèle du rapport est figé. Chaque donnée a un responsable et un moment de saisie : le commercial renseigne le montant au moment où il passe une affaire en « gagnée », et le CRM refuse de valider l'étape sans ce montant. C'est le détrompeur. Les données remontent ensuite automatiquement vers une base unique, sur laquelle le rapport est branché.</p>
+      <p>Résultat : passer du rapport de mars à celui d'avril revient à changer de série. Mêmes outils, nouvelle tôle, et le rapport sort en quelques minutes. Mieux encore, le même modèle peut servir pour une autre équipe ou une autre filiale : c'est une nouvelle série, pas un nouveau chantier.</p>
+      <p>C'est notre point de départ chez ADA's Group : regarder les opérations d'une entreprise comme une ligne de production, et préparer avant ce qui se fait aujourd'hui dans l'urgence.</p>
+
+      <h2>Questions fréquentes</h2>
+      <h3>Qu'est-ce que le SMED ?</h3>
+      <p>C'est une méthode du Lean, formalisée par Shigeo Shingo, pour réduire le temps de changement de série d'une machine à moins de dix minutes. Elle sépare les opérations qui exigent l'arrêt de la machine de celles qui peuvent se faire avant, puis fait passer le maximum d'opérations du second côté.</p>
+      <h3>Qu'est-ce que le Lean Office ?</h3>
+      <p>C'est l'application du Lean management aux processus administratifs et de service : traitement des demandes, validations, facturation, reporting. Les principes restent ceux de l'usine, seul l'objet change : on fait circuler de l'information plutôt que des pièces.</p>
+      <h3>Faut-il un outil particulier pour construire la tuyauterie ?</h3>
+      <p>Non. On commence par standardiser le rapport et la saisie, car c'est ce qui rend la tuyauterie possible. L'outil dépend ensuite de la maturité de votre donnée, du tableur à la base SQL : nous le détaillons dans <a href="/blog/faire-grandir-donnee-entreprise-tableur-crm-base-sql.html">Tableur, CRM, base SQL : comment faire grandir la donnée de votre entreprise ?</a></p>
+      <h3>Par quel rapport commencer ?</h3>
+      <p>Par celui qui vous coûte le plus à chaque édition, ou par celui qui vous oblige à relancer le plus de monde. C'est souvent le reporting qui remonte jusqu'au dirigeant.</p>
+    </div>
+
+    <div class="fin-article">
+      <div>
+        <div class="mono">La suite</div>
+        <p>Votre reporting se reconstruit encore à la main à chaque échéance ? On regarde ensemble l'un de vos rapports et ce qu&rsquo;il faudrait préparer en amont, en 30 minutes.</p>
+      </div>
+      <a class="btn" href="/rdv">Réserver l&rsquo;appel &rarr;</a>
+    </div>
+
+  </article>
+</main>
+
+<footer class="pied">
+  <div class="wrap">
+    <div class="pied__grille">
+      <div>
+        <a class="marque" href="/">
+          <img class="marque__img marque__img--pied" src="/assets/img/logo-adas-group.png" alt="ADA&rsquo;S Group" width="506" height="240">
+        </a>
+        <p class="mono" style="margin-top:20px">Cabinet de conseil en organisation et méthodes</p>
+      </div>
+      <div>
+        <h4>Nous joindre</h4>
+        <ul>
+          <li><a href="/rdv">Prendre RDV</a></li>
+          <li><a href="mailto:amaury.amal@ada-s.com">amaury.amal@ada-s.com</a></li>
+          <li><a href="tel:+33679341331">+33 6 79 34 13 31</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Me suivre</h4>
+        <ul>
+          <li><a href="https://amauryamal.substack.com" target="_blank" rel="noopener">Substack</a></li>
+          <li><a href="https://forceclub.app" target="_blank" rel="noopener">Force Club</a></li>
+          <li><a href="/blog/">Blog</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="pied__bas mono">
+      <span>ADA&rsquo;S Group &middot; SASU &middot; Genève &middot; CH-FR</span>
+      <span><a href="/mentions-legales.html">Mentions légales</a></span>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

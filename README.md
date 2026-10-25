@@ -30,6 +30,7 @@ assets/css/style.css     Design system V0.1, fichier unique
 assets/img/              logo-adas-group.png, logo-adas-first.png, favicon-32/180.png, amaury.jpg,
                          attio-logo.svg et attio-symbole.svg (kit presse Attio, page Experts)
                          amaury.png est la source du portrait, non utilisée par le site
+assets/img/blog/         Images des articles, en webp 1600 px (une par usage, nommée d'après son sujet)
 ```
 
 ## Publier un article

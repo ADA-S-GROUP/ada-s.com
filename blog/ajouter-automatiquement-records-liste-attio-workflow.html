@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>Attio : comment ajouter automatiquement des records à une liste avec un workflow ? — ADA's Group</title>
+<meta name="description" content="Un workflow Attio en quatre blocs ajoute chaque record à la bonne liste, sans doublon, avec son statut de départ. Et la liste devient une file de travail.">
+<link rel="canonical" href="https://ada-s.com/blog/ajouter-automatiquement-records-liste-attio-workflow.html">
+
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://ada-s.com/blog/ajouter-automatiquement-records-liste-attio-workflow.html">
+<meta property="og:site_name" content="ADA's Group">
+<meta property="og:title" content="Attio : comment ajouter automatiquement des records à une liste avec un workflow ?">
+<meta property="og:description" content="Un workflow Attio en quatre blocs ajoute chaque record à la bonne liste, sans doublon, avec son statut de départ. Et la liste devient une file de travail.">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:image" content="https://ada-s.com/assets/img/amaury.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="article:published_time" content="2026-10-25">
+<meta property="article:author" content="Amaury Amal">
+
+<link rel="icon" href="/assets/img/favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="/assets/img/favicon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700&family=Inter:wght@400;500&family=JetBrains+Mono:wght@500&family=Playfair+Display:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/style.css?v=5">
+<script src="/assets/js/analytics.js" defer></script>
+<script src="/assets/js/lead-magnet.js?v=3" defer></script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "Attio : comment ajouter automatiquement des records à une liste avec un workflow ?",
+      "description": "Un workflow Attio en quatre blocs ajoute chaque record à la bonne liste, sans doublon, avec son statut de départ. Et la liste devient une file de travail.",
+      "datePublished": "2026-10-25",
+      "dateModified": "2026-10-25",
+      "inLanguage": "fr-FR",
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://ada-s.com/blog/ajouter-automatiquement-records-liste-attio-workflow.html"
+      },
+      "image": "https://ada-s.com/assets/img/amaury.jpg",
+      "articleSection": "Méthode",
+      "keywords": [
+        "Attio",
+        "liste Attio",
+        "workflow Attio",
+        "Add record to list",
+        "Attribute value changed",
+        "automatisation Attio"
+      ],
+      "author": {
+        "@type": "Person",
+        "name": "Amaury Amal",
+        "jobTitle": "Ingénieur process & automatisation IA",
+        "url": "https://ada-s.com/#qui",
+        "sameAs": [
+          "https://amauryamal.substack.com"
+        ]
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "ADA's Group",
+        "url": "https://ada-s.com/",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://ada-s.com/assets/img/logo-adas-group.png"
+        }
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Accueil",
+          "item": "https://ada-s.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://ada-s.com/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Attio : comment ajouter automatiquement des records à une liste avec un workflow ?",
+          "item": "https://ada-s.com/blog/ajouter-automatiquement-records-liste-attio-workflow.html"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Faut-il un workflow pour chaque liste ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Non. Une liste créée pour une action ponctuelle, sur un groupe connu d'avance, se remplit très bien par un import. Le workflow se justifie quand de nouveaux records entrent dans le groupe en continu."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Combien de crédits consomme ce workflow ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Dans le nouveau builder d'Attio, le déclencheur, le filtre et la recherche ne consomment rien. Seul l'ajout à la liste coûte un crédit, et uniquement pour les records qui remplissent le critère."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Peut-on relancer automatiquement les records d'une liste ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Oui, en inscrivant chaque record dans une séquence d'emails liée à son étape, depuis un workflow."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Quand faut-il un objet plutôt qu'une liste ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Quand l'information reste utile une fois l'action terminée, et que vous voulez encore la compter ou la décrire. Une liste, elle, vit le temps de l'action."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+
+<header class="entete">
+  <div class="wrap entete__in">
+    <a class="marque" href="/">
+      <img class="marque__img" src="/assets/img/logo-adas-group.png" alt="ADA&rsquo;S Group" width="506" height="240">
+    </a>
+    <nav class="nav">
+      <a href="/#programmes">Nos programmes</a>
+      <a href="/#qui">Qui&nbsp;?</a>
+      <a href="/blog/">Blog</a>
+      <a class="btn" href="/rdv">Prendre RDV</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap" style="padding-top:72px;padding-bottom:96px">
+  <article class="article">
+
+    <div class="article__meta mono">
+      <span><a href="/blog/" style="text-decoration:none">&larr; Blog</a></span>
+      <span><time datetime="2026-10-25">25 octobre 2026</time></span>
+      <span>Méthode</span>
+      <span>5 min</span>
+    </div>
+
+    <h1>Attio : comment ajouter automatiquement des records à une liste avec un workflow&nbsp;?</h1>
+    <p class="article__chapo">Une liste remplie à la main n'est juste que le jour où on la construit. Un workflow en quatre blocs y fait entrer chaque record au bon moment, sans doublon et avec son statut de départ : la liste devient alors une file de travail.</p>
+
+    <div class="article__corps">
+
+      <p>Dans Attio, une liste regroupe des records autour d'une action ponctuelle : relancer des clients, suivre un lancement, traiter des devis. Elle porte ses propres attributs, comme un statut ou un nombre de relances, sans encombrer le record lui-même. Nous avons vu dans <a href="/blog/comment-arbitrer-entre-liste-attribut-objet-dans-attio.html">Attribut, liste ou objet custom dans Attio : comment choisir&nbsp;?</a> quand une information a sa place dans une liste. Reste une question pratique : comment les records y entrent-ils&nbsp;?</p>
+      <p>Prenons un éditeur de logiciel en SaaS. Pour que l'inscription reste fluide, il ne demande que l'email à ses nouveaux clients. Au bout de quelques jours, chaque client doit pourtant renseigner son entreprise, son secteur et sa taille, sans quoi il ne passe pas à la suite. L'équipe veut donc repérer ceux qui ne le font pas, les relancer, et savoir combien de fois et par qui ils ont été relancés.</p>
+
+      <h2>La réponse courte</h2>
+      <p>Confiez l'ajout à un workflow. Il se déclenche avec <strong>Attribute value changed</strong> sur l'attribut qui fait entrer un record dans le groupe, vérifie que le record remplit le critère et qu'il n'est pas déjà dans la liste, puis l'ajoute avec un statut de départ. La liste cesse ainsi d'être une photo prise un jour donné : elle devient une file de travail, que votre équipe n'a plus qu'à traiter.</p>
+
+      <h2>Pourquoi une liste remplie à la main finit-elle par être fausse&nbsp;?</h2>
+      <p>Parce que le groupe qu'elle suit change tous les jours. De nouveaux clients s'inscrivent sans compléter leur profil, des prospects manifestent un intérêt pour un produit, des devis restent sans réponse au-delà du délai que vous vous êtes fixé. Or une liste construite par un import ou par une sélection manuelle ne voit rien de ce qui arrive ensuite : elle ne reste juste que si quelqu'un pense à la mettre à jour.</p>
+      <p>Le principe vaut quel que soit l'outil. Votre équipe doit saisir la donnée que personne d'autre ne peut capturer, comme l'intérêt exprimé par un prospect au téléphone. En revanche, ranger cette donnée dans la bonne liste, au moment même où le critère est rempli, c'est le travail du système.</p>
+
+      <h2>Pourquoi une liste, et pas une simple vue filtrée&nbsp;?</h2>
+      <p>Pour seulement voir les clients qui n'ont pas complété leur profil, une vue filtrée sur l'objet suffit, et elle se met à jour seule. Mais l'éditeur veut aussi noter le nombre de relances et la personne qui les a faites. Ces informations n'ont rien à faire sur le record du client : elles ne concernent qu'une partie des clients, et seulement le temps de cette action de relance, à l'issue de laquelle l'équipe décidera peut-être de changer le statut du client. Elles vont donc dans une liste, avec ses propres attributs. Et comme de nouveaux clients incomplets arrivent chaque jour, c'est un workflow qui doit les y ajouter.</p>
+
+      <h2>Comment construire le workflow&nbsp;?</h2>
+      <p>Il tient en quatre blocs, toujours dans le même ordre.</p>
+      <p><strong>1. Le déclencheur : Attribute value changed.</strong> Il porte sur l'attribut qui fait entrer le record dans le groupe, ici l'attribut «&nbsp;Profil complété&nbsp;». Préférez-le au déclencheur Record updated, pour une raison précise : Attribute value changed se déclenche quand l'attribut change, mais aussi à la création du record si l'attribut reçoit une valeur à ce moment-là. Record updated, lui, ne part pas à la création. Un client créé directement avec un profil incomplet n'entrerait donc jamais dans la liste.</p>
+      <p><strong>2. Le filtre.</strong> Le record remplit-il le critère, autrement dit le profil est-il toujours incomplet&nbsp;? Si ce n'est pas le cas, le workflow s'arrête là. Dans le nouveau builder d'Attio, un bloc ne consomme de crédit que s'il écrit une donnée, envoie ou reçoit quelque chose à l'extérieur, ou utilise l'IA. Le déclencheur et le filtre sont donc gratuits, et un record qui n'est pas concerné ne coûte rien.</p>
+      <p><strong>3. La vérification des doublons.</strong> Attio accepte qu'un même record figure plusieurs fois dans une liste. Avant d'ajouter le client, cherchez donc son entrée avec le bloc <strong>Find list entries</strong>, puis filtrez sur le nombre d'entrées trouvées : s'il est nul, le workflow continue, sinon il s'arrête. Sans ce contrôle, un attribut modifié deux fois créerait deux lignes pour le même client.</p>
+      <p><strong>4. L'ajout, avec son statut de départ.</strong> Le bloc <strong>Add record to list</strong> permet de remplir les attributs de liste de la nouvelle entrée au moment même de l'ajout. Posez-y le statut de départ («&nbsp;À relancer&nbsp;», par exemple) et, si besoin, le responsable. Chaque client arrive ainsi dans la liste prêt à être pris en main.</p>
+      <p>Enfin, si d'autres workflows doivent réagir à l'arrivée d'un record dans la liste, déclenchez-les avec <strong>Record added to list</strong>. Le déclencheur List entry updated, en effet, ne part pas quand un attribut de liste est rempli au moment de l'ajout.</p>
+
+      <h2>Et si un agent IA lisait la liste à votre place&nbsp;?</h2>
+      <p>Une fois la liste fiable, chaque record y porte un statut : certains attendent une réponse, d'autres sont à traiter, d'autres sont terminés. Sur une liste de ce type, nous avons branché un agent IA, construit dans n8n, qui tourne chaque matin. Il lit la liste et nous dit ce qu'il y a à traiter ce jour-là, avec le lien direct vers chaque record : un clic, et l'action se fait. Pour une tâche qui revient de temps en temps sans être quotidienne, plus personne n'a besoin d'ouvrir la liste pour vérifier.</p>
+      <p>C'est d'ailleurs la direction que prend Attio, dont la nouvelle architecture se prépare à des agents qui consultent l'outil à la place des humains. Mais un agent ne vaut que ce que vaut la liste qu'il lit : branché sur une liste remplie à la main, il ne ferait que relayer ses oublis.</p>
+
+      <h2>À quoi ça ressemble sur le terrain&nbsp;?</h2>
+      <p>Chez une fintech dont nous avons construit le CRM Attio depuis zéro, ces workflows d'ajout sont partout. Dès que l'équipe note l'intérêt d'un investisseur pour une offre, un workflow l'ajoute à la liste de cette offre, qui porte ses propres attributs. De même, quand la plateforme signale un dossier non conforme à la réglementation, la personne entre dans une liste dédiée, et le responsable du compte reprend la main. Le même mécanisme suit les dossiers qui attendent la signature d'un document. Personne ne déplace un record d'une liste à l'autre : chacun ouvre sa liste, ou attend que l'agent la lui résume.</p>
+
+      <h2>Questions fréquentes</h2>
+      <h3>Faut-il un workflow pour chaque liste&nbsp;?</h3>
+      <p>Non. Une liste créée pour une action ponctuelle, sur un groupe connu d'avance, se remplit très bien par un import. Le workflow se justifie quand de nouveaux records entrent dans le groupe en continu.</p>
+      <h3>Combien de crédits consomme ce workflow&nbsp;?</h3>
+      <p>Dans le nouveau builder d'Attio, le déclencheur, le filtre et la recherche ne consomment rien. Seul l'ajout à la liste coûte un crédit, et uniquement pour les records qui remplissent le critère.</p>
+      <h3>Peut-on relancer automatiquement les records d'une liste&nbsp;?</h3>
+      <p>Oui, en inscrivant chaque record dans une séquence d'emails liée à son étape, depuis un workflow. La construction complète est dans <a href="/blog/relancer-automatiquement-lead-selon-son-etape-attio.html">Comment relancer automatiquement chaque lead selon son étape dans Attio&nbsp;?</a></p>
+      <h3>Quand faut-il un objet plutôt qu'une liste&nbsp;?</h3>
+      <p>Quand l'information reste utile une fois l'action terminée, et que vous voulez encore la compter ou la décrire. Une liste, elle, vit le temps de l'action. Pour décrire le lien entre deux records, voyez <a href="/blog/relation-many-to-many-ou-objet-intermediaire-attio.html">Attio : relation many-to-many ou objet intermédiaire, comment choisir&nbsp;?</a></p>
+    </div>
+
+    <div class="fin-article">
+      <div>
+        <div class="mono">Une liste à remplir automatiquement&nbsp;?</div>
+        <p>Un workflow qui ne se déclenche pas comme prévu, des doublons dans une liste, une file de travail à construire&nbsp;? Appelez Amaury ou écrivez-lui directement : en dix minutes, il vous dit comment vous y prendre. Par téléphone ou WhatsApp au <a href="tel:+33679341331">+33&nbsp;6&nbsp;79&nbsp;34&nbsp;13&nbsp;31</a> (<a href="https://wa.me/33679341331" target="_blank" rel="noopener">WhatsApp</a>), ou sur <a href="https://www.linkedin.com/in/amaury-amal" target="_blank" rel="noopener">LinkedIn</a>. Pour aller plus loin, le programme <a href="/experts/attio">ADA's Experts pour Attio</a> accompagne les équipes qui construisent leur Attio depuis zéro.</p>
+      </div>
+      <a class="btn" href="/rdv">Réserver 15 minutes &rarr;</a>
+    </div>
+
+
+  </article>
+</main>
+
+<footer class="pied">
+  <div class="wrap">
+    <div class="pied__grille">
+      <div>
+        <a class="marque" href="/">
+          <img class="marque__img marque__img--pied" src="/assets/img/logo-adas-group.png" alt="ADA&rsquo;S Group" width="506" height="240">
+        </a>
+        <p class="mono" style="margin-top:20px">Cabinet de conseil en organisation et méthodes</p>
+      </div>
+      <div>
+        <h4>Nous joindre</h4>
+        <ul>
+          <li><a href="/rdv">Prendre RDV</a></li>
+          <li><a href="mailto:amaury.amal@ada-s.com">amaury.amal@ada-s.com</a></li>
+          <li><a href="tel:+33679341331">+33 6 79 34 13 31</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Me suivre</h4>
+        <ul>
+          <li><a href="https://amauryamal.substack.com" target="_blank" rel="noopener">Substack</a></li>
+          <li><a href="https://forceclub.app" target="_blank" rel="noopener">Force Club</a></li>
+          <li><a href="/blog/">Blog</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="pied__bas mono">
+      <span>ADA&rsquo;S Group &middot; SASU &middot; Genève &middot; CH-FR</span>
+      <span><a href="/mentions-legales.html">Mentions légales</a></span>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

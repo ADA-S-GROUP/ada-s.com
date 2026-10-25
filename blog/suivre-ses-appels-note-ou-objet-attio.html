@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>Attio : faut-il enregistrer ses appels dans une note ou dans un objet ? — ADA's Group</title>
+<meta name="description" content="Une note d'appel se lit, mais elle ne se compte pas. De la note à l'objet Appel dans Attio : les étapes, leurs limites, et un cas réel.">
+<link rel="canonical" href="https://ada-s.com/blog/suivre-ses-appels-note-ou-objet-attio.html">
+
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://ada-s.com/blog/suivre-ses-appels-note-ou-objet-attio.html">
+<meta property="og:site_name" content="ADA's Group">
+<meta property="og:title" content="Attio : faut-il enregistrer ses appels dans une note ou dans un objet ?">
+<meta property="og:description" content="Une note d'appel se lit, mais elle ne se compte pas. De la note à l'objet Appel dans Attio : les étapes, leurs limites, et un cas réel.">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:image" content="https://ada-s.com/assets/img/amaury.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="article:published_time" content="2026-10-25">
+<meta property="article:author" content="Amaury Amal">
+
+<link rel="icon" href="/assets/img/favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="/assets/img/favicon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700&family=Inter:wght@400;500&family=JetBrains+Mono:wght@500&family=Playfair+Display:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/style.css?v=5">
+<script src="/assets/js/analytics.js" defer></script>
+<script src="/assets/js/lead-magnet.js?v=3" defer></script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "Attio : faut-il enregistrer ses appels dans une note ou dans un objet ?",
+      "description": "Une note d'appel se lit, mais elle ne se compte pas. De la note à l'objet Appel dans Attio : les étapes, leurs limites, et un cas réel.",
+      "datePublished": "2026-10-25",
+      "dateModified": "2026-10-25",
+      "inLanguage": "fr-FR",
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://ada-s.com/blog/suivre-ses-appels-note-ou-objet-attio.html"
+      },
+      "image": "https://ada-s.com/assets/img/amaury.jpg",
+      "articleSection": "Méthode",
+      "keywords": [
+        "Attio",
+        "appels Attio",
+        "note d'appel",
+        "objet Appel",
+        "objet custom Attio",
+        "suivi des appels CRM",
+        "dialer"
+      ],
+      "author": {
+        "@type": "Person",
+        "name": "Amaury Amal",
+        "jobTitle": "Ingénieur process & automatisation IA",
+        "url": "https://ada-s.com/#qui",
+        "sameAs": [
+          "https://amauryamal.substack.com"
+        ]
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "ADA's Group",
+        "url": "https://ada-s.com/",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://ada-s.com/assets/img/logo-adas-group.png"
+        }
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Accueil",
+          "item": "https://ada-s.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://ada-s.com/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Attio : faut-il enregistrer ses appels dans une note ou dans un objet ?",
+          "item": "https://ada-s.com/blog/suivre-ses-appels-note-ou-objet-attio.html"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Faut-il supprimer les notes une fois l'objet Appel en place ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Non. La note reste utile pour ce qui ne rentre dans aucun attribut. En revanche, tout ce que vous voulez compter, à commencer par la durée et le résultat, va sur l'objet Appel."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Pourquoi ne pas utiliser un multi-select avec une date ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Parce qu'un appel porte trop d'informations pour un seul attribut, et qu'une même personne est appelée plusieurs fois."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "L'objet Appel consomme-t-il une place d'objet custom ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Oui. Les objets custom sont comptés selon votre plan Attio : dépensez-les sur ce que vous voulez vraiment mesurer. Pour arbitrer, voir Attribut, liste ou objet custom dans Attio : comment choisir ?"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Comment analyser les appels en dehors d'Attio ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "En envoyant régulièrement les données vers un tableur ou une base SQL, où vous les croisez avec vos listes et vos signatures."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+
+<header class="entete">
+  <div class="wrap entete__in">
+    <a class="marque" href="/">
+      <img class="marque__img" src="/assets/img/logo-adas-group.png" alt="ADA&rsquo;S Group" width="506" height="240">
+    </a>
+    <nav class="nav">
+      <a href="/#programmes">Nos programmes</a>
+      <a href="/#qui">Qui&nbsp;?</a>
+      <a href="/blog/">Blog</a>
+      <a class="btn" href="/rdv">Prendre RDV</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap" style="padding-top:72px;padding-bottom:96px">
+  <article class="article">
+
+    <div class="article__meta mono">
+      <span><a href="/blog/" style="text-decoration:none">&larr; Blog</a></span>
+      <span><time datetime="2026-10-25">25 octobre 2026</time></span>
+      <span>Méthode</span>
+      <span>7 min</span>
+    </div>
+
+    <h1>Attio&nbsp;: faut-il enregistrer ses appels dans une note ou dans un objet&nbsp;?</h1>
+    <p class="article__chapo">Une note d'appel se lit très bien, mais elle ne se compte pas. De la note à l'objet Appel, le chemin que suivent la plupart des équipes dans Attio, à partir d'un cas réel.</p>
+
+    <div class="article__corps">
+
+      <p>Votre équipe passe des appels&nbsp;: des prospects à convaincre, des clients à relancer, des inscrits qui n'ont pas terminé leur parcours. Pour garder une trace de ces appels dans Attio, la première solution qui vient à l'esprit est la note. D'ailleurs, la plupart des outils d'appel qui se connectent à un CRM proposent exactement cela&nbsp;: la date de l'appel, le transcript et le résumé généré par l'IA, le tout rangé dans une note rattachée au record de la personne.</p>
+      <p>C'est un bon départ. Cependant, le jour où vous voulez analyser vos appels, la note montre ses limites. Cet article suit le chemin que parcourent la plupart des équipes, de la note à l'objet dédié, à partir d'un cas réel.</p>
+      <h2>La réponse courte</h2>
+      <p>Une note d'appel se lit très bien, mais elle ne se compte pas. Elle suffit pour préparer le prochain appel&nbsp;; en revanche, dès que vous voulez mesurer vos appels (leur nombre, leur durée, leur résultat, ce qui mène à une signature), il vous faut un objet Appel, avec un record par appel, relié à la personne appelée et au membre de l'équipe qui a appelé.</p>
+      <h2>Pourquoi la note est-elle un bon point de départ&nbsp;?</h2>
+      <p>Parce qu'elle répond au premier besoin de celui qui appelle&nbsp;: savoir où en est la conversation. Avant de décrocher, le commercial ouvre le record, lit les dernières notes et retrouve le dernier sujet abordé. Mieux encore, une petite couche d'IA peut lire toutes les notes récentes et en tirer un résumé en trois points&nbsp;: ce qui était attendu, ce qui a été traité, ce qui reste en suspens.</p>
+      <p>Avec une note par appel, on a donc l'impression que le travail est fait. Pour l'humain qui appelle, c'est d'ailleurs le cas.</p>
+      <h2>Où la note atteint-elle sa limite&nbsp;?</h2>
+      <p>Elle l'atteint dès que la question ne porte plus sur une personne, mais sur l'ensemble des appels. Combien de temps durent vos appels en moyenne&nbsp;? Parmi les personnes devenues clientes, quelles accroches ont le mieux fonctionné, quels mots revenaient, pour affiner votre pitch&nbsp;? Pour répondre, il faut une donnée un minimum structurée. Or une note est un texte.</p>
+      <p>On peut certes s'en sortir si les notes sont écrites de manière standardisée&nbsp;: si chaque note suit le même modèle, avec toujours le même mot, deux-points, puis le détail, un outil de parsing peut les découper et en extraire les valeurs. Mais c'est un travail de rattrapage, et il casse dès qu'une note s'écarte du modèle. Le plus simple reste donc de structurer la donnée dès le départ.</p>
+      <h2>Un attribut sur la personne suffit-il&nbsp;?</h2>
+      <p>C'est souvent l'étape suivante, et elle peut suffire au début. Prenons une équipe qui fait du cold call sur une liste. Une case à cocher «&nbsp;déjà appelé&nbsp;» lui dit qu'elle est passée au moins une fois sur chaque personne. En revanche, elle ne dit ni quand, ni combien de fois.</p>
+      <p>On peut alors ajouter une date de dernière tentative, puis un nombre de relances. Ces attributs restent lisibles tant que le processus a une fin. Si l'appel ne sert qu'à faire entrer la personne dans votre base, la donnée cesse de bouger une fois cette étape franchie, et vous pouvez l'analyser.</p>
+      <p>En revanche, si la personne reste en base et que vous la rappelez régulièrement, pour de nouvelles campagnes ou de nouvelles offres, le compteur perd son sens. Avec quatre relances au compteur, vous ne savez plus si vous l'avez relancée pour qu'elle devienne cliente, pour la première campagne ou pour la suivante. Un appel porte trop d'informations pour tenir dans un attribut&nbsp;: sa durée, la personne qui a appelé, le résultat, ce qui s'est dit, sa date. Et une même personne est appelée plusieurs fois.</p>
+      <h2>À quoi ressemble un objet Appel&nbsp;?</h2>
+      <p>Un appel n'est pas une propriété de la personne&nbsp;: il relie deux records, le membre de l'équipe qui appelle et la personne appelée. C'est précisément le cas où il faut un objet intermédiaire, comme nous l'expliquons dans <a href="/blog/relation-many-to-many-ou-objet-intermediaire-attio.html">Attio&nbsp;: relation many-to-many ou objet intermédiaire, comment choisir&nbsp;?</a></p>
+      <p>L'objet Appel comporte ainsi&nbsp;:</p>
+      <ul>
+        <li><strong>une relation vers la personne appelée</strong>&nbsp;;</li>
+        <li><strong>une relation vers le membre de l'équipe</strong> qui a appelé&nbsp;;</li>
+        <li><strong>l'heure de début, la durée et le résultat</strong> de l'appel&nbsp;;</li>
+        <li><strong>le résumé, le transcript et l'URL de l'enregistrement</strong>, pour pouvoir réécouter l'appel&nbsp;;</li>
+        <li><strong>un record par appel</strong>, si bien qu'un second appel à la même personne crée un second record au lieu d'écraser le premier.</li>
+      </ul>
+      <p>Remarquez que le résumé et le transcript ne disparaissent pas&nbsp;: ce que contenait la note devient un attribut de l'appel. Le commercial continue donc à lire avant d'appeler, et l'équipe peut enfin compter.</p>
+      <p>Quand l'équipe déroule des listes d'appel, un second objet, Liste d'appel, permet aussi de les mesurer. Il porte le nombre de personnes, le type de liste, les critères qui ont servi à la construire, ainsi que le début et la fin de son utilisation.</p>
+      <h2>Comment remplir l'objet Appel sans saisie manuelle&nbsp;?</h2>
+      <p>Un objet rempli à la main serait aussi fragile qu'une note. La donnée doit donc arriver d'elle-même depuis l'outil qui passe les appels.</p>
+      <ul>
+        <li><strong>Le webhook est la meilleure option</strong>&nbsp;: à chaque appel terminé, l'outil envoie l'appel au CRM, qui crée le record.</li>
+        <li><strong>À défaut, une récupération planifiée</strong>&nbsp;: un outil d'intégration va chercher les appels récents et fait un «&nbsp;insert or update&nbsp;», c'est-à-dire qu'il crée les appels nouveaux et met à jour ceux qui existent déjà. En relisant une période plus large que l'intervalle entre deux passages, il rattrape sans effort un passage qui aurait échoué, et une alerte vous prévient en cas d'erreur.</li>
+      </ul>
+      <p>Quant au rythme, il dépend de votre usage. Un passage chaque nuit permet de piloter au jour le jour. Toutefois, l'analyse demande du volume&nbsp;: avec un ou deux commerciaux dont la moitié de l'agenda est déjà prise par des rendez-vous, un passage hebdomadaire suffit souvent. Beaucoup d'outils facturent d'ailleurs à l'usage, en crédits&nbsp;; il faut donc arbitrer entre le besoin, le coût et les contraintes de chaque outil.</p>
+      <p>Enfin, centralisez ces transferts dans un même outil. Quand une partie passe par un workflow du CRM, une autre par un script nocturne et une troisième par un webhook, plus personne ne sait ce qui part où, et chaque erreur devient difficile à retrouver.</p>
+      <h2>À quoi ça ressemble sur le terrain&nbsp;?</h2>
+      <p>Chez une fintech dont nous avons construit le CRM Attio depuis zéro, l'équipe commerciale a adopté un dialer parallèle. Cet outil compose quatre ou cinq numéros en même temps et passe au commercial le premier qui décroche, si bien qu'une liste se déroule plusieurs fois plus vite. Il y avait donc beaucoup plus d'appels, et autant de notes qui ne se seraient jamais comptées.</p>
+      <p>Nous avons créé un objet dédié aux appels, avec tous les attributs que l'outil mettait à disposition, relié à la personne appelée et au commercial. Chaque nuit, les appels des dernières 48 heures sont récupérés et insérés ou mis à jour dans Attio. Ils partent aussi vers la base de données de l'entreprise, qui alimente un tableau de bord&nbsp;: quelle liste a été exploitée, quand, par qui, et avec quel taux de réponse. L'activité d'appel et l'appartenance aux listes arrivent ainsi directement sur le record, et la performance se mesure par liste et par commercial, dans la même couche de reporting que le reste du funnel. L'intégration a été construite en deux jours.</p>
+      <p>Une fois les appels structurés, la question suivante devient possible&nbsp;: quelle liste a réellement produit des signatures&nbsp;? Nous détaillons ce calcul dans <a href="/blog/comment-structurer-donnees-tableau-de-bord-excel-google-sheets.html">Comment structurer les données d'un tableau de bord dans Excel ou Google Sheets&nbsp;?</a></p>
+      <h2>Et les réunions en visio&nbsp;?</h2>
+      <p>Elles obéissent aux mêmes contraintes. Un rendez-vous sur Google Meet ou en visio avec un client produit lui aussi une date, une durée, un transcript, un résumé et un enregistrement, et une note ne permettra pas davantage de les analyser.</p>
+      <p>L'enjeu n'est toutefois pas le même partout. Il est fort quand la réunion sert à signer un client&nbsp;: c'est là que l'analyse de ce qui fonctionne a le plus de valeur. Il est plus faible pour une discussion avec un partenaire potentiel, où il y a peu de volume et peu de chiffres à tirer.</p>
+      <h2>Questions fréquentes</h2>
+      <h3>Faut-il supprimer les notes une fois l'objet Appel en place&nbsp;?</h3>
+      <p>Non. La note reste utile pour ce qui ne rentre dans aucun attribut. En revanche, tout ce que vous voulez compter, à commencer par la durée et le résultat, va sur l'objet Appel.</p>
+      <h3>Pourquoi ne pas utiliser un multi-select avec une date&nbsp;?</h3>
+      <p>Parce qu'un appel porte trop d'informations pour un seul attribut, et qu'une même personne est appelée plusieurs fois. Nous détaillons les limites du multi-select dans <a href="/blog/quand-eviter-le-multi-select-dans-attio.html">Multi-select dans Attio&nbsp;: ce qu'il permet, ses limites, et quand le garder</a>.</p>
+      <h3>L'objet Appel consomme-t-il une place d'objet custom&nbsp;?</h3>
+      <p>Oui. Les objets custom sont comptés selon votre plan Attio&nbsp;: dépensez-les sur ce que vous voulez vraiment mesurer. Pour arbitrer, voir <a href="/blog/comment-arbitrer-entre-liste-attribut-objet-dans-attio.html">Attribut, liste ou objet custom dans Attio&nbsp;: comment choisir&nbsp;?</a></p>
+      <h3>Comment analyser les appels en dehors d'Attio&nbsp;?</h3>
+      <p>En envoyant régulièrement les données vers un tableur ou une base SQL, où vous les croisez avec vos listes et vos signatures. Voir <a href="/blog/envoyer-automatiquement-donnees-attio-google-sheets-sql.html">Comment envoyer automatiquement vos données Attio vers Google Sheets ou une base SQL&nbsp;?</a></p>
+    </div>
+
+    <div class="fin-article">
+      <div>
+        <div class="mono">Une question sur votre modèle Attio&nbsp;?</div>
+        <p>Vous voulez structurer les appels de votre équipe dans Attio&nbsp;? Appelez Amaury ou écrivez-lui directement : en dix minutes, il vous dit par où commencer. Par téléphone ou WhatsApp au <a href="tel:+33679341331">+33&nbsp;6&nbsp;79&nbsp;34&nbsp;13&nbsp;31</a> (<a href="https://wa.me/33679341331" target="_blank" rel="noopener">WhatsApp</a>), ou sur <a href="https://www.linkedin.com/in/amaury-amal" target="_blank" rel="noopener">LinkedIn</a>. Pour aller plus loin, le programme <a href="/experts/attio">ADA's Experts pour Attio</a> accompagne les équipes qui construisent leur Attio depuis zéro.</p>
+      </div>
+      <a class="btn" href="/rdv">Réserver 15 minutes &rarr;</a>
+    </div>
+
+  </article>
+</main>
+
+<footer class="pied">
+  <div class="wrap">
+    <div class="pied__grille">
+      <div>
+        <a class="marque" href="/">
+          <img class="marque__img marque__img--pied" src="/assets/img/logo-adas-group.png" alt="ADA&rsquo;S Group" width="506" height="240">
+        </a>
+        <p class="mono" style="margin-top:20px">Cabinet de conseil en organisation et méthodes</p>
+      </div>
+      <div>
+        <h4>Nous joindre</h4>
+        <ul>
+          <li><a href="/rdv">Prendre RDV</a></li>
+          <li><a href="mailto:amaury.amal@ada-s.com">amaury.amal@ada-s.com</a></li>
+          <li><a href="tel:+33679341331">+33 6 79 34 13 31</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Me suivre</h4>
+        <ul>
+          <li><a href="https://amauryamal.substack.com" target="_blank" rel="noopener">Substack</a></li>
+          <li><a href="https://forceclub.app" target="_blank" rel="noopener">Force Club</a></li>
+          <li><a href="/blog/">Blog</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="pied__bas mono">
+      <span>ADA&rsquo;S Group &middot; SASU &middot; Genève &middot; CH-FR</span>
+      <span><a href="/mentions-legales.html">Mentions légales</a></span>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

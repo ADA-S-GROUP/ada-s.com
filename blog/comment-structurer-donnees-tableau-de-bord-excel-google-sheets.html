@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>Comment structurer les données d'un tableau de bord dans Excel ou Google Sheets ? — ADA's Group</title>
+<meta name="description" content="Cinq onglets, un rôle chacun : la structure de données d'un tableau de bord Excel (Power Query) ou Google Sheets dont on sait d'où vient chaque chiffre.">
+<link rel="canonical" href="https://ada-s.com/blog/comment-structurer-donnees-tableau-de-bord-excel-google-sheets.html">
+
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://ada-s.com/blog/comment-structurer-donnees-tableau-de-bord-excel-google-sheets.html">
+<meta property="og:site_name" content="ADA's Group">
+<meta property="og:title" content="Comment structurer les données d'un tableau de bord dans Excel ou Google Sheets ?">
+<meta property="og:description" content="Cinq onglets, un rôle chacun : la structure de données d'un tableau de bord Excel (Power Query) ou Google Sheets dont on sait d'où vient chaque chiffre.">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:image" content="https://ada-s.com/assets/img/amaury.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="article:published_time" content="2026-10-25">
+<meta property="article:author" content="Amaury Amal">
+
+<link rel="icon" href="/assets/img/favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="/assets/img/favicon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700&family=Inter:wght@400;500&family=JetBrains+Mono:wght@500&family=Playfair+Display:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/style.css?v=5">
+<script src="/assets/js/analytics.js" defer></script>
+<script src="/assets/js/lead-magnet.js?v=3" defer></script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "Comment structurer les données d'un tableau de bord dans Excel ou Google Sheets ?",
+      "description": "Cinq onglets, un rôle chacun : la structure de données d'un tableau de bord Excel (Power Query) ou Google Sheets dont on sait d'où vient chaque chiffre.",
+      "datePublished": "2026-10-25",
+      "dateModified": "2026-10-25",
+      "inLanguage": "fr-FR",
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://ada-s.com/blog/comment-structurer-donnees-tableau-de-bord-excel-google-sheets.html"
+      },
+      "image": "https://ada-s.com/assets/img/amaury.jpg",
+      "articleSection": "Méthode",
+      "keywords": [
+        "tableau de bord Excel",
+        "tableau de bord Google Sheets",
+        "Power Query",
+        "structure de données",
+        "data mart",
+        "jointure Google Sheets",
+        "ARRAYFORMULA"
+      ],
+      "author": {
+        "@type": "Person",
+        "name": "Amaury Amal",
+        "jobTitle": "Ingénieur process & automatisation IA",
+        "url": "https://ada-s.com/#qui",
+        "sameAs": [
+          "https://amauryamal.substack.com"
+        ]
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "ADA's Group",
+        "url": "https://ada-s.com/",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://ada-s.com/assets/img/logo-adas-group.png"
+        }
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Accueil",
+          "item": "https://ada-s.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://ada-s.com/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Comment structurer les données d'un tableau de bord dans Excel ou Google Sheets ?",
+          "item": "https://ada-s.com/blog/comment-structurer-donnees-tableau-de-bord-excel-google-sheets.html"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Faut-il choisir Excel ou Google Sheets ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Les deux fonctionnent avec la même structure. Excel, avec Power Query, va chercher la donnée lui-même, y compris par une requête SQL. Google Sheets demande en revanche qu'un outil extérieur y pousse la donnée."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Pourquoi garder les identifiants dans les onglets d'import ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Parce que ce sont eux qui permettent les jointures. Un nom peut s'écrire de deux façons ou changer, alors qu'un identifiant reste le même : c'est donc sur lui que le mart relie un appel à sa liste, à son commercial et à la personne appelée."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Comment bien structurer ses données dans le CRM avant de les exporter ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Les jointures ne valent que ce que vaut la structure de vos sources. Si vos données sont rangées au mauvais endroit dans le CRM, le mart le sera aussi. Pour Attio, nous détaillons ce choix dans Attribut, liste ou objet custom dans Attio : comment choisir ?"
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+
+<header class="entete">
+  <div class="wrap entete__in">
+    <a class="marque" href="/">
+      <img class="marque__img" src="/assets/img/logo-adas-group.png" alt="ADA&rsquo;S Group" width="506" height="240">
+    </a>
+    <nav class="nav">
+      <a href="/#programmes">Nos programmes</a>
+      <a href="/#qui">Qui&nbsp;?</a>
+      <a href="/blog/">Blog</a>
+      <a class="btn" href="/rdv">Prendre RDV</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap" style="padding-top:72px;padding-bottom:96px">
+  <article class="article">
+
+    <div class="article__meta mono">
+      <span><a href="/blog/" style="text-decoration:none">&larr; Blog</a></span>
+      <span><time datetime="2026-10-25">25 octobre 2026</time></span>
+      <span>Méthode</span>
+      <span>6 min</span>
+    </div>
+
+    <h1>Comment structurer les données d'un tableau de bord dans Excel ou Google Sheets&nbsp;?</h1>
+    <p class="article__chapo">Données importées brutes, données manuelles, table de jointure, calculs, affichage&nbsp;: cinq onglets qui ont chacun un seul rôle, pour savoir d'où vient chaque chiffre. Dans Excel avec Power Query comme dans Google Sheets.</p>
+
+    <div class="article__corps">
+      <p class="mono">Mis à jour le 25/10/2026</p>
+      <p>Au démarrage, quelques exports collés dans un tableur suffisent pour suivre l'activité. Mais dès que les sources se multiplient (un CRM, un outil d'appels, un logiciel de facturation), le classeur devient fragile, et plus personne ne sait quel chiffre croire. Le problème ne vient alors ni d'Excel ni de Google Sheets, mais de la façon dont la donnée circule dans le classeur.</p>
+      <p>Nous suivrons un seul cas tout au long de cet article&nbsp;: une fintech dont les commerciaux déroulent des listes d'appels préconstruites. Certaines listes sont régulières, comme la cohorte de la semaine précédente, générée chaque lundi matin. D'autres sont ponctuelles et servent à cibler un segment précis. Pour chaque liste, la direction voulait connaître le pourcentage de personnes jointes, le nombre moyen de tentatives, et, au bout du compte, les signatures obtenues.</p>
+
+      <h2>La réponse courte</h2>
+      <p>Séparez votre classeur en cinq onglets qui ont chacun un seul rôle&nbsp;: les données importées brutes, les données saisies à la main, une table de travail qui fait les jointures, un onglet de calculs, puis l'affichage. La donnée circule dans un seul sens, de l'import vers l'affichage. Cette structure est la même dans Excel avec Power Query, dans Google Sheets et dans une base SQL&nbsp;: vous savez ainsi d'où vient chaque chiffre, et où chercher quand l'un d'eux est faux.</p>
+
+      <h2>Pourquoi séparer les données de l'affichage&nbsp;?</h2>
+      <p>Parce qu'un classeur où l'on colle des exports, où l'on calcule et où l'on affiche des graphiques dans le même onglet ne résiste pas au premier changement de format. Le principe est donc de faire circuler la donnée dans un seul sens&nbsp;: elle est importée, puis assemblée, puis calculée, et enfin affichée. Chaque étape a son onglet, et chaque onglet ne fait qu'une chose. Une donnée brute, en particulier, ne se retouche jamais&nbsp;: elle arrive telle qu'elle est dans la source, et toute transformation se fait plus bas. C'est ce qui permet de la recharger à tout moment sans rien perdre. Cette logique n'a d'ailleurs rien de propre au tableur&nbsp;: c'est un standard, que l'on retrouve dans les bases SQL sous le nom de data marts.</p>
+
+      <h2>Quels onglets créer, et que mettre dans chacun&nbsp;?</h2>
+      <p>Il en faut cinq. Voici leur rôle, appliqué au cas de la fintech.</p>
+      <ol>
+        <li><strong>import_data_xxxx</strong>&nbsp;: un onglet par table source, importée brute. Pour la fintech, ce sont les appels, les listes d'appels, les commerciaux qui appellent et les personnes appelées, telles qu'elles sont dans le CRM. La table des appels, seule, est illisible&nbsp;: elle ne contient que des identifiants (les record ID du CRM) à la place des noms.</li>
+        <li><strong>manual_data_xxxx</strong>&nbsp;: la donnée saisie à la main, pour historiser une valeur que la source ne conserve pas ou quand le flux automatique n'est pas encore branché. L'idéal est toutefois de la stocker à un endroit central et de l'importer, car d'autres fichiers en auront probablement besoin.</li>
+        <li><strong>mart_data</strong>&nbsp;: la table de travail principale, où se font les jointures. Grâce aux identifiants, chaque appel retrouve sa liste, son commercial et la personne appelée. Chez la fintech, chaque ligne du mart est donc un appel complet&nbsp;: qui a appelé, qui a été appelé, le résultat, l'heure de début, l'heure de fin et la durée.</li>
+        <li><strong>calc</strong>&nbsp;: les calculs faits à partir du mart. Pour chaque liste, on y trouve le pourcentage de personnes jointes, le nombre moyen de tentatives avant de joindre quelqu'un, et le nombre moyen de tentatives sans jamais joindre la personne. Ce dernier indique à quel point la liste a été travaillée&nbsp;: à cinq ou six tentatives en moyenne, elle a été épuisée.</li>
+        <li><strong>dashboard</strong>&nbsp;: l'affichage, et rien d'autre. Il lit calc et mart_data, jamais une donnée brute directement.</li>
+      </ol>
+
+      <h2>Comment relier un appel à une signature&nbsp;?</h2>
+      <p>Joindre beaucoup de monde ne rend pas une liste pertinente&nbsp;: son but est d'obtenir des signatures, et c'est donc cela qu'il faut mesurer au bout du compte. Or cette mesure est, elle aussi, une jointure dans le mart, entre les personnes de la liste et les signatures enregistrées dans le CRM.</p>
+      <p>Encore faut-il respecter la chronologie. D'abord, on ne retient que les personnes effectivement jointes&nbsp;: celles qui ont signé sans jamais avoir été eues au téléphone n'ont aucun lien avec la liste. Ensuite, si la liste cible un produit précis, on regarde la signature de ce produit, plutôt que le fait de devenir client en général. Enfin, grâce à la date de signature, on vérifie qu'elle est postérieure à l'appel, et on peut se donner une fenêtre, par exemple deux semaines.</p>
+
+      <h2>Comment construire ces onglets dans Excel avec Power Query&nbsp;?</h2>
+      <p>Power Query est l'outil d'Excel qui va chercher la donnée lui-même (menu Données, puis Obtenir des données). Vous lui indiquez où trouver chaque table&nbsp;: un autre classeur, un fichier CSV ou une base SQL, que vous interrogez directement avec votre propre requête SQL. Chaque requête d'import charge une table telle quelle&nbsp;: ce sont vos onglets import_data.</p>
+      <p>Ensuite, vous créez une autre requête qui part des tables importées (par référence, puis en fusionnant les requêtes)&nbsp;: c'est votre mart_data. Les données manuelles suivent le même chemin, puisqu'elles s'importent depuis leur fichier central comme n'importe quelle source. Enfin, la commande Actualiser tout recharge l'ensemble, de la source jusqu'à l'affichage.</p>
+
+      <h2>Et dans Google Sheets&nbsp;?</h2>
+      <p>Google Sheets n'a pas d'équivalent intégré à Power Query. La donnée y arrive donc le plus souvent poussée de l'extérieur, par exemple par un workflow n8n qui réécrit une feuille par table source&nbsp;: c'est ce que nous avons mis en place pour la fintech, et nous le détaillons dans <a href="/blog/envoyer-automatiquement-donnees-attio-google-sheets-sql.html">Comment envoyer automatiquement vos données Attio vers Google Sheets ou une base SQL&nbsp;?</a> La fonction IMPORTRANGE fait ensuite entrer ces feuilles dans vos onglets import_data.</p>
+      <p>Les jointures du mart se font alors en une seule formule pour toute la table&nbsp;: soit avec ARRAYFORMULA, soit avec une formule sur mesure construite avec LET, qui définit d'abord chaque table puis fait les jointures avec VLOOKUP ou XLOOKUP. Ces formules sont longues à écrire, mais Gemini, intégré à Google Sheets, les rédige très bien à partir d'une description.</p>
+
+      <h2>Et dans une base SQL&nbsp;?</h2>
+      <p>La structure reste la même&nbsp;: les tables de la base, une par objet, jouent le rôle des onglets import_data, des vues ou des fonctions construisent les marts par jointure, et le tableau de bord interroge ces marts. Les données manuelles y sont rares, car une base SQL ne se modifie pas facilement à la main. C'est l'étape que nous décrivons dans <a href="/blog/faire-grandir-donnee-entreprise-tableur-crm-base-sql.html">Tableur, CRM, base SQL&nbsp;: comment faire grandir la donnée de votre entreprise&nbsp;?</a></p>
+
+      <h2>Comment retrouver l'origine d'un chiffre faux&nbsp;?</h2>
+      <p>Vous remontez le chemin de la donnée, un onglet après l'autre. Supposons que le pourcentage de personnes jointes d'une liste paraisse anormal. Vous vérifiez d'abord la formule dans calc. Si elle est juste, vous regardez dans le mart si tous les appels de la liste y figurent. S'il en manque, le problème est en amont&nbsp;: vous comparez alors le nombre de lignes de l'onglet import_data des appels avec le nombre d'appels dans le CRM.</p>
+      <p>Cette structure n'est pas une fin en soi&nbsp;: c'est elle qui permet ensuite de piloter et de décider, parce que chacun sait d'où viennent les chiffres qu'il regarde.</p>
+
+      <h2>Questions fréquentes</h2>
+      <h3>Faut-il choisir Excel ou Google Sheets&nbsp;?</h3>
+      <p>Les deux fonctionnent avec la même structure. Excel, avec Power Query, va chercher la donnée lui-même, y compris par une requête SQL. Google Sheets demande en revanche qu'un outil extérieur y pousse la donnée.</p>
+      <h3>Pourquoi garder les identifiants dans les onglets d'import&nbsp;?</h3>
+      <p>Parce que ce sont eux qui permettent les jointures. Un nom peut s'écrire de deux façons ou changer, alors qu'un identifiant reste le même&nbsp;: c'est donc sur lui que le mart relie un appel à sa liste, à son commercial et à la personne appelée.</p>
+      <h3>Comment bien structurer ses données dans le CRM avant de les exporter&nbsp;?</h3>
+      <p>Les jointures ne valent que ce que vaut la structure de vos sources. Si vos données sont rangées au mauvais endroit dans le CRM, le mart le sera aussi. Pour Attio, nous détaillons ce choix dans <a href="/blog/comment-arbitrer-entre-liste-attribut-objet-dans-attio.html">Attribut, liste ou objet custom dans Attio&nbsp;: comment choisir&nbsp;?</a></p>
+    </div>
+
+    <div class="fin-article">
+      <div>
+        <div class="mono">Vos chiffres ne disent plus d&rsquo;où ils viennent&nbsp;?</div>
+        <p>Un classeur qui casse à chaque export, des jointures que personne ne sait relire, un tableau de bord à reprendre de zéro&nbsp;? Appelez Amaury ou écrivez-lui directement : en dix minutes, il vous dit comment vous y prendre. Par téléphone ou WhatsApp au <a href="tel:+33679341331">+33&nbsp;6&nbsp;79&nbsp;34&nbsp;13&nbsp;31</a> (<a href="https://wa.me/33679341331" target="_blank" rel="noopener">WhatsApp</a>), ou sur <a href="https://www.linkedin.com/in/amaury-amal" target="_blank" rel="noopener">LinkedIn</a>.</p>
+      </div>
+      <a class="btn" href="/rdv">Réserver 15 minutes &rarr;</a>
+    </div>
+
+
+  </article>
+</main>
+
+<footer class="pied">
+  <div class="wrap">
+    <div class="pied__grille">
+      <div>
+        <a class="marque" href="/">
+          <img class="marque__img marque__img--pied" src="/assets/img/logo-adas-group.png" alt="ADA&rsquo;S Group" width="506" height="240">
+        </a>
+        <p class="mono" style="margin-top:20px">Cabinet de conseil en organisation et méthodes</p>
+      </div>
+      <div>
+        <h4>Nous joindre</h4>
+        <ul>
+          <li><a href="/rdv">Prendre RDV</a></li>
+          <li><a href="mailto:amaury.amal@ada-s.com">amaury.amal@ada-s.com</a></li>
+          <li><a href="tel:+33679341331">+33 6 79 34 13 31</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Me suivre</h4>
+        <ul>
+          <li><a href="https://amauryamal.substack.com" target="_blank" rel="noopener">Substack</a></li>
+          <li><a href="https://forceclub.app" target="_blank" rel="noopener">Force Club</a></li>
+          <li><a href="/blog/">Blog</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="pied__bas mono">
+      <span>ADA&rsquo;S Group &middot; SASU &middot; Genève &middot; CH-FR</span>
+      <span><a href="/mentions-legales.html">Mentions légales</a></span>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
