@@ -40,7 +40,10 @@ assets/img/blog/         Images des articles, en webp 1600 px (une par usage, no
 3. Supprimer la ligne `<meta name="robots" content="noindex, nofollow">`.
 4. Article méthode : garder le bloc RESSOURCE et renommer le formulaire en `ressource-<slug>`. Article actu : supprimer le bloc.
 5. Ajouter la ligne dans `blog/index.html` (retirer l'attribut `hidden` de `.liste-articles` au premier article) et l'URL dans `sitemap.xml`.
+   Remplir le bloc « À lire aussi » (3 articles proches) et ajouter le nouvel article dans le bloc « À lire aussi » de 2 ou 3 articles existants : aucun article ne doit rester sans lien entrant.
 6. Commit, push. Netlify déploie.
+
+Après une modification de `assets/css/style.css`, incrémenter `?v=` dans toutes les pages : les assets sont mis en cache un an.
 
 ## Capture d'email
 
@@ -52,7 +55,6 @@ L'envoi automatique du PDF n'est pas branché : pour l'instant la ressource part
 
 ## Reste à faire
 
-- Fournir les URL LinkedIn, YouTube et Instagram. Elles sont en commentaire dans le pied de page, rien n'est inventé.
 - Ré-exporter le logo : dans `group_adas_com_logo_black.png`, l'encre touche le bord haut, donc les sommets du A, du D et du A sont coupés. Même défaut sur les fichiers first, next et experts.
 - Fournir un logo ADA's Board Pack. Il manque dans le dossier Design, c'est pour ça que les cartes portent le nom en texte et pas les quatre logos.
 - Page tunnel sur `/rdv` à la place de la redirection.

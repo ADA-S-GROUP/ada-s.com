@@ -408,7 +408,7 @@ h1,h2,h3{
   align-items:baseline;
 }
 .ligne-article:hover{ background:var(--blanc); }
-.ligne-article h2{ font-size:22px; line-height:1.2; }
+.ligne-article h2,.ligne-article h3{ font-size:22px; line-height:1.2; }
 .ligne-article p{ margin:10px 0 0; color:var(--acier-700); font-size:15px; }
 
 .vide{
