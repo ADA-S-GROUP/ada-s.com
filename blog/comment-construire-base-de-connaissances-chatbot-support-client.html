@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+
+<title>Chatbot de support client : quelles questions se poser avant de construire sa base de connaissances ? — ADA's Group</title>
+<meta name="description" content="Une FAQ structurée, une question précise pour une réponse unique, et trois cases à cocher pour qu'elle s'enrichisse seule. Nos choix, avec un cas réel.">
+<link rel="canonical" href="https://ada-s.com/blog/comment-construire-base-de-connaissances-chatbot-support-client.html">
+
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://ada-s.com/blog/comment-construire-base-de-connaissances-chatbot-support-client.html">
+<meta property="og:site_name" content="ADA's Group">
+<meta property="og:title" content="Chatbot de support client : quelles questions se poser avant de construire sa base de connaissances ?">
+<meta property="og:description" content="Une FAQ structurée, une question précise pour une réponse unique, et trois cases à cocher pour qu'elle s'enrichisse seule. Nos choix, avec un cas réel.">
+<meta property="og:locale" content="fr_FR">
+<meta property="article:published_time" content="2026-11-05">
+<meta property="article:author" content="Amaury Amal">
+
+<link rel="icon" href="/assets/img/favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="/assets/img/favicon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700&family=Inter:wght@400;500&family=JetBrains+Mono:wght@500&family=Playfair+Display:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/style.css?v=5">
+<script src="/assets/js/analytics.js" defer></script>
+<script src="/assets/js/lead-magnet.js?v=2" defer></script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "Chatbot de support client : quelles questions se poser avant de construire sa base de connaissances ?",
+      "description": "Une FAQ structurée, une question précise pour une réponse unique, et trois cases à cocher pour qu'elle s'enrichisse seule. Nos choix, avec un cas réel.",
+      "datePublished": "2026-11-05",
+      "dateModified": "2026-11-05",
+      "inLanguage": "fr-FR",
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://ada-s.com/blog/comment-construire-base-de-connaissances-chatbot-support-client.html"
+      },
+      "articleSection": "Cadrage",
+      "author": {
+        "@type": "Person",
+        "name": "Amaury Amal",
+        "jobTitle": "Ingénieur process & automatisation IA",
+        "url": "https://ada-s.com/#qui",
+        "sameAs": [
+          "https://amauryamal.substack.com"
+        ]
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "ADA's Group",
+        "url": "https://ada-s.com/",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://ada-s.com/assets/img/logo-adas-group.png"
+        }
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Accueil",
+          "item": "https://ada-s.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://ada-s.com/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Chatbot de support client : quelles questions se poser avant de construire sa base de connaissances ?",
+          "item": "https://ada-s.com/blog/comment-construire-base-de-connaissances-chatbot-support-client.html"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Faut-il mettre en place du RAG dès le départ ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Non, pas nécessairement. Tant que la FAQ reste courte, la charger en entier dans le contexte du chatbot fonctionne. Le RAG devient utile lorsque la base grossit au point d'alourdir chaque échange."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Le chatbot peut-il modifier lui-même sa base de connaissances ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Il peut y ajouter une question, mais il ne doit pas y écrire de réponse validée. La validation reste du ressort de votre équipe."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Que se passe-t-il quand le chatbot ne connaît pas la réponse ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Il inscrit la question dans la FAQ et transmet la demande à l'équipe, par exemple sous la forme d'un ticket envoyé par email avec le client en copie. Le client n'est donc jamais laissé sans suite."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Nos données sont dispersées entre plusieurs outils : où ranger la FAQ ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Dans l'outil qui sert déjà de source de vérité, s'il y en a un. Si ce n'est pas le cas, nous expliquons comment le choisir dans Tableur, CRM, base SQL : comment faire grandir la donnée de votre entreprise ?"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Comment savoir si les réponses du chatbot sont bonnes ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Conservez tous les échanges, relisez-les régulièrement, et surveillez la case needs_revision : chaque réponse contestée par un client y apparaît."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+
+</head>
+<body>
+
+<header class="entete">
+  <div class="wrap entete__in">
+    <a class="marque" href="/">
+      <img class="marque__img" src="/assets/img/logo-adas-group.png" alt="ADA&rsquo;S Group" width="506" height="240">
+    </a>
+    <nav class="nav">
+      <a href="/#programmes">Nos programmes</a>
+      <a href="/#qui">Qui&nbsp;?</a>
+      <a href="/blog/">Blog</a>
+      <a href="/rdv">Prendre RDV</a>
+      <a class="btn btn--whatsapp" href="https://wa.me/33679341331?text=Bonjour%20Amaury%2C%20je%20viens%20du%20site%20ada-s.com." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg>Demander un avis</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap" style="padding-top:72px;padding-bottom:96px">
+  <article class="article">
+
+    <div class="article__meta mono">
+      <span><a href="/blog/" style="text-decoration:none">&larr; Blog</a></span>
+      <span><time datetime="2026-11-05">5 novembre 2026</time></span>
+      <span>Cadrage</span>
+      <span>6 min</span>
+    </div>
+
+    <h1>Chatbot de support client : quelles questions se poser avant de construire sa base de connaissances ?</h1>
+    <p class="article__chapo">La qualité d'un chatbot de support dépend moins du modèle que de sa base de connaissances. Sous quelle forme l'écrire, où la ranger, et comment la faire grandir sans y passer vos semaines.</p>
+
+    <div class="article__corps">
+      <h2>De quoi parle-t-on ?</h2>
+      <p>Un chatbot de support repose sur deux briques. Le prompt système lui donne son rôle, son ton et ses garde-fous : il sait qu'il répond aux clients d'une entreprise précise, sur le site ou dans l'espace client, et qu'il ne traite aucune question d'ordre général. La base de connaissances, elle, lui donne les réponses. C'est d'elle que dépend la qualité de ce que lit votre client, et c'est elle qui demande le plus de travail dans la durée.</p>
+      <p>Cet article traite de la seconde brique. Il ne prétend pas dire tout ce qu'il faut pour la construire : il passe en revue les questions que nous nous sommes posées avant de la mettre en place chez un client (sous quelle forme l'écrire, où la ranger, qui la complète), et les choix que nous avons faits. Notre critère est resté le même à chaque fois : le moins de friction possible pour l'équipe, avec l'outil le plus simple qui donne un résultat juste.</p>
+      <h2>Sous quelle forme écrire la base de connaissances ?</h2>
+      <p><strong>La forme la plus fiable et la plus simple à faire évoluer est une FAQ structurée : une question précise, une seule réponse possible. Rangez-la dans une table, de préférence dans l'outil qui sert déjà de source de vérité à votre entreprise, et ajoutez-lui trois cases à cocher (nouvelle, à revoir, validée).</strong> Ainsi, le chatbot peut y inscrire lui-même les questions auxquelles il ne sait pas répondre, et votre équipe n'a plus qu'à compléter et valider.</p>
+      <h2>Pourquoi une FAQ plutôt qu'une documentation complète ?</h2>
+      <p>Le premier réflexe consiste à tout décrire : le fonctionnement de la plateforme, chaque écran, chaque parcours. Or une documentation de ce type n'est jamais exhaustive, et chaque nouvelle question oblige à trouver où l'intégrer dans un ensemble déjà construit. De plus, il est plus difficile pour un chatbot d'extraire une réponse d'un texte générique que de retrouver une question précise à laquelle correspond une réponse précise.</p>
+      <p>En revanche, un chatbot de support répond à peu près toujours aux mêmes clients, sur le même produit. Les questions se répètent donc, et c'est précisément ce qui rend la FAQ pertinente : chaque ligne couvre un cas réel, et la base grandit au rythme des questions qui arrivent vraiment.</p>
+      <p>Ce principe ne dépend d'aucun outil. Que le chatbot tourne sur n8n, sur une autre plateforme d'automatisation ou sur du code écrit sur mesure, la logique reste la même.</p>
+      <h2>Comment rédiger la première version ?</h2>
+      <p>Inutile de partir d'une page blanche. Demandez à chaque membre de l'équipe qui parle aux clients d'enregistrer un vocal : les questions qu'on lui pose le plus souvent, et la façon dont il explique comment naviguer dans la plateforme. Ensuite, donnez ces vocaux à un assistant comme Claude et demandez-lui d'en tirer une FAQ composée de questions très simples, chacune avec un champ de réponses aussi réduit que possible. L'objectif est qu'une question n'admette qu'une seule bonne réponse.</p>
+      <p>Cette première base ne sera pas complète, et ce n'est pas un problème : c'est le chatbot qui vous dira ce qui manque.</p>
+      <h2>Quelles colonnes donner à la table ?</h2>
+      <p>Deux colonnes suffisent pour démarrer : la question et la réponse. Cependant, pour que la base s'enrichisse proprement, nous ajoutons trois cases à cocher, parce qu'une case est plus simple à lire et à filtrer qu'un statut à plusieurs valeurs, aussi bien pour votre équipe que pour l'IA.</p>
+      <ul>
+        <li><strong>is_new</strong> : la question vient d'être ajoutée par le chatbot, car un client l'a posée et la FAQ n'y répondait pas. Elle n'a donc pas encore de réponse.</li>
+        <li><strong>needs_revision</strong> : la réponse existe, mais elle est incomplète ou fausse. Par exemple, un client conteste la réponse du chatbot en citant ce qui est écrit sur le site : soit le site est faux, soit la FAQ l'est, mais dans les deux cas il faut vérifier. Cette case évite aussi de créer une nouvelle question chaque fois qu'une réponse existante se révèle incomplète : le chatbot signale la ligne et demande des précisions, si bien que la base ne se remplit pas de doublons.</li>
+        <li><strong>is_validated</strong> : la réponse a été relue et approuvée par l'équipe. Seul un membre de l'équipe peut cocher cette case.</li>
+      </ul>
+      <p>Ajoutez enfin une colonne commentaire, dans laquelle le chatbot explique ce qui doit être revu, et, si vous voulez plus de traçabilité, une date d'ajout et le nom de la personne qui a validé.</p>
+      <h2>Où ranger la base de connaissances ?</h2>
+      <p>Deux questions, dans l'ordre.</p>
+      <ol>
+        <li><strong>Votre FAQ va-t-elle évoluer au fil des questions des clients ?</strong> Non : un simple document dans votre espace de stockage habituel (SharePoint, OneDrive, Google Drive) suffit. Oui : passez à la question 2, car il vous faut des données structurées.</li>
+        <li><strong>Avez-vous déjà une source de vérité que toute l'équipe consulte (un CRM, SharePoint, une base SQL) ?</strong> Oui : rangez la table à cet endroit. Vous évitez ainsi une connexion de plus entre vos outils, et la base reste accessible à tous. Non : une table dans Google Sheets, dans Dataverse ou dans la table de données de votre outil d'automatisation fait l'affaire, même si elle reste un peu à l'écart du reste de vos données.</li>
+      </ol>
+      <h2>Comment la base s'enrichit-elle ensuite ?</h2>
+      <p>Le chatbot doit savoir faire deux choses avec la FAQ : la lire, bien sûr, mais aussi y ajouter une ligne. Lorsqu'un client pose une question à laquelle il ne sait pas répondre, il inscrit cette question avec la case is_new cochée et une réponse vide. C'est exactement le signal que vous voulez récupérer.</p>
+      <p>Pour la suite, nous recommandons de séparer les rôles. Le chatbot qui parle aux clients lit la FAQ, y ajoute des questions et signale les réponses incomplètes, mais il n'écrit jamais de réponse. Il ne fait donc pas que répondre : il tient aussi la base à jour.</p>
+      <h2>Qui complète les réponses, et à quel endroit ?</h2>
+      <p>Deux façons de faire fonctionnent. Dans la première, une personne de l'équipe ouvre la table, filtre les questions nouvelles ou à revoir, puis rédige elle-même les réponses. Une table dans Google Sheets suffit, et c'est la solution la plus simple à monter.</p>
+      <p>Dans la seconde, celle que nous avons retenue pour un client, un second agent va chercher chaque matin les questions restées sans réponse et publie les trois premières dans Slack. La personne concernée répond dans le fil de discussion, en langage naturel, à l'écrit ou en vocal ; l'agent récupère sa réponse, la reformule proprement, l'inscrit dans la base et met à jour l'état de la question, puis l'équipe coche is_validated. Nous préférons cette seconde façon, parce que Slack est l'endroit où l'équipe travaille déjà : personne n'a à ouvrir un outil de plus pour que la base s'enrichisse. C'est aussi le parti pris d'outils comme <a href="https://viktor.com/" target="_blank" rel="noopener">Viktor</a>, un agent IA qui travaille directement dans Slack. Amaury, notre fondateur, tient un blog sur <a href="https://amauryamal.substack.com" target="_blank" rel="noopener">Substack</a>, où il a justement décrypté Viktor. Ces deux agents n'ont ni les mêmes droits ni le même usage, et c'est ce qui protège votre base.</p>
+      <h2>Faut-il deux bases, une pour l'interne et une pour les clients ?</h2>
+      <p>Non : maintenir deux bases, c'est accepter qu'elles finissent par se contredire. Nous gardons une seule FAQ, à laquelle nous ajoutons une case à cocher : « utilisable en externe ». Deux agents s'en servent, avec des droits différents. Celui qui parle aux clients ne lit que les lignes dont la case est cochée. L'autre lit tout, mais il n'a aucun moyen de s'adresser à un client : il sert à l'équipe, et il enregistre les questions auxquelles le premier n'a pas su répondre. Le premier peut lui transmettre une demande, jamais l'inverse. Les périmètres d'action sont ainsi définis une fois pour toutes.</p>
+      <p>Au démarrage, les dirigeants passent en revue le premier lot, une quarantaine de questions, et décident pour chacune si elle peut être dite à un client. Ensuite, chaque nouvelle question et chaque réponse précisée doit recevoir la même décision. Par défaut, la case reste décochée, ce qui limite le risque : au pire, une réponse utile n'est pas donnée aux clients, mais aucune information interne ne sort. Cette prudence a une contrepartie, qu'il faut connaître : tant que personne n'a tranché, la réponse reste réservée à l'interne.</p>
+      <h2>À quoi ça ressemble sur un cas concret ?</h2>
+      <p>Une fintech régulée voulait un chatbot de premier niveau dans l'espace de ses clients, pour répondre aux questions sur l'utilisation de sa plateforme. Nous avons monté sa base de connaissances sous la forme d'une FAQ, chargée en entier dans le contexte du chatbot à chaque échange. Ce n'est pas une recherche documentaire avancée (ce que l'on appelle le RAG), mais cela suffit tant que la FAQ reste de taille raisonnable, et c'est l'un des premiers axes d'amélioration identifiés.</p>
+      <p>Lorsque le chatbot ne trouve pas de réponse, il crée un ticket : un email part de l'adresse de contact de la fintech, vers cette même adresse, avec le client en copie. Le chatbot y reformule la question et demande à l'équipe les éléments de réponse. Comme l'équipe surveille déjà cette boîte, elle répond par email ou rappelle directement le client.</p>
+      <p>Enfin, toutes les questions et toutes les réponses sont conservées. Cela permet de repérer les questions qui reviennent sans cesse : si les clients demandent toujours comment trouver les coordonnées de leur conseiller, c'est peut-être l'interface qu'il faut revoir, et non la FAQ. Cela permet aussi de vérifier que les réponses sont justes, et de comparer plusieurs modèles d'IA pour garder le moins coûteux qui répond correctement.</p>
+      <h2>Questions fréquentes</h2>
+      <h3>Faut-il mettre en place du RAG dès le départ ?</h3>
+      <p>Non, pas nécessairement. Tant que la FAQ reste courte, la charger en entier dans le contexte du chatbot fonctionne. Le RAG devient utile lorsque la base grossit au point d'alourdir chaque échange.</p>
+      <h3>Le chatbot peut-il modifier lui-même sa base de connaissances ?</h3>
+      <p>Il peut y ajouter une question, mais il ne doit pas y écrire de réponse validée. La validation reste du ressort de votre équipe.</p>
+      <h3>Que se passe-t-il quand le chatbot ne connaît pas la réponse ?</h3>
+      <p>Il inscrit la question dans la FAQ et transmet la demande à l'équipe, par exemple sous la forme d'un ticket envoyé par email avec le client en copie. Le client n'est donc jamais laissé sans suite.</p>
+      <h3>Nos données sont dispersées entre plusieurs outils : où ranger la FAQ ?</h3>
+      <p>Dans l'outil qui sert déjà de source de vérité, s'il y en a un. Si ce n'est pas le cas, nous expliquons comment le choisir dans <a href="/blog/faire-grandir-donnee-entreprise-tableur-crm-base-sql.html">Tableur, CRM, base SQL : comment faire grandir la donnée de votre entreprise ?</a></p>
+      <h3>Comment savoir si les réponses du chatbot sont bonnes ?</h3>
+      <p>Conservez tous les échanges, relisez-les régulièrement, et surveillez la case needs_revision : chaque réponse contestée par un client y apparaît.</p>
+    </div>
+
+    <div class="fin-article">
+      <div>
+        <div class="mono">La suite</div>
+        <p>Vous êtes dans le même cas, ou ces choix ne conviennent pas à vos contraintes&nbsp;? Appelez Amaury ou écrivez-lui au <a href="tel:+33679341331">+33&nbsp;6&nbsp;79&nbsp;34&nbsp;13&nbsp;31</a> (<a href="https://wa.me/33679341331" target="_blank" rel="noopener">WhatsApp</a>) : en dix minutes, il vous donne ses idées sur votre situation.</p>
+      </div>
+      <a class="btn" href="/rdv">Réserver 15 minutes &rarr;</a>
+    </div>
+
+  </article>
+</main>
+
+<footer class="pied">
+  <div class="wrap">
+    <div class="pied__grille">
+      <div>
+        <a class="marque" href="/">
+          <img class="marque__img marque__img--pied" src="/assets/img/logo-adas-group.png" alt="ADA&rsquo;S Group" width="506" height="240">
+        </a>
+        <p class="mono" style="margin-top:20px">Cabinet de conseil en organisation et méthodes</p>
+      </div>
+      <div>
+        <h4>Nous joindre</h4>
+        <ul>
+          <li><a href="/rdv">Prendre RDV</a></li>
+          <li><a href="mailto:amaury.amal@ada-s.com">amaury.amal@ada-s.com</a></li>
+          <li><a href="tel:+33679341331">+33 6 79 34 13 31</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Me suivre</h4>
+        <ul>
+          <li><a href="https://amauryamal.substack.com" target="_blank" rel="noopener">Substack</a></li>
+          <li><a href="https://forceclub.app" target="_blank" rel="noopener">Force Club</a></li>
+          <li><a href="/blog/">Blog</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="pied__bas mono">
+      <span>ADA&rsquo;S Group &middot; SASU &middot; Genève &middot; CH-FR</span>
+      <span><a href="/mentions-legales.html">Mentions légales</a></span>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
