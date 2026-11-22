@@ -4,6 +4,9 @@
 [build]
   publish = "."
   command = ""
+  # Seule la branche main se déploie. La branche « articles » reçoit les articles de la tâche planifiée
+  # et ne déclenche aucun build : on la fusionne sur main une fois par semaine.
+  ignore = "[ \"$BRANCH\" != \"main\" ]"
 
 # --- Redirections ---
 

@@ -41,7 +41,7 @@ assets/img/blog/         Images des articles, en webp 1600 px (une par usage, no
 4. Article méthode : garder le bloc RESSOURCE et renommer le formulaire en `ressource-<slug>`. Article actu : supprimer le bloc.
 5. Ajouter la ligne dans `blog/index.html` (retirer l'attribut `hidden` de `.liste-articles` au premier article) et l'URL dans `sitemap.xml`.
    Remplir le bloc « À lire aussi » (3 articles proches) et ajouter le nouvel article dans le bloc « À lire aussi » de 2 ou 3 articles existants : aucun article ne doit rester sans lien entrant.
-6. Commit, push. Netlify déploie.
+6. Commit et push sur la branche `articles`, jamais sur `main`. La branche ne se déploie pas (règle `ignore` de `netlify.toml`). Une fois par semaine, `articles` est fusionnée sur `main` : un seul déploiement Netlify pour tous les articles de la semaine.
 
 Après une modification de `assets/css/style.css`, incrémenter `?v=` dans toutes les pages : les assets sont mis en cache un an.
 
