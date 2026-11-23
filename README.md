@@ -26,6 +26,10 @@ merci-offre.html         Confirmation après envoi d'une offre d'emploi (Next)
 netlify.toml             Redirections (dont /rdv) et en-têtes
 robots.txt               Autorise explicitement GPTBot, ClaudeBot, PerplexityBot
 sitemap.xml
+9b0b9e9a5787e9b42e0bb13718c2589b.txt  Clé IndexNow (ne pas supprimer ni renommer)
+scripts/indexnow.py      Signale les pages nouvelles ou modifiées à Bing (IndexNow)
+.github/workflows/indexnow.yml  Lance scripts/indexnow.py après chaque déploiement de main
+assets/js/analytics.js   Google Analytics 4 + bandeau de consentement
 assets/css/style.css     Design system V0.1, fichier unique
 assets/img/              logo-adas-group.png, logo-adas-first.png, favicon-32/180.png, amaury.jpg,
                          attio-logo.svg et attio-symbole.svg (kit presse Attio, page Experts)
@@ -44,6 +48,14 @@ assets/img/blog/         Images des articles, en webp 1600 px (une par usage, no
 6. Commit et push sur la branche `articles`, jamais sur `main`. La branche ne se déploie pas (règle `ignore` de `netlify.toml`). Une fois par semaine, `articles` est fusionnée sur `main` : un seul déploiement Netlify pour tous les articles de la semaine.
 
 Après une modification de `assets/css/style.css`, incrémenter `?v=` dans toutes les pages : les assets sont mis en cache un an.
+
+## Mesure d'audience et indexation
+
+- **Umami Cloud** (offre gratuite, sans cookie, sans consentement) : compte toutes les visites et leur provenance, y compris chatgpt.com ou perplexity.ai. Script dans le `<head>` de chaque page, juste sous `analytics.js`. Le modèle d'article l'a déjà : rien à faire pour un nouvel article.
+- **Google Analytics 4** : ne mesure que les visiteurs qui acceptent le bandeau. Gardé pour le jour où le volume justifiera l'analyse page par page.
+- **Google Search Console** : impressions, clics, position et requêtes sur Google.
+- **Bing Webmaster Tools** : index Bing et rapport « AI Performance » (citations dans Copilot).
+- **IndexNow** : à chaque push sur `main`, le workflow GitHub `IndexNow` attend que Netlify ait déployé, puis signale à Bing les pages du sitemap ajoutées ou modifiées. Pour tout renvoyer : onglet Actions > IndexNow > Run workflow. Seules les URL présentes dans `sitemap.xml` partent : un article absent du sitemap n'est pas signalé.
 
 ## Capture d'email
 
