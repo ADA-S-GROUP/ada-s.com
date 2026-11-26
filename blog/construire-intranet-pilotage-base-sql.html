@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+
+<title>Comment construire un intranet de pilotage sur votre base SQL ? — ADA's Group</title>
+<meta name="description" content="Des tableaux de bord qui lisent votre base SQL, une connexion réservée à l'équipe, des actions saisies au même endroit : la méthode, étape par étape.">
+<link rel="canonical" href="https://ada-s.com/blog/construire-intranet-pilotage-base-sql.html">
+
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://ada-s.com/blog/construire-intranet-pilotage-base-sql.html">
+<meta property="og:site_name" content="ADA's Group">
+<meta property="og:title" content="Comment construire un intranet de pilotage sur votre base SQL ?">
+<meta property="og:description" content="Des tableaux de bord qui lisent votre base SQL, une connexion réservée à l'équipe, des actions saisies au même endroit : la méthode, étape par étape.">
+<meta property="article:published_time" content="2026-11-26">
+<meta property="article:author" content="Amaury Amal">
+
+<link rel="icon" href="/assets/img/favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="/assets/img/favicon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700&family=Inter:wght@400;500&family=JetBrains+Mono:wght@500&family=Playfair+Display:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/style.css?v=6">
+<script src="/assets/js/analytics.js" defer></script>
+<script defer src="https://cloud.umami.is/script.js" data-website-id="8a2aaf87-7640-4e18-a8b9-bfd973abfbca" data-domains="ada-s.com"></script>
+<script src="/assets/js/lead-magnet.js?v=2" defer></script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Comment construire un intranet de pilotage sur votre base SQL ?",
+  "description": "Des tableaux de bord qui lisent votre base SQL, une connexion réservée à l'équipe, des actions saisies au même endroit : la méthode, étape par étape.",
+  "datePublished": "2026-11-26",
+  "dateModified": "2026-11-26",
+  "inLanguage": "fr-FR",
+  "mainEntityOfPage": { "@type": "WebPage", "@id": "https://ada-s.com/blog/construire-intranet-pilotage-base-sql.html" },
+  "author": {
+    "@type": "Person",
+    "name": "Amaury Amal",
+    "jobTitle": "Ingénieur process & automatisation IA",
+    "url": "https://ada-s.com/#qui",
+    "sameAs": ["https://www.linkedin.com/in/amaury-amal/", "https://www.youtube.com/@Amaury_Amal", "https://www.instagram.com/amaury.amal/", "https://www.tiktok.com/@amaury.amal", "https://amauryamal.substack.com"]
+  },
+  "publisher": { "@type": "Organization", "name": "ADA's Group", "url": "https://ada-s.com/" }
+}
+</script>
+</head>
+<body>
+
+<header class="entete">
+  <div class="wrap entete__in">
+    <a class="marque" href="/">
+      <img class="marque__img" src="/assets/img/logo-adas-group.png" alt="ADA&rsquo;S Group" width="506" height="240">
+    </a>
+    <nav class="nav">
+      <a href="/#programmes">Nos programmes</a>
+      <a href="/#qui">Qui&nbsp;?</a>
+      <a href="/blog/">Blog</a>
+      <a href="/rdv">Prendre RDV</a>
+      <a class="btn btn--whatsapp" href="https://wa.me/33679341331?text=Bonjour%20Amaury%2C%20je%20viens%20du%20site%20ada-s.com." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg>Demander un avis</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap" style="padding-top:72px;padding-bottom:96px">
+  <article class="article">
+
+    <div class="article__meta mono">
+      <span><a href="/blog/" style="text-decoration:none">&larr; Blog</a></span>
+      <span><time datetime="2026-11-26">26 novembre 2026</time></span>
+      <span>Méthode</span>
+      <span>7 min</span>
+    </div>
+
+    <h1>Comment construire un intranet de pilotage sur votre base SQL&nbsp;?</h1>
+    <p class="article__chapo">Des tableaux de bord qui lisent directement votre base, une connexion réservée à l&rsquo;équipe et des pages où chacun agit sur la donnée. Voici les principes à respecter et les étapes à suivre, avec l&rsquo;exemple d&rsquo;une fintech.</p>
+
+    <div class="article__corps">
+      <p class="mono" style="margin-bottom:24px">Mis à jour le 26/11/2026</p>
+
+      <h2>De quoi parle-t-on&nbsp;?</h2>
+      <p>Lorsqu&rsquo;une PME rassemble les données de son CRM, de sa plateforme client et de ses autres outils dans une base SQL, elle dispose enfin d&rsquo;une source de vérité. Il reste pourtant une question&nbsp;: comment l&rsquo;équipe consulte-t-elle ces chiffres au quotidien&nbsp;? Les exports et les tableurs partagés ne suffisent plus, et les outils de visualisation du marché ajoutent un abonnement de plus. Il existe une troisième voie&nbsp;: un intranet, c&rsquo;est-à-dire un site interne où chaque membre de l&rsquo;équipe se connecte, consulte les tableaux de bord et agit sur la donnée.</p>
+
+      <h2>Quelle est la réponse courte&nbsp;?</h2>
+      <p><strong>Un intranet de pilotage est un site interne branché sur votre base SQL. Ses tableaux de bord exécutent des requêtes SQL et n&rsquo;effectuent aucun calcul eux-mêmes, la connexion est réservée aux adresses de votre entreprise, et l&rsquo;équipe peut y saisir de l&rsquo;information. Aujourd&rsquo;hui, un assistant IA comme Claude en écrit le code, à condition que vous lui décriviez précisément vos tables et vos indicateurs.</strong></p>
+
+      <h2>Pourquoi un intranet plutôt qu&rsquo;un tableur partagé&nbsp;?</h2>
+      <p>Un tableur reste un excellent point de départ. Google Sheets ou Excel permettent de structurer la donnée, de construire des tableaux de bord personnalisables, d&rsquo;ajouter des filtres et des listes déroulantes, avec un outil que tout le monde connaît déjà. C&rsquo;est d&rsquo;ailleurs là que vous découvrez quels indicateurs suivre et comment relier vos sources.</p>
+      <p>En revanche, le tableur atteint deux limites. D&rsquo;une part, ses tableaux de bord restent peu lisibles, et certains indicateurs demandés par la direction deviennent difficiles à construire. D&rsquo;autre part, il ne fait pas agir l&rsquo;équipe&nbsp;: on y lit des chiffres, mais on n&rsquo;y pilote ni un planning ni une liste de tâches partagée.</p>
+      <p>Un intranet lève ces deux limites. Dès lors que l&rsquo;équipe se connecte avec son adresse professionnelle à un site qui contient sa donnée, ce site peut servir à visualiser, à piloter et à agir. Le CRM reste l&rsquo;outil des commerciaux&nbsp;; l&rsquo;intranet devient l&rsquo;écran central pour le reste des tâches opérationnelles.</p>
+
+      <h2>Quels principes rendent un intranet fiable&nbsp;?</h2>
+      <p>Quatre principes restent vrais, quels que soient l&rsquo;hébergeur et le langage choisis.</p>
+      <p><strong>Les calculs vivent dans la base, pas dans l&rsquo;intranet.</strong> Chaque tableau de bord exécute une requête SQL et affiche le résultat. L&rsquo;intranet reste ainsi léger, et un indicateur se corrige à un seul endroit.</p>
+      <p><strong>Chaque chiffre explique son calcul.</strong> Un petit «&nbsp;i&nbsp;» à côté de chaque nombre affiche, au survol, le détail du calcul. Ainsi, personne ne se demande d&rsquo;où sort un chiffre, et un chiffre faux se repère plus vite.</p>
+      <p><strong>L&rsquo;accès est réservé à l&rsquo;équipe.</strong> La connexion se fait sans mot de passe à retenir, et seules les adresses au nom de domaine de l&rsquo;entreprise sont acceptées par défaut. Une personne extérieure, un prestataire par exemple, peut être invitée jusqu&rsquo;à une date précise.</p>
+      <p><strong>Le CRM reste la référence sur les clients.</strong> Quand un contrôle signale une donnée mal remplie, l&rsquo;alerte renvoie d&rsquo;un clic vers le bon record du CRM. C&rsquo;est là que l&rsquo;équipe vérifie la donnée puis la corrige.</p>
+
+      <blockquote>Un intranet de pilotage n&rsquo;effectue aucun calcul&nbsp;: il exécute les requêtes de la base et affiche, à côté de chaque chiffre, la façon dont il est obtenu.</blockquote>
+
+      <h2>Comment le construire, étape par étape&nbsp;?</h2>
+      <p>La logique ci-dessous est durable. Les hébergeurs et les outils, eux, évoluent&nbsp;: vérifiez leurs conditions au moment de construire.</p>
+      <ol>
+        <li><strong>Choisir l&rsquo;hébergement.</strong> Il faut héberger deux choses&nbsp;: la base PostgreSQL et le site. Certains hébergeurs, comme Railway, proposent les deux au même endroit, ce qui simplifie la mise en place&nbsp;; Vercel et Netlify conviennent aussi pour le site. Pour la base, un hébergeur français vous permet de garder vos données en France.</li>
+        <li><strong>Créer le dépôt de code au nom de l&rsquo;entreprise.</strong> Le code vit dans un dépôt GitHub ouvert avec une adresse de l&rsquo;entreprise, et non une adresse personnelle. Vous pourrez ainsi le transférer facilement si l&rsquo;équipe change.</li>
+        <li><strong>Poser la structure et l&rsquo;écran de connexion.</strong> Avant même que la base soit prête, vous pouvez demander à l&rsquo;assistant IA de créer la structure du projet, en lui expliquant tout ce que l&rsquo;intranet devra faire, puis la page de connexion. C&rsquo;est l&rsquo;ordre que nous avons suivi. La session reste enregistrée, si bien que l&rsquo;équipe ne se reconnecte pas à chaque visite.</li>
+        <li><strong>Brancher la base.</strong> Si vous êtes passé par un tableur bac à sable, vous connaissez déjà vos tables et leurs colonnes&nbsp;: recréez-les à l&rsquo;identique dans la base, puis faites écrire votre flux de synchronisation à la fois dans le tableur et dans la base.</li>
+        <li><strong>Décrire la donnée à l&rsquo;assistant IA.</strong> Donnez-lui un extrait de chaque table (une dizaine de lignes suffit, inutile d&rsquo;en envoyer des milliers) et expliquez-lui trois niveaux&nbsp;: les tables brutes, une par objet&nbsp;; les tables de jointure, qui relient les objets entre eux&nbsp;; puis chaque tableau de bord, avec ses indicateurs, leurs formules et ce qu&rsquo;ils signifient.</li>
+        <li><strong>Construire un tableau de bord à la fois.</strong> Vérifiez chaque chiffre avant de passer au suivant. L&rsquo;IA fait parfois une supposition sur une définition, par exemple l&rsquo;étape à partir de laquelle un prospect devient client&nbsp;: c&rsquo;est à vous de la corriger.</li>
+        <li><strong>Ajouter les pages où l&rsquo;équipe agit.</strong> Une fois la lecture en place, ajoutez la saisie&nbsp;: une date effective face à une date planifiée, par exemple. Tout le monde voit immédiatement le résultat.</li>
+        <li><strong>Mettre les standards dans l&rsquo;outil.</strong> Un panneau d&rsquo;administration gère les accès et la liste des tâches types. Le standard de travail de l&rsquo;équipe vit alors dans l&rsquo;intranet, et il évolue au même endroit.</li>
+      </ol>
+
+      <div class="ressource coins">
+        <div class="mono">Ressource à télécharger</div>
+        <h3>Le cahier des charges de votre intranet</h3>
+        <p>Les huit étapes de cet article et la description à donner à votre assistant IA (tables, jointures, indicateurs, accès), dans un fichier à ajouter comme skill à votre Claude&nbsp;: décrivez-lui vos outils, il vous aide à rédiger le cahier des charges et vérifie que rien ne manque. Laissez votre email, nous vous l&rsquo;envoyons.</p>
+        <a class="btn" href="/rdv" data-lead="ressource" data-lead-ressource="Cahier des charges d'un intranet de pilotage (cahier-des-charges-intranet.md)" data-lead-titre="Le cahier des charges de votre intranet">Recevoir le cahier des charges &rarr;</a>
+      </div>
+
+      <h2>Qu&rsquo;est-ce que ça donne chez un client&nbsp;?</h2>
+      <p>L&rsquo;un de nos clients est une fintech. Ses tableaux de bord vivaient dans Google Sheets, alimentés automatiquement par des workflows à partir de son CRM et de sa plateforme. Ce travail dans le tableur s&rsquo;est révélé précieux&nbsp;: comme les tables, les colonnes et les jointures étaient déjà définies, la base SQL a été recréée presque à l&rsquo;identique, et le flux existant a simplement été dupliqué vers elle.</p>
+      <p>Le premier objectif était un tableau de bord en ligne, plus lisible que le tableur. Mais dès que l&rsquo;équipe a pu s&rsquo;y connecter, le projet est devenu un intranet. Il compte aujourd&rsquo;hui sept tableaux de bord, du suivi global de l&rsquo;activité au contrôle de la qualité des données, et ces contrôles sont recalculés à chaque synchronisation.</p>
+      <p>La page à laquelle nous tenions le plus n&rsquo;est pourtant pas un tableau de bord. Il s&rsquo;agit de la page de planning&nbsp;: elle affiche toutes les offres d&rsquo;investissement, passées, en cours et à venir, avec leurs jalons, la date planifiée et la date effective. Auparavant, une date décalée n&rsquo;était écrite nulle part, si bien que le retard se découvrait après coup. Désormais, chacun saisit la date effective, et la page sert d&rsquo;ordre du jour à la réunion hebdomadaire&nbsp;: on part du jalon le plus proche, on vérifie que chaque étape est faite et qui en est responsable, puis on passe au suivant.</p>
+
+      <h2>Questions fréquentes</h2>
+      <h3>Faut-il savoir coder pour construire un intranet&nbsp;?</h3>
+      <p>Il faut surtout savoir décrire précisément sa donnée et ses indicateurs. L&rsquo;assistant IA écrit le code&nbsp;; en revanche, il ne peut pas deviner ce que signifie un indicateur ni comment vos tables se relient. C&rsquo;est cette description qui fait la qualité du résultat.</p>
+      <h3>Comment la base reste-t-elle à jour par rapport au CRM&nbsp;?</h3>
+      <p>Par un flux de synchronisation qui met à jour la bonne ligne de la base, ou la crée si elle n&rsquo;existe pas encore, au lieu de tout recharger. Nous comparons les façons de faire dans <a href="/blog/envoyer-automatiquement-donnees-attio-google-sheets-sql.html">Comment envoyer automatiquement vos données Attio vers Google Sheets ou une base SQL&nbsp;?</a></p>
+      <h3>Faut-il passer par un tableur avant de construire l&rsquo;intranet&nbsp;?</h3>
+      <p>Ce n&rsquo;est pas obligatoire, mais c&rsquo;est ce qui rend la construction rapide&nbsp;: vous arrivez avec des tables, des colonnes et des indicateurs déjà éprouvés. Voir <a href="/blog/faire-grandir-donnee-entreprise-tableur-crm-base-sql.html">Tableur, CRM, base SQL&nbsp;: comment faire grandir la donnée de votre entreprise&nbsp;?</a> et <a href="/blog/comment-structurer-donnees-tableau-de-bord-excel-google-sheets.html">Comment structurer les données d&rsquo;un tableau de bord dans Excel ou Google Sheets&nbsp;?</a></p>
+      <h3>Où corriger une donnée client signalée par l&rsquo;intranet&nbsp;?</h3>
+      <p>Dans le CRM. L&rsquo;intranet signale l&rsquo;anomalie et renvoie vers le bon record, où l&rsquo;équipe corrige&nbsp;; la base reçoit la correction à la synchronisation suivante. Nous l&rsquo;expliquons dans <a href="/blog/crm-source-de-verite-entreprise.html">Un CRM peut-il être la source de vérité de toute l&rsquo;entreprise&nbsp;?</a></p>
+
+      <h2>À lire aussi</h2>
+      <ul>
+        <li><a href="/blog/faire-grandir-donnee-entreprise-tableur-crm-base-sql.html">Tableur, CRM, base SQL&nbsp;: comment faire grandir la donnée de votre entreprise&nbsp;?</a></li>
+        <li><a href="/blog/crm-source-de-verite-entreprise.html">Un CRM peut-il être la source de vérité de toute l&rsquo;entreprise&nbsp;?</a></li>
+        <li><a href="/blog/envoyer-automatiquement-donnees-attio-google-sheets-sql.html">Comment envoyer automatiquement vos données Attio vers Google Sheets ou une base SQL&nbsp;?</a></li>
+      </ul>
+    </div>
+
+    <div class="fin-article">
+      <div>
+        <div class="mono">La suite</div>
+        <p>Vous vous demandez si un intranet a sa place chez vous&nbsp;? Appelez Amaury ou écrivez-lui au <a href="tel:+33679341331">+33&nbsp;6&nbsp;79&nbsp;34&nbsp;13&nbsp;31</a> (<a href="https://wa.me/33679341331" target="_blank" rel="noopener">WhatsApp</a>)&nbsp;: en dix minutes, il vous dit par où commencer.</p>
+      </div>
+      <a class="btn" href="/rdv">Réserver 15 minutes &rarr;</a>
+    </div>
+
+  </article>
+</main>
+
+<footer class="pied">
+  <div class="wrap">
+    <div class="pied__grille">
+      <div>
+        <a class="marque" href="/">
+          <img class="marque__img marque__img--pied" src="/assets/img/logo-adas-group.png" alt="ADA&rsquo;S Group" width="506" height="240">
+        </a>
+        <p class="mono" style="margin-top:20px">Cabinet de conseil en organisation et méthodes</p>
+      </div>
+      <div>
+        <h4>Nous joindre</h4>
+        <ul>
+          <li><a href="/rdv">Prendre RDV</a></li>
+          <li><a href="mailto:amaury.amal@ada-s.com">amaury.amal@ada-s.com</a></li>
+          <li><a href="tel:+33679341331">+33 6 79 34 13 31</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Me suivre</h4>
+        <ul>
+          <li><a href="https://amauryamal.substack.com" target="_blank" rel="noopener">Substack</a></li>
+          <li><a href="https://forceclub.app" target="_blank" rel="noopener">Force Club</a></li>
+          <li><a href="/blog/">Blog</a></li>
+          <li><a href="https://www.linkedin.com/in/amaury-amal/" target="_blank" rel="noopener">LinkedIn</a></li>
+          <li><a href="https://www.youtube.com/@Amaury_Amal" target="_blank" rel="noopener">YouTube</a></li>
+          <li><a href="https://www.instagram.com/amaury.amal/" target="_blank" rel="noopener">Instagram</a></li>
+          <li><a href="https://www.tiktok.com/@amaury.amal" target="_blank" rel="noopener">TikTok</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="pied__bas mono">
+      <span>ADA&rsquo;S Group &middot; SASU &middot; Genève &middot; CH-FR</span>
+      <span><a href="/mentions-legales.html">Mentions légales</a></span>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
