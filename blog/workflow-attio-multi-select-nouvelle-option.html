@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+
+<title>Attio : comment déclencher un workflow seulement sur la nouvelle option d'un multi-select ? — ADA's Group</title>
+<meta name="description" content="Un workflow Attio sur un multi-select rejoue l'action sur les options déjà cochées. La méthode pour n'agir que sur la nouvelle option, sans doublon.">
+<link rel="canonical" href="https://ada-s.com/blog/workflow-attio-multi-select-nouvelle-option.html">
+
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://ada-s.com/blog/workflow-attio-multi-select-nouvelle-option.html">
+<meta property="og:site_name" content="ADA's Group">
+<meta property="og:title" content="Attio : comment déclencher un workflow seulement sur la nouvelle option d'un multi-select ?">
+<meta property="og:description" content="Un workflow Attio sur un multi-select rejoue l'action sur les options déjà cochées. La méthode pour n'agir que sur la nouvelle option, sans doublon.">
+<meta property="article:published_time" content="2026-11-27">
+<meta property="article:author" content="Amaury Amal">
+
+<link rel="icon" href="/assets/img/favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="/assets/img/favicon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700&family=Inter:wght@400;500&family=JetBrains+Mono:wght@500&family=Playfair+Display:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/style.css?v=6">
+<script src="/assets/js/analytics.js" defer></script>
+<script defer src="https://cloud.umami.is/script.js" data-website-id="8a2aaf87-7640-4e18-a8b9-bfd973abfbca" data-domains="ada-s.com"></script>
+<script src="/assets/js/lead-magnet.js?v=2" defer></script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Attio : comment déclencher un workflow seulement sur la nouvelle option d'un multi-select ?",
+  "description": "Un workflow Attio sur un multi-select rejoue l'action sur les options déjà cochées. La méthode pour n'agir que sur la nouvelle option, sans doublon.",
+  "datePublished": "2026-11-27",
+  "dateModified": "2026-11-27",
+  "inLanguage": "fr-FR",
+  "mainEntityOfPage": { "@type": "WebPage", "@id": "https://ada-s.com/blog/workflow-attio-multi-select-nouvelle-option.html" },
+  "author": {
+    "@type": "Person",
+    "name": "Amaury Amal",
+    "jobTitle": "Ingénieur process & automatisation IA",
+    "url": "https://ada-s.com/#qui",
+    "sameAs": ["https://www.linkedin.com/in/amaury-amal/", "https://www.youtube.com/@Amaury_Amal", "https://www.instagram.com/amaury.amal/", "https://www.tiktok.com/@amaury.amal", "https://amauryamal.substack.com"]
+  },
+  "publisher": { "@type": "Organization", "name": "ADA's Group", "url": "https://ada-s.com/" }
+}
+</script>
+</head>
+<body>
+
+<header class="entete">
+  <div class="wrap entete__in">
+    <a class="marque" href="/">
+      <img class="marque__img" src="/assets/img/logo-adas-group.png" alt="ADA&rsquo;S Group" width="506" height="240">
+    </a>
+    <nav class="nav">
+      <a href="/#programmes">Nos programmes</a>
+      <a href="/#qui">Qui&nbsp;?</a>
+      <a href="/blog/">Blog</a>
+      <a href="/rdv">Prendre RDV</a>
+      <a class="btn btn--whatsapp" href="https://wa.me/33679341331?text=Bonjour%20Amaury%2C%20je%20viens%20du%20site%20ada-s.com." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg>Demander un avis</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap" style="padding-top:72px;padding-bottom:96px">
+  <article class="article">
+
+    <div class="article__meta mono">
+      <span><a href="/blog/" style="text-decoration:none">&larr; Blog</a></span>
+      <span><time datetime="2026-11-27">27 novembre 2026</time></span>
+      <span>Méthode</span>
+      <span>6 min</span>
+    </div>
+
+    <h1>Attio : comment déclencher un workflow seulement sur la nouvelle option d'un multi-select&nbsp;?</h1>
+    <p class="article__chapo">Un workflow branché sur un multi-select rejoue son action sur toutes les options déjà cochées, et crée des doublons. Un seul filtre, placé au bon endroit, lui fait traiter uniquement l'option qui vient d'être ajoutée.</p>
+
+    <div class="article__corps">
+
+      <p><em>Mis à jour le 27/11/2026. Le principe vaut quel que soit l'outil&nbsp;; la construction décrit le builder de workflows d'Attio tel que nous l'avons validé le 28/10/2026.</em></p>
+
+      <p>Dans Attio, un attribut multi-select permet de cocher plusieurs options sur un même record. Prenons une entreprise qui vend plusieurs produits et qui ajoute, sur chaque personne, un attribut «&nbsp;Produits qui l'intéressent&nbsp;». Chaque produit a sa liste de suivi, et l'équipe veut qu'une personne y entre dès que l'option correspondante est cochée. L'idée paraît simple&nbsp;: un workflow surveille l'attribut et ajoute la personne à la bonne liste. Or, dès que l'équipe coche un deuxième produit, la personne est ajoutée une seconde fois à la liste du premier. Cet article explique pourquoi, puis comment construire un workflow qui n'agit que sur l'option qui vient d'être cochée.</p>
+
+      <h2>Quelle est la réponse courte&nbsp;?</h2>
+      <p>Le déclencheur <strong>Attribute value changed</strong> ne transmet pas l'option ajoutée&nbsp;: il transmet toutes les options cochées (<code>New value</code>) et celles d'avant (<code>Previous value</code>). Pour n'agir qu'une fois par option, placez en tête de la boucle un filtre qui ne laisse passer que la dernière valeur de <code>New value</code> (<code>Item position</code> égal à <code>Number of items</code>), puis gardez une vérification «&nbsp;déjà dans la liste&nbsp;?&nbsp;» juste avant l'ajout. Chaque déclenchement ne traite ainsi que sa propre option, sans aucun délai.</p>
+
+      <h2>Pourquoi le workflow repasse-t-il sur les options déjà cochées&nbsp;?</h2>
+      <p>Chaque case cochée modifie la valeur de l'attribut, et relance donc le workflow. Mais le déclencheur porte sur l'attribut entier&nbsp;: il fournit l'ensemble des options cochées à cet instant, et non la différence entre avant et après. Si le workflow boucle sur <code>New value</code> et ajoute la personne à la liste de chaque option, il traite donc à nouveau, à chaque clic, toutes les options précédentes. C'est d'ailleurs l'une des raisons pour lesquelles <a href="/blog/quand-eviter-le-multi-select-dans-attio.html">un multi-select complique les workflows</a>.</p>
+      <p>Ce qu'il faudrait, c'est le delta de sélection&nbsp;: les nouvelles valeurs moins les anciennes. Attio expose bien les deux ensembles&nbsp;; en revanche, le builder ne calcule pas leur différence. Le bloc Filter ne propose que <code>is</code>, <code>is not</code>, <code>is empty</code> et <code>is not empty</code>, sans aucun test d'appartenance à <code>Previous value</code>, et le bloc Formula ne lit que la première valeur d'un tableau.</p>
+
+      <h2>Pourquoi vérifier «&nbsp;déjà dans la liste&nbsp;?&nbsp;» ne suffit-il pas&nbsp;?</h2>
+      <p>Le réflexe naturel consiste à retrouver la personne avec un bloc Find, à lire ses entrées de liste, puis à arrêter le workflow si elle figure déjà dans la liste. Cette vérification échoue pourtant quand deux options sont cochées à la suite. Les deux déclenchements partent au même instant&nbsp;: ainsi, quand le second vérifie la liste du premier produit, le premier déclenchement n'a pas encore écrit son ajout. La personne n'y apparaît pas encore, donc elle est ajoutée une deuxième fois.</p>
+      <p>Ce phénomène porte un nom en informatique&nbsp;: une condition de concurrence (race condition). Le contrôle lit l'état de la base avant que l'écriture précédente soit visible. Ajouter un délai ne règle rien. Un délai global décale tous les déclenchements de la même durée, et un délai propre à chaque branche reste identique pour deux déclenchements qui passent par la même option&nbsp;: ils restent donc synchrones. Des premiers tests concluants ne prouvent rien ici, puisque le résultat dépend du hasard de l'exécution.</p>
+
+      <h2>Quel principe règle le problème&nbsp;?</h2>
+      <p>Plutôt que de demander à la base si l'action a déjà été faite, on décide, à l'intérieur de chaque déclenchement, quelle option lui revient. Un seul déclenchement devient alors responsable de chaque option. Comme plus aucune lecture ne décide qui agit, il n'y a plus de course.</p>
+      <p>Pour cela, il suffit de deux variables que le bloc Loop fournit déjà et qu'on oublie facilement&nbsp;: <code>Item position</code>, la position de la valeur en cours, et <code>Number of items</code>, le nombre de valeurs. Quand une option vient d'être cochée, elle est la dernière de <code>New value</code>. Ne traiter que la dernière valeur revient donc à ne traiter que la nouvelle.</p>
+      <blockquote>Ne demandez pas à la base si l'action a déjà été faite&nbsp;: décidez, dans chaque déclenchement, quelle valeur lui appartient.</blockquote>
+      <p>La vérification sur l'état réel ne disparaît pas pour autant, mais elle passe au second plan. Elle ne décide plus qui agit&nbsp;; elle absorbe les cas résiduels, comme une option décochée ou un workflow relancé.</p>
+
+      <h2>Comment construire ce workflow dans Attio&nbsp;?</h2>
+      <p>Le workflow tient en cinq blocs, de haut en bas&nbsp;:</p>
+      <ol>
+        <li><strong>Le déclencheur</strong> Attribute value changed sur le multi-select, suivi d'une boucle (Loop) sur <code>New value</code>.</li>
+        <li><strong>Un Filter</strong>, premier bloc dans la boucle&nbsp;: <code>Item position</code> = <code>Number of items</code>. Seule la dernière valeur passe.</li>
+        <li><strong>Un Switch</strong> sur l'option en cours, avec une branche par option.</li>
+        <li><strong>Dans chaque branche</strong>, un Find sur la personne, la lecture de ses entrées de liste, puis un Filter qui ne continue que si elle n'est pas déjà dans la liste de cette option.</li>
+        <li><strong>Le bloc Add record to list.</strong></li>
+      </ol>
+      <p>Aucun Delay n'est nécessaire. Par ailleurs, l'ordre des blocs compte aussi pour la facture&nbsp;: Filter, Find et Delay ne consomment pas de crédits, alors que Add record to list en consomme un. En le plaçant derrière toutes les vérifications, il ne s'exécute que lorsque l'ajout est réellement nécessaire. C'est la même logique que pour <a href="/blog/relancer-automatiquement-lead-selon-son-etape-attio.html">les relances selon l'étape du lead</a>&nbsp;: ce qui coûte vient en dernier.</p>
+
+      <div class="ressource coins">
+        <div class="mono">Ressource à télécharger</div>
+        <h3>Le schéma du workflow multi-select</h3>
+        <p>Les cinq blocs dans l'ordre, la checklist avant mise en production et les cas limites, dans un fichier <code>.md</code> à ajouter comme skill à votre Claude pour qu'il vous guide pendant le build. Laissez votre email, nous vous l&rsquo;envoyons.</p>
+        <a class="btn" href="/rdv" data-lead="ressource" data-lead-ressource="Schéma du workflow Attio multi-select (workflow-attio-multi-select.md)" data-lead-titre="Le schéma du workflow multi-select">Recevoir le schéma &rarr;</a>
+      </div>
+
+      <h2>À quoi ressemble ce workflow en action&nbsp;?</h2>
+      <p>Reprenons la personne pour qui l'équipe coche d'abord le produit A, puis le produit B.</p>
+      <ul>
+        <li><strong>Premier déclenchement</strong>, <code>New value</code> = [A]. A est la dernière valeur, donc elle passe le filtre. La personne n'est pas dans la liste A&nbsp;: elle y est ajoutée.</li>
+        <li><strong>Second déclenchement</strong>, <code>New value</code> = [A, B]. A n'est pas la dernière valeur, si bien que le filtre l'arrête dès le premier bloc. B passe, et la personne est ajoutée à la liste B.</li>
+      </ul>
+      <p>Les deux déclenchements ne touchent jamais la même option. Il n'y a donc plus de doublon, même s'ils partent au même instant, et le workflow s'exécute sans attente.</p>
+      <p>Supposons maintenant que l'équipe décoche B. Le déclencheur se relance, et la dernière valeur de <code>New value</code> est alors A, une option déjà traitée. La vérification constate que la personne est déjà dans la liste A&nbsp;: rien ne se passe, et aucun crédit n'est consommé. Si elle n'y était pas, l'ajout se ferait, ce qui reste cohérent avec une option cochée pour elle.</p>
+      <p>Nous sommes arrivés à cette construction après avoir testé, une par une, les pistes décrites plus haut (délais, vérification seule, formule), puis nous l'avons validée le 28/10/2026.</p>
+
+      <h2>Quelles sont les limites de cette méthode&nbsp;?</h2>
+      <p>Elle suppose que <code>New value</code> suit l'ordre de cochage, la dernière valeur étant la nouvelle. Si plusieurs valeurs sont ajoutées en une seule modification, par un import ou par l'API, seule la dernière est traitée. Dans ce cas, d'autres approches existent, que nous n'avons pas retenues ici&nbsp;:</p>
+      <ul>
+        <li>calculer le delta hors d'Attio&nbsp;: un webhook vers n8n ou Make soustrait les deux tableaux, puis un appel API revient dans Attio&nbsp;;</li>
+        <li>écrire de façon idempotente, avec un bloc Send HTTP request sur l'endpoint d'Attio qui crée ou met à jour l'entrée de liste d'un record (<code>PUT /v2/lists/{list}/entries</code>, voir la <a href="https://docs.attio.com/api-reference/entries/assert-a-list-entry-by-parent" target="_blank" rel="noopener">documentation d'Attio</a>), de sorte qu'un second passage ne crée pas de doublon. Nous ne l'avons pas testé&nbsp;;</li>
+        <li>créer un workflow par option, avec un Filter juste après le déclencheur.</li>
+      </ul>
+      <p>Enfin, une question mérite d'être posée à part&nbsp;: un multi-select qui doit déclencher une action par valeur est souvent une liste qui s'ignore. Elle se tranche avec <a href="/blog/comment-arbitrer-entre-liste-attribut-objet-dans-attio.html">la méthode attribut, liste ou objet</a>.</p>
+
+      <h2>Questions fréquentes</h2>
+      <h3>Faut-il abandonner le multi-select pour éviter ce problème&nbsp;?</h3>
+      <p>Pas forcément. Pour quelques options stables qui déclenchent une action simple, la méthode ci-dessus suffit. En revanche, si la liste d'options grossit ou si chaque option porte sa propre information, un autre modèle est plus adapté. Voir <a href="/blog/quand-eviter-le-multi-select-dans-attio.html">Multi-select dans Attio&nbsp;: ce qu&rsquo;il permet, ses limites, et quand le garder</a>.</p>
+      <h3>Le workflow se déclenche-t-il aussi quand on décoche une option&nbsp;?</h3>
+      <p>Oui, puisque la valeur de l'attribut change. La vérification placée avant l'ajout absorbe ce cas sans rien ajouter ni consommer de crédit.</p>
+      <h3>Que se passe-t-il si plusieurs options sont cochées en une seule fois&nbsp;?</h3>
+      <p>Seule la dernière est traitée. Pour les imports et les écritures par API, mieux vaut donc calculer le delta hors d'Attio.</p>
+      <h3>Combien de crédits ce workflow consomme-t-il&nbsp;?</h3>
+      <p>Un seul par ajout réel, celui du bloc Add record to list. Le filtre, la recherche et la vérification ne coûtent rien.</p>
+      <h3>Comment ajouter automatiquement des records à une liste, sans multi-select&nbsp;?</h3>
+      <p>Avec un workflow en quatre blocs, déclenché par l'attribut qui fait entrer le record dans le groupe. La construction complète est dans <a href="/blog/ajouter-automatiquement-records-liste-attio-workflow.html">Attio&nbsp;: comment ajouter automatiquement des records à une liste avec un workflow&nbsp;?</a></p>
+
+      <h2>À lire aussi</h2>
+      <ul>
+        <li><a href="/blog/ajouter-automatiquement-records-liste-attio-workflow.html">Attio&nbsp;: comment ajouter automatiquement des records à une liste avec un workflow&nbsp;?</a></li>
+        <li><a href="/blog/quand-eviter-le-multi-select-dans-attio.html">Multi-select dans Attio&nbsp;: ce qu&rsquo;il permet, ses limites, et quand le garder</a></li>
+        <li><a href="/blog/relation-many-to-many-ou-objet-intermediaire-attio.html">Attio&nbsp;: relation many-to-many ou objet intermédiaire, comment choisir&nbsp;?</a></li>
+      </ul>
+    </div>
+
+    <div class="fin-article">
+      <div>
+        <div class="mono">Un workflow qui résiste&nbsp;?</div>
+        <p>Des doublons dans une liste, un déclenchement qui ne part pas comme prévu&nbsp;? Appelez Amaury ou écrivez-lui au <a href="tel:+33679341331">+33&nbsp;6&nbsp;79&nbsp;34&nbsp;13&nbsp;31</a> (<a href="https://wa.me/33679341331" target="_blank" rel="noopener">WhatsApp</a>)&nbsp;: en dix minutes, il vous dit par où passer. Pour aller plus loin, le programme <a href="/experts/attio">ADA's Experts pour Attio</a> accompagne les équipes qui construisent leur Attio.</p>
+      </div>
+      <a class="btn" href="/rdv">Réserver 15 minutes &rarr;</a>
+    </div>
+
+  </article>
+</main>
+
+<footer class="pied">
+  <div class="wrap">
+    <div class="pied__grille">
+      <div>
+        <a class="marque" href="/">
+          <img class="marque__img marque__img--pied" src="/assets/img/logo-adas-group.png" alt="ADA&rsquo;S Group" width="506" height="240">
+        </a>
+        <p class="mono" style="margin-top:20px">Cabinet de conseil en organisation et méthodes</p>
+      </div>
+      <div>
+        <h4>Nous joindre</h4>
+        <ul>
+          <li><a href="/rdv">Prendre RDV</a></li>
+          <li><a href="mailto:amaury.amal@ada-s.com">amaury.amal@ada-s.com</a></li>
+          <li><a href="tel:+33679341331">+33 6 79 34 13 31</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Me suivre</h4>
+        <ul>
+          <li><a href="https://amauryamal.substack.com" target="_blank" rel="noopener">Substack</a></li>
+          <li><a href="https://forceclub.app" target="_blank" rel="noopener">Force Club</a></li>
+          <li><a href="/blog/">Blog</a></li>
+          <li><a href="https://www.linkedin.com/in/amaury-amal/" target="_blank" rel="noopener">LinkedIn</a></li>
+          <li><a href="https://www.youtube.com/@Amaury_Amal" target="_blank" rel="noopener">YouTube</a></li>
+          <li><a href="https://www.instagram.com/amaury.amal/" target="_blank" rel="noopener">Instagram</a></li>
+          <li><a href="https://www.tiktok.com/@amaury.amal" target="_blank" rel="noopener">TikTok</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="pied__bas mono">
+      <span>ADA&rsquo;S Group &middot; SASU &middot; Genève &middot; CH-FR</span>
+      <span><a href="/mentions-legales.html">Mentions légales</a></span>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
