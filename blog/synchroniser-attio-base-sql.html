@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+
+<title>Comment synchroniser Attio avec une base SQL sans tout recharger ? — ADA's Group</title>
+<meta name="description" content="Attio ne filtre pas ses records sur une date de modification : écoutez ses webhooks, mettez la base à jour et marquez les suppressions sans les effacer.">
+<link rel="canonical" href="https://ada-s.com/blog/synchroniser-attio-base-sql.html">
+
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://ada-s.com/blog/synchroniser-attio-base-sql.html">
+<meta property="og:site_name" content="ADA's Group">
+<meta property="og:title" content="Comment synchroniser Attio avec une base SQL sans tout recharger ?">
+<meta property="og:description" content="Attio ne filtre pas ses records sur une date de modification : écoutez ses webhooks, mettez la base à jour et marquez les suppressions sans les effacer.">
+<meta property="article:published_time" content="2026-11-29">
+<meta property="article:author" content="Amaury Amal">
+
+<link rel="icon" href="/assets/img/favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="/assets/img/favicon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700&family=Inter:wght@400;500&family=JetBrains+Mono:wght@500&family=Playfair+Display:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/style.css?v=6">
+<script src="/assets/js/analytics.js" defer></script>
+<script defer src="https://cloud.umami.is/script.js" data-website-id="8a2aaf87-7640-4e18-a8b9-bfd973abfbca" data-domains="ada-s.com"></script>
+<script src="/assets/js/lead-magnet.js?v=2" defer></script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Comment synchroniser Attio avec une base SQL sans tout recharger ?",
+  "description": "Attio ne filtre pas ses records sur une date de modification : écoutez ses webhooks, mettez la base à jour et marquez les suppressions sans les effacer.",
+  "datePublished": "2026-11-29",
+  "dateModified": "2026-11-29",
+  "inLanguage": "fr-FR",
+  "mainEntityOfPage": { "@type": "WebPage", "@id": "https://ada-s.com/blog/synchroniser-attio-base-sql.html" },
+  "author": {
+    "@type": "Person",
+    "name": "Amaury Amal",
+    "jobTitle": "Ingénieur process & automatisation IA",
+    "url": "https://ada-s.com/#qui",
+    "sameAs": ["https://www.linkedin.com/in/amaury-amal/", "https://www.youtube.com/@Amaury_Amal", "https://www.instagram.com/amaury.amal/", "https://www.tiktok.com/@amaury.amal", "https://amauryamal.substack.com"]
+  },
+  "publisher": { "@type": "Organization", "name": "ADA's Group", "url": "https://ada-s.com/" }
+}
+</script>
+</head>
+<body>
+
+<header class="entete">
+  <div class="wrap entete__in">
+    <a class="marque" href="/">
+      <img class="marque__img" src="/assets/img/logo-adas-group.png" alt="ADA&rsquo;S Group" width="506" height="240">
+    </a>
+    <nav class="nav">
+      <a href="/#programmes">Nos programmes</a>
+      <a href="/#qui">Qui&nbsp;?</a>
+      <a href="/blog/">Blog</a>
+      <a href="/rdv">Prendre RDV</a>
+      <a class="btn btn--whatsapp" href="https://wa.me/33679341331?text=Bonjour%20Amaury%2C%20je%20viens%20du%20site%20ada-s.com." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg>Demander un avis</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap" style="padding-top:72px;padding-bottom:96px">
+  <article class="article">
+
+    <div class="article__meta mono">
+      <span><a href="/blog/" style="text-decoration:none">&larr; Blog</a></span>
+      <span><time datetime="2026-11-29">29 novembre 2026</time></span>
+      <span>Méthode</span>
+      <span>7 min</span>
+    </div>
+
+    <h1>Comment synchroniser Attio avec une base SQL sans tout recharger&nbsp;?</h1>
+    <p class="article__chapo">Attio ne dit pas quels records ont changé, mais il peut prévenir quand ils changent. Voici comment tenir une base SQL à jour avec ses webhooks, sans tout recopier et sans jamais rien effacer.</p>
+
+    <div class="article__corps">
+
+      <p class="mono" style="margin-bottom:24px">Mis à jour le 29/11/2026</p>
+
+      <p>Quand une entreprise veut croiser les données de son CRM avec celles de ses autres outils, elle finit souvent par construire une base SQL commune. Les tableaux de bord et l&rsquo;intranet de l&rsquo;équipe lisent alors cette base, tandis que le CRM reste la référence sur les clients. Reste une question pratique&nbsp;: comment faire en sorte que la base reflète Attio en permanence, sans tout recopier à chaque passage&nbsp;?</p>
+      <p>Nous suivrons un seul cas tout au long de cet article&nbsp;: une fintech dont le CRM, Attio, reçoit en continu les données de sa plateforme, de ses webinaires et de son outil d&rsquo;appels. Ses tableaux de bord vivaient d&rsquo;abord dans un tableur, réécrit entièrement à intervalle régulier. Ils s&rsquo;appuient aujourd&rsquo;hui sur une base SQL.</p>
+
+      <h2>Quelle est la réponse courte&nbsp;?</h2>
+      <p>Attio ne permet pas de filtrer ses records sur une date de modification&nbsp;: on ne peut donc pas lui demander ce qui a changé. On écoute plutôt ses événements. Chaque mise à jour d&rsquo;un record déclenche un webhook qui met à jour la ligne correspondante dans la base, et chaque suppression déclenche un webhook qui coche une case <code>is_deleted</code> sur cette ligne, sans jamais l&rsquo;effacer. La base garde ainsi tout l&rsquo;historique et sert aussi de sauvegarde.</p>
+
+      <h2>Pourquoi ne pas tout recharger, comme dans un tableur&nbsp;?</h2>
+      <p>Au stade du tableur, c&rsquo;est pourtant la bonne méthode. Chez la fintech, chaque feuille était vidée puis réécrite entièrement à chaque passage. C&rsquo;est simple, et c&rsquo;est la seule façon de ne jamais se désynchroniser&nbsp;: un record supprimé dans le CRM disparaît de la feuille au passage suivant. Nous détaillons cette méthode dans <a href="/blog/envoyer-automatiquement-donnees-attio-google-sheets-sql.html">Comment envoyer automatiquement vos données Attio vers Google Sheets ou une base SQL&nbsp;?</a></p>
+      <p>En revanche, plus le volume grossit, plus il devient lourd de tout transvaser. Avec une base SQL, on veut donc ne transférer que ce qui a changé. Deux approches viennent naturellement à l&rsquo;esprit, mais aucune ne suffit seule.</p>
+      <ul>
+        <li><strong>Filtrer sur une date de modification.</strong> Il faudrait pouvoir demander à l&rsquo;API d&rsquo;Attio «&nbsp;les records modifiés depuis une heure&nbsp;». Or elle ne propose pas ce filtre.</li>
+        <li><strong>Mettre à jour ligne à ligne («&nbsp;insert or update&nbsp;»).</strong> Chaque passage insère les nouveaux records et met à jour les autres. Mais un record supprimé dans le CRM n&rsquo;est plus renvoyé&nbsp;: il reste donc dans la base, et vos chiffres comptent des clients qui n&rsquo;existent plus.</li>
+      </ul>
+
+      <h2>Quels principes rendent la synchronisation fiable&nbsp;?</h2>
+      <p>Trois principes restent vrais, quels que soient le CRM et la base.</p>
+      <p><strong>La source prévient, la base n&rsquo;interroge pas.</strong> Plutôt que de demander régulièrement au CRM ce qui a bougé, on le laisse signaler chaque changement au moment où il se produit. C&rsquo;est ce qu&rsquo;on appelle une synchronisation par événements.</p>
+      <p><strong>Une suppression est une information, pas un effacement.</strong> Quand un record disparaît du CRM, la base ne supprime pas la ligne&nbsp;: elle la marque comme supprimée. On parle de suppression logique (<em>soft delete</em>). Ainsi, l&rsquo;historique reste complet, vos chiffres passés restent justes, et un record effacé par erreur se retrouve facilement.</p>
+      <p><strong>Le CRM reste la référence.</strong> On ne corrige jamais une donnée client dans la base. On la corrige dans Attio, et la base reçoit la correction à l&rsquo;événement suivant.</p>
+
+      <blockquote>On ne demande pas au CRM ce qui a changé&nbsp;: on le laisse prévenir la base, qui marque les suppressions au lieu de les effacer.</blockquote>
+
+      <h2>Comment la mettre en place, étape par étape&nbsp;?</h2>
+      <p>La logique ci-dessous est durable. Les noms d&rsquo;événements et les réglages d&rsquo;Attio, eux, peuvent évoluer&nbsp;: vérifiez-les dans la documentation de l&rsquo;API au moment de construire.</p>
+      <ol>
+        <li><strong>Recréer les tables à l&rsquo;identique.</strong> Créez une table par objet Attio, avec les mêmes colonnes que votre tableur si vous êtes passé par cette étape. Gardez l&rsquo;identifiant du record Attio comme clé, et ajoutez une colonne <code>is_deleted</code>, une case à cocher fausse par défaut.</li>
+        <li><strong>Charger l&rsquo;existant une seule fois.</strong> Avant de brancher les événements, la base doit contenir tous les records actuels. On reprend donc la copie complète, cette fois vers la base, sans oublier la pagination&nbsp;: sans elle, les records au-delà de la première page manquent, et aucune erreur ne le signale.</li>
+        <li><strong>Déclarer les webhooks.</strong> Attio peut envoyer un message à l&rsquo;adresse de votre choix à chaque événement, par exemple à un workflow n8n. Abonnez-vous à la mise à jour (<code>record.updated</code>) et à la suppression (<code>record.deleted</code>) des records de chaque objet suivi. L&rsquo;événement de création (<code>record.created</code>) existe aussi, pour les records qui apparaissent après le chargement initial. Notez que ces webhooks de l&rsquo;API sont distincts des workflows construits dans Attio.</li>
+        <li><strong>Mise à jour ou création&nbsp;: relire le record, puis «&nbsp;insert or update&nbsp;».</strong> Le message indique quel record a changé, mais il ne contient pas forcément toutes ses valeurs. Le workflow relit donc le record complet par l&rsquo;API, puis met à jour la ligne existante, ou la crée si elle manque.</li>
+        <li><strong>Suppression&nbsp;: cocher <code>is_deleted</code>, jamais effacer.</strong> Le workflow retrouve la ligne grâce à l&rsquo;identifiant du record et passe la case à vrai. Vos tableaux de bord, de leur côté, ne lisent que les lignes où <code>is_deleted</code> est faux.</li>
+        <li><strong>Contrôler la base.</strong> Des requêtes repèrent les données mal rattachées ou mal remplies, et chaque alerte renvoie vers le bon record du CRM. De temps en temps, comparez aussi le nombre de records actifs dans Attio et dans la base&nbsp;: un écart signale un événement manqué, et il suffit alors de recharger l&rsquo;objet concerné.</li>
+      </ol>
+
+      <div class="ressource coins">
+        <div class="mono">Ressource à télécharger</div>
+        <h3>La checklist de synchronisation Attio et base SQL</h3>
+        <p>Les six étapes de cet article et leur checklist, dans un fichier à ajouter comme skill à votre Claude&nbsp;: décrivez-lui vos objets Attio et votre base, il vous guide pas à pas et vérifie que rien ne manque. Laissez votre email, nous vous l&rsquo;envoyons.</p>
+        <a class="btn" href="/rdv" data-lead="ressource" data-lead-ressource="Checklist de synchronisation Attio et base SQL (synchro-attio-sql.md)" data-lead-titre="La checklist de synchronisation Attio et base SQL">Recevoir la checklist &rarr;</a>
+      </div>
+
+      <h2>Qu&rsquo;est-ce que ça donne chez la fintech&nbsp;?</h2>
+      <p>Le passage à la base SQL a été rapide, parce que le tableur avait déjà fixé les tables et leurs colonnes. Nous les avons donc recréées à l&rsquo;identique, avec les mêmes noms, puis nous avons dupliqué le flux existant&nbsp;: il continue d&rsquo;alimenter le tableur, et il écrit aussi dans la base, en «&nbsp;insert or update&nbsp;».</p>
+      <p>La base est aujourd&rsquo;hui synchronisée à chaque modification et à chaque suppression d&rsquo;un record, et les suppressions y sont marquées plutôt qu&rsquo;effacées. Sur cette base, nous avons construit un intranet dont les contrôles de qualité des données sont recalculés à chaque synchronisation&nbsp;: données non rattachées, champs vides qui devraient être remplis, sources mal renseignées. Chaque alerte renvoie vers le bon record du CRM, où l&rsquo;équipe corrige la donnée.</p>
+
+      <h2>Questions fréquentes</h2>
+      <h3>Pourquoi ne pas effacer la ligne quand le record est supprimé dans Attio&nbsp;?</h3>
+      <p>Parce que la base sert aussi de sauvegarde. Une ligne marquée comme supprimée garde l&rsquo;historique, laisse vos chiffres passés intacts et permet de retrouver un record effacé par erreur.</p>
+      <h3>Faut-il passer par un tableur avant de construire la base SQL&nbsp;?</h3>
+      <p>Non. Si vous savez déjà quels indicateurs suivre et comment relier vos sources, vous pouvez construire la base directement. Le tableur sert justement à trouver ces réponses. Voir <a href="/blog/faire-grandir-donnee-entreprise-tableur-crm-base-sql.html">Tableur, CRM, base SQL&nbsp;: comment faire grandir la donnée de votre entreprise&nbsp;?</a></p>
+      <h3>Où corriger une donnée client quand la base SQL existe&nbsp;?</h3>
+      <p>Dans Attio, qui reste la référence sur vos clients. La base reçoit la correction à l&rsquo;événement suivant. Nous l&rsquo;expliquons dans <a href="/blog/crm-source-de-verite-entreprise.html">Un CRM peut-il être la source de vérité de toute l&rsquo;entreprise&nbsp;?</a></p>
+      <h3>Que se passe-t-il si un événement se perd&nbsp;?</h3>
+      <p>La ligne concernée garde son ancienne valeur. C&rsquo;est pourquoi la comparaison régulière du nombre de records actifs compte&nbsp;: un écart déclenche le rechargement de l&rsquo;objet.</p>
+      <h3>Que construire sur la base une fois synchronisée&nbsp;?</h3>
+      <p>Des tableaux de bord qui exécutent directement des requêtes SQL, et un intranet où l&rsquo;équipe consulte et saisit l&rsquo;information. Voir <a href="/blog/construire-intranet-pilotage-base-sql.html">Comment construire un intranet de pilotage sur votre base SQL&nbsp;?</a></p>
+
+      <h2>À lire aussi</h2>
+      <ul>
+        <li><a href="/blog/envoyer-automatiquement-donnees-attio-google-sheets-sql.html">Comment envoyer automatiquement vos données Attio vers Google Sheets ou une base SQL&nbsp;?</a></li>
+        <li><a href="/blog/construire-intranet-pilotage-base-sql.html">Comment construire un intranet de pilotage sur votre base SQL&nbsp;?</a></li>
+        <li><a href="/blog/crm-source-de-verite-entreprise.html">Un CRM peut-il être la source de vérité de toute l&rsquo;entreprise&nbsp;?</a></li>
+      </ul>
+    </div>
+
+    <div class="fin-article">
+      <div>
+        <div class="mono">Votre base ne suit pas votre CRM&nbsp;?</div>
+        <p>Des lignes qui restent après une suppression, des chiffres qui ne collent plus, une synchronisation à construire&nbsp;? Appelez Amaury ou écrivez-lui au <a href="tel:+33679341331">+33&nbsp;6&nbsp;79&nbsp;34&nbsp;13&nbsp;31</a> (<a href="https://wa.me/33679341331" target="_blank" rel="noopener">WhatsApp</a>)&nbsp;: en dix minutes, il vous dit par où commencer. Pour aller plus loin, le programme <a href="/experts/attio">ADA's Experts pour Attio</a> accompagne les équipes qui construisent leur Attio depuis zéro.</p>
+      </div>
+      <a class="btn" href="/rdv">Réserver 15 minutes &rarr;</a>
+    </div>
+
+  </article>
+</main>
+
+<footer class="pied">
+  <div class="wrap">
+    <div class="pied__grille">
+      <div>
+        <a class="marque" href="/">
+          <img class="marque__img marque__img--pied" src="/assets/img/logo-adas-group.png" alt="ADA&rsquo;S Group" width="506" height="240">
+        </a>
+        <p class="mono" style="margin-top:20px">Cabinet de conseil en organisation et méthodes</p>
+      </div>
+      <div>
+        <h4>Nous joindre</h4>
+        <ul>
+          <li><a href="/rdv">Prendre RDV</a></li>
+          <li><a href="mailto:amaury.amal@ada-s.com">amaury.amal@ada-s.com</a></li>
+          <li><a href="tel:+33679341331">+33 6 79 34 13 31</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Me suivre</h4>
+        <ul>
+          <li><a href="https://amauryamal.substack.com" target="_blank" rel="noopener">Substack</a></li>
+          <li><a href="https://forceclub.app" target="_blank" rel="noopener">Force Club</a></li>
+          <li><a href="/blog/">Blog</a></li>
+          <li><a href="https://www.linkedin.com/in/amaury-amal/" target="_blank" rel="noopener">LinkedIn</a></li>
+          <li><a href="https://www.youtube.com/@Amaury_Amal" target="_blank" rel="noopener">YouTube</a></li>
+          <li><a href="https://www.instagram.com/amaury.amal/" target="_blank" rel="noopener">Instagram</a></li>
+          <li><a href="https://www.tiktok.com/@amaury.amal" target="_blank" rel="noopener">TikTok</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="pied__bas mono">
+      <span>ADA&rsquo;S Group &middot; SASU &middot; Genève &middot; CH-FR</span>
+      <span><a href="/mentions-legales.html">Mentions légales</a></span>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
