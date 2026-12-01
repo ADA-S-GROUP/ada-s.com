@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+
+
+<title>Un problème revient tous les jours : faut-il l'automatiser ou en chercher la cause ? — ADA's Group</title>
+<meta name="description" content="Avant d'automatiser un problème qui revient, cherchez sa cause (5 pourquoi, Ishikawa). Trois questions pour décider entre corriger et automatiser.">
+<link rel="canonical" href="https://ada-s.com/blog/probleme-recurrent-automatiser-ou-chercher-la-cause.html">
+
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://ada-s.com/blog/probleme-recurrent-automatiser-ou-chercher-la-cause.html">
+<meta property="og:site_name" content="ADA's Group">
+<meta property="og:title" content="Un problème revient tous les jours : faut-il l'automatiser ou en chercher la cause ?">
+<meta property="og:description" content="Avant d'automatiser un problème qui revient, cherchez sa cause (5 pourquoi, Ishikawa). Trois questions pour décider entre corriger et automatiser.">
+<meta property="article:published_time" content="2026-12-01">
+<meta property="article:author" content="Amaury Amal">
+
+<link rel="icon" href="/assets/img/favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="/assets/img/favicon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700&family=Inter:wght@400;500&family=JetBrains+Mono:wght@500&family=Playfair+Display:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/style.css?v=6">
+<script src="/assets/js/analytics.js" defer></script>
+<script defer src="https://cloud.umami.is/script.js" data-website-id="8a2aaf87-7640-4e18-a8b9-bfd973abfbca" data-domains="ada-s.com"></script>
+<script src="/assets/js/lead-magnet.js?v=2" defer></script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Un problème revient tous les jours : faut-il l'automatiser ou en chercher la cause ?",
+  "description": "Avant d'automatiser un problème qui revient, cherchez sa cause (5 pourquoi, Ishikawa). Trois questions pour décider entre corriger et automatiser.",
+  "datePublished": "2026-12-01",
+  "dateModified": "2026-12-01",
+  "inLanguage": "fr-FR",
+  "mainEntityOfPage": { "@type": "WebPage", "@id": "https://ada-s.com/blog/probleme-recurrent-automatiser-ou-chercher-la-cause.html" },
+  "author": {
+    "@type": "Person",
+    "name": "Amaury Amal",
+    "jobTitle": "Ingénieur process & automatisation IA",
+    "url": "https://ada-s.com/#qui",
+    "sameAs": ["https://www.linkedin.com/in/amaury-amal/", "https://www.youtube.com/@Amaury_Amal", "https://www.instagram.com/amaury.amal/", "https://www.tiktok.com/@amaury.amal", "https://amauryamal.substack.com"]
+  },
+  "publisher": { "@type": "Organization", "name": "ADA's Group", "url": "https://ada-s.com/" }
+}
+</script>
+</head>
+<body>
+
+<header class="entete">
+  <div class="wrap entete__in">
+    <a class="marque" href="/">
+      <img class="marque__img" src="/assets/img/logo-adas-group.png" alt="ADA&rsquo;S Group" width="506" height="240">
+    </a>
+    <nav class="nav">
+      <a href="/#programmes">Nos programmes</a>
+      <a href="/#qui">Qui&nbsp;?</a>
+      <a href="/blog/">Blog</a>
+      <a href="/rdv">Prendre RDV</a>
+      <a class="btn btn--whatsapp" href="https://wa.me/33679341331?text=Bonjour%20Amaury%2C%20je%20viens%20du%20site%20ada-s.com." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg>Demander un avis</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap" style="padding-top:72px;padding-bottom:96px">
+  <article class="article">
+
+    <div class="article__meta mono">
+      <span><a href="/blog/" style="text-decoration:none">&larr; Blog</a></span>
+      <span><time datetime="2026-12-01">1er décembre 2026</time></span>
+      <span>Méthode</span>
+      <span>6 min</span>
+    </div>
+
+    <h1>Un problème revient tous les jours&nbsp;: faut-il l&rsquo;automatiser ou en chercher la cause&nbsp;?</h1>
+    <p class="article__chapo">Cherchez d&rsquo;abord la cause, puis automatisez ce qui reste. Voici pourquoi, et les trois questions qui vous disent, problème par problème, s&rsquo;il faut corriger ou automatiser.</p>
+
+    <div class="article__corps">
+      <h2>De quoi parle-t-on&nbsp;?</h2>
+      <p>Dans toute entreprise, certains problèmes reviennent avec une régularité remarquable&nbsp;: un client reçoit le mauvais article, une facture part avec une erreur, une même information est ressaisie dans deux outils. L&rsquo;équipe a appris à les traiter, souvent très bien. Et aujourd&rsquo;hui, l&rsquo;IA permet de les traiter encore plus vite, voire sans intervention humaine.</p>
+      <p>L&rsquo;actualité en donne un bel exemple. Fin novembre 2026, à l&rsquo;ouverture de sa conférence re:Invent, AWS a présenté de nouvelles capacités pour Amazon Connect, son outil de service client, <a href="https://www.pymnts.com/news/artificial-intelligence/2026/aws-launches-ai-agents-that-predict-returns-and-process-refunds/" target="_blank" rel="noopener">selon PYMNTS</a>. L&rsquo;une d&rsquo;elles traite un retour de bout en bout&nbsp;: elle vérifie la commande, confirme que l&rsquo;article envoyé était le mauvais, envoie l&rsquo;étiquette de retour et lance le remboursement, avec une validation humaine au-delà d&rsquo;un certain montant. Une autre, destinée aux managers, cherche pourquoi les problèmes reviennent&nbsp;: dans l&rsquo;exemple présenté, elle relie une hausse des retours pour article erroné à un changement d&rsquo;équipe en entrepôt.</p>
+      <p>Ces deux annonces posent très bien la question de cet article. La première traite le problème plus vite&nbsp;; la seconde cherche à ce qu&rsquo;il ne se produise plus. Laquelle faut-il mettre en place en premier&nbsp;?</p>
+
+      <h2>Faut-il automatiser un problème récurrent ou en chercher la cause&nbsp;?</h2>
+      <p><strong>Cherchez d&rsquo;abord la cause. Automatiser le traitement d&rsquo;un problème qui revient, c&rsquo;est poser un pansement&nbsp;: le coût du problème reste là, chaque jour, il est simplement mieux absorbé. Une fois la cause traitée, on automatise ce qui reste, c&rsquo;est-à-dire les cas qui font réellement partie de l&rsquo;activité.</strong></p>
+
+      <h2>Pourquoi traiter plus vite ne suffit-il pas&nbsp;?</h2>
+      <p>Parce qu&rsquo;un problème qui revient est un symptôme. Le remboursement d&rsquo;un article erroné coûte un article, un transport aller et retour, du temps de service client et un peu de la confiance du client. Si un agent d&rsquo;IA traite ce remboursement en quelques secondes, il réduit le coût du traitement, mais pas les autres. En revanche, si l&rsquo;erreur de préparation disparaît, c&rsquo;est l&rsquo;ensemble de ces coûts qui disparaît avec elle.</p>
+      <p>Il y a un second effet, plus discret. Tant que le problème est traité à la main, il se voit&nbsp;: quelqu&rsquo;un s&rsquo;en plaint, une file s&rsquo;allonge, un responsable finit par poser la question. Une fois le traitement automatisé, ce signal s&rsquo;éteint. Le problème continue de coûter, mais plus personne ne le remarque. Ainsi, automatiser trop tôt revient souvent à figer un process défaillant et à masquer l&rsquo;alerte qui aurait permis de le corriger.</p>
+      <p>Le Lean management, né chez Toyota, a formalisé ce réflexe depuis des dizaines d&rsquo;années, et nous ne faisons ici que le relayer. Deux outils en particulier servent à remonter à la cause&nbsp;:</p>
+      <ul>
+        <li><strong>Les 5 pourquoi</strong>&nbsp;: on se demande pourquoi le problème s&rsquo;est produit, puis pourquoi cette raison existe, et ainsi de suite, jusqu&rsquo;à atteindre une cause sur laquelle on peut agir. Le Lean Enterprise Institute en donne <a href="https://www.lean.org/lexicon-terms/5-whys/" target="_blank" rel="noopener">une définition de référence</a>, pour ceux qui veulent creuser.</li>
+        <li><strong>Le diagramme d&rsquo;Ishikawa</strong>, ou diagramme en arêtes de poisson&nbsp;: on range les causes possibles par familles (la méthode, la main-d&rsquo;œuvre, le matériel, la matière, le milieu, la mesure) pour n&rsquo;en oublier aucune avant de choisir celle qu&rsquo;on vérifie.</li>
+      </ul>
+      <blockquote>L&rsquo;IA résout très bien les problèmes. Encore faut-il qu&rsquo;on lui confie le bon.</blockquote>
+
+      <h2>Comment décider, problème par problème&nbsp;?</h2>
+      <p>Pour chaque problème qui revient régulièrement chez vous, posez-vous trois questions, dans cet ordre.</p>
+      <ol>
+        <li><strong>Avez-vous déjà cherché pourquoi ce problème revient&nbsp;?</strong> Non&nbsp;: commencez par là, avant tout outil. Réunissez les personnes qui le traitent, allez voir où il naît et déroulez les 5 pourquoi. Oui&nbsp;: passez à la question 2.</li>
+        <li><strong>La cause se trouve-t-elle chez vous (dans un process, une organisation, un outil, une donnée)&nbsp;?</strong> Non&nbsp;: si le problème vient de la nature même de l&rsquo;activité (un client qui change d&rsquo;avis, un transporteur qui perd un colis), il fait partie du flux normal. Décrivez alors son traitement et automatisez-le, en gardant une validation humaine au-delà d&rsquo;un seuil. Oui&nbsp;: passez à la question 3.</li>
+        <li><strong>Pouvez-vous supprimer cette cause dans un délai raisonnable&nbsp;?</strong> Oui&nbsp;: corrigez-la, puis automatisez seulement les cas qui restent. Non, pas tout de suite&nbsp;: automatisez le traitement comme une mesure temporaire, mais gardez un compteur visible du nombre de cas, pour que le problème ne disparaisse pas des radars et que la correction reste à l&rsquo;agenda.</li>
+      </ol>
+      <p>À la fin de l&rsquo;exercice, chaque problème récurrent tombe dans l&rsquo;une de trois cases&nbsp;: une cause à chercher, une cause à corriger, ou un traitement à automatiser parce qu&rsquo;il fait vraiment partie du métier.</p>
+
+      <h2>À quoi cela ressemble-t-il sur un cas concret&nbsp;?</h2>
+      <p>Reprenons l&rsquo;exemple des retours pour article erroné, chez un e-commerçant qui expédie depuis son propre entrepôt. Chaque semaine, le service client rembourse des commandes où le mauvais article a été envoyé. La tentation est forte de confier ces remboursements à un agent d&rsquo;IA&nbsp;: la demande est simple, les règles sont claires et le gain de temps est immédiat.</p>
+      <p>Passons pourtant le problème par les trois questions. A-t-on cherché pourquoi il revient&nbsp;? Pas encore. On déroule donc les 5 pourquoi, et un enchaînement possible est le suivant&nbsp;: le client a reçu le mauvais article parce que le préparateur s&rsquo;est trompé d&rsquo;emplacement&nbsp;; il s&rsquo;est trompé parce que deux références très proches sont rangées côte à côte&nbsp;; elles le sont parce que l&rsquo;implantation n&rsquo;a pas été revue depuis l&rsquo;arrivée d&rsquo;une nouvelle équipe, qui ne connaît pas encore ces pièges. La cause est donc chez nous (question 2), et on peut la supprimer rapidement en séparant les deux références et en ajoutant un contrôle au moment de la préparation (question 3).</p>
+      <p>L&rsquo;agent qui rembourse garde toute son utilité, mais il traite désormais les quelques cas qui restent, plutôt qu&rsquo;un flux d&rsquo;erreurs qu&rsquo;on aurait pu éviter. C&rsquo;est exactement la complémentarité que montrent les deux annonces d&rsquo;AWS&nbsp;: l&rsquo;agent qui rembourse fait gagner du temps, celui qui trouve pourquoi on rembourse fait gagner de l&rsquo;argent.</p>
+
+      <h2>Questions fréquentes</h2>
+      <h3>L&rsquo;IA peut-elle chercher la cause à notre place&nbsp;?</h3>
+      <p>Elle peut aider, notamment pour repérer une corrélation dans un grand volume de données, comme dans l&rsquo;exemple d&rsquo;AWS. En revanche, vérifier la cause et la corriger passe par le terrain&nbsp;: aller voir le poste, parler aux personnes qui font le travail, tester la correction.</p>
+      <h3>Comment choisir les tâches à automatiser une fois les causes traitées&nbsp;?</h3>
+      <p>En commençant par les tâches nécessaires dont l&rsquo;erreur coûte cher. Nous détaillons cette grille dans <a href="/blog/quelles-taches-automatiser-en-priorite.html">Quelles tâches automatiser en priorité dans votre entreprise&nbsp;?</a></p>
+      <h3>Les outils du Lean s&rsquo;appliquent-ils aux tâches de bureau&nbsp;?</h3>
+      <p>Oui&nbsp;: c&rsquo;est ce qu&rsquo;on appelle le Lean Office. Nous en présentons les principes dans <a href="/blog/qu-est-ce-que-le-lean-office.html">Qu&rsquo;est-ce que le Lean Office, et comment l&rsquo;appliquer dans votre entreprise&nbsp;?</a></p>
+      <h3>Et si la cause est dans l&rsquo;organisation physique d&rsquo;un entrepôt&nbsp;?</h3>
+      <p>Alors la correction passe par une réimplantation, mesurée et testée avec les équipes. Nous décrivons la méthode dans <a href="/blog/reorganiser-zone-logistique-reduire-deplacements-manipulations.html">Comment réorganiser une zone logistique pour réduire les déplacements et les manipulations&nbsp;?</a></p>
+
+      <h2>À lire aussi</h2>
+      <ul>
+        <li><a href="/blog/quelles-taches-automatiser-en-priorite.html">Quelles tâches automatiser en priorité dans votre entreprise&nbsp;?</a></li>
+        <li><a href="/blog/qu-est-ce-que-le-lean-office.html">Qu&rsquo;est-ce que le Lean Office, et comment l&rsquo;appliquer dans votre entreprise&nbsp;?</a></li>
+        <li><a href="/blog/reorganiser-zone-logistique-reduire-deplacements-manipulations.html">Comment réorganiser une zone logistique pour réduire les déplacements et les manipulations&nbsp;?</a></li>
+      </ul>
+    </div>
+
+    <div class="fin-article">
+      <div>
+        <div class="mono">La suite</div>
+        <p>Un problème revient chez vous tous les jours et vous hésitez à l&rsquo;automatiser&nbsp;? Appelez Amaury ou écrivez-lui au <a href="tel:+33679341331">+33&nbsp;6&nbsp;79&nbsp;34&nbsp;13&nbsp;31</a> (<a href="https://wa.me/33679341331" target="_blank" rel="noopener">WhatsApp</a>)&nbsp;: en dix minutes, il vous dit par où il chercherait la cause.</p>
+      </div>
+      <a class="btn" href="/rdv">Réserver 15 minutes &rarr;</a>
+    </div>
+
+  </article>
+</main>
+
+<footer class="pied">
+  <div class="wrap">
+    <div class="pied__grille">
+      <div>
+        <a class="marque" href="/">
+          <img class="marque__img marque__img--pied" src="/assets/img/logo-adas-group.png" alt="ADA&rsquo;S Group" width="506" height="240">
+        </a>
+        <p class="mono" style="margin-top:20px">Cabinet de conseil en organisation et méthodes</p>
+      </div>
+      <div>
+        <h4>Nous joindre</h4>
+        <ul>
+          <li><a href="/rdv">Prendre RDV</a></li>
+          <li><a href="mailto:amaury.amal@ada-s.com">amaury.amal@ada-s.com</a></li>
+          <li><a href="tel:+33679341331">+33 6 79 34 13 31</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Me suivre</h4>
+        <ul>
+          <li><a href="https://amauryamal.substack.com" target="_blank" rel="noopener">Substack</a></li>
+          <li><a href="https://forceclub.app" target="_blank" rel="noopener">Force Club</a></li>
+          <li><a href="/blog/">Blog</a></li>
+          <li><a href="https://www.linkedin.com/in/amaury-amal/" target="_blank" rel="noopener">LinkedIn</a></li>
+          <li><a href="https://www.youtube.com/@Amaury_Amal" target="_blank" rel="noopener">YouTube</a></li>
+          <li><a href="https://www.instagram.com/amaury.amal/" target="_blank" rel="noopener">Instagram</a></li>
+          <li><a href="https://www.tiktok.com/@amaury.amal" target="_blank" rel="noopener">TikTok</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="pied__bas mono">
+      <span>ADA&rsquo;S Group &middot; SASU &middot; Genève &middot; CH-FR</span>
+      <span><a href="/mentions-legales.html">Mentions légales</a></span>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
