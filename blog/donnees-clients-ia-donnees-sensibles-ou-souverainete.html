@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+
+<title>Données clients et IA : données sensibles ou souveraineté, quel est le vrai risque ? — ADA's Group</title>
+<meta name="description" content="Deux questions différentes : qui voit la donnée, et où elle est traitée. Un DPA suffit sauf santé et public sensible. Cinq questions pour choisir l'offre.">
+<link rel="canonical" href="https://ada-s.com/blog/donnees-clients-ia-donnees-sensibles-ou-souverainete.html">
+
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://ada-s.com/blog/donnees-clients-ia-donnees-sensibles-ou-souverainete.html">
+<meta property="og:site_name" content="ADA's Group">
+<meta property="og:title" content="Données clients et IA : données sensibles ou souveraineté, quel est le vrai risque ?">
+<meta property="og:description" content="Deux questions différentes : qui voit la donnée, et où elle est traitée. Un DPA suffit sauf santé et public sensible. Cinq questions pour choisir l'offre.">
+<meta property="article:published_time" content="2026-12-03">
+<meta property="article:author" content="Amaury Amal">
+
+<link rel="icon" href="/assets/img/favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="/assets/img/favicon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700&family=Inter:wght@400;500&family=JetBrains+Mono:wght@500&family=Playfair+Display:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/style.css?v=6">
+<script src="/assets/js/analytics.js" defer></script>
+<script defer src="https://cloud.umami.is/script.js" data-website-id="8a2aaf87-7640-4e18-a8b9-bfd973abfbca" data-domains="ada-s.com"></script>
+<script src="/assets/js/lead-magnet.js?v=2" defer></script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Données clients et IA : données sensibles ou souveraineté, quel est le vrai risque ?",
+  "description": "Deux questions différentes : qui voit la donnée, et où elle est traitée. Un DPA suffit sauf santé et public sensible. Cinq questions pour choisir l'offre.",
+  "datePublished": "2026-12-03",
+  "dateModified": "2026-12-03",
+  "inLanguage": "fr-FR",
+  "mainEntityOfPage": { "@type": "WebPage", "@id": "https://ada-s.com/blog/donnees-clients-ia-donnees-sensibles-ou-souverainete.html" },
+  "author": {
+    "@type": "Person",
+    "name": "Amaury Amal",
+    "jobTitle": "Ingénieur process & automatisation IA",
+    "url": "https://ada-s.com/#qui",
+    "sameAs": ["https://www.linkedin.com/in/amaury-amal/", "https://www.youtube.com/@Amaury_Amal", "https://www.instagram.com/amaury.amal/", "https://www.tiktok.com/@amaury.amal", "https://amauryamal.substack.com"]
+  },
+  "publisher": { "@type": "Organization", "name": "ADA's Group", "url": "https://ada-s.com/" }
+}
+</script>
+</head>
+<body>
+
+<header class="entete">
+  <div class="wrap entete__in">
+    <a class="marque" href="/">
+      <img class="marque__img" src="/assets/img/logo-adas-group.png" alt="ADA&rsquo;S Group" width="506" height="240">
+    </a>
+    <nav class="nav">
+      <a href="/#programmes">Nos programmes</a>
+      <a href="/#qui">Qui&nbsp;?</a>
+      <a href="/blog/">Blog</a>
+      <a href="/rdv">Prendre RDV</a>
+      <a class="btn btn--whatsapp" href="https://wa.me/33679341331?text=Bonjour%20Amaury%2C%20je%20viens%20du%20site%20ada-s.com." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg>Demander un avis</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap" style="padding-top:72px;padding-bottom:96px">
+  <article class="article">
+
+    <div class="article__meta mono">
+      <span><a href="/blog/" style="text-decoration:none">&larr; Blog</a></span>
+      <span><time datetime="2026-12-03">3 décembre 2026</time></span>
+      <span>Méthode</span>
+      <span>7 min</span>
+    </div>
+
+    <h1>Données clients et IA&nbsp;: données sensibles ou souveraineté, quel est le vrai risque&nbsp;?</h1>
+    <p class="article__chapo">Ce sont deux questions différentes, et l&rsquo;on bloque souvent l&rsquo;IA sur la mauvaise. Cinq questions fermées pour savoir, en quelques minutes, quelle offre d&rsquo;IA convient à vos données.</p>
+
+    <div class="article__corps">
+      <p class="mono">Mis à jour le 03/12/2026</p>
+
+      <p>Beaucoup de dirigeants freinent l&rsquo;usage de l&rsquo;IA dans leur entreprise «&nbsp;à cause des données&nbsp;». Derrière cette phrase, on trouve en réalité deux inquiétudes que l&rsquo;on mélange presque toujours. D&rsquo;un côté, les données sensibles&nbsp;: un IBAN, un numéro de sécurité sociale, une liasse fiscale qui pourrait être vue, réutilisée ou fuiter. De l&rsquo;autre, la souveraineté&nbsp;: le fait que les données soient traitées aux États-Unis, sous un droit étranger.</p>
+      <p>Pour rendre les choses concrètes, nous suivrons un exemple tout au long de cet article&nbsp;: un cabinet d&rsquo;expertise comptable dont l&rsquo;associé affirme «&nbsp;je ne peux pas mettre la liasse de mes clients dans l&rsquo;IA&nbsp;».</p>
+
+      <h2>Peut-on confier des données clients à une IA&nbsp;?</h2>
+      <p>Oui, en dehors de quelques cas précis, à condition d&rsquo;utiliser une offre professionnelle encadrée par un contrat de sous-traitance (le DPA prévu par le RGPD) et qui ne réutilise pas vos données. Les exceptions sont les données de santé, qui exigent un hébergeur certifié HDS, et le secteur public sensible, qui exige un cloud qualifié SecNumCloud. En revanche, le vrai risque du quotidien n&rsquo;est pas le droit américain&nbsp;: c&rsquo;est le collaborateur qui colle des données clients dans une IA avec son compte personnel.</p>
+
+      <h2>Quelle différence entre données sensibles et souveraineté&nbsp;?</h2>
+      <p>La question des données sensibles est&nbsp;: qui peut voir cette donnée, et que fait le modèle avec&nbsp;? La question de la souveraineté est&nbsp;: où la donnée est-elle traitée, sous quelle juridiction, et qui peut contraindre le fournisseur ou couper le service&nbsp;? Les réponses ne sont donc pas les mêmes. Les données sensibles se protègent par le contrat, les accès et la pseudonymisation&nbsp;; la souveraineté se règle par le lieu d&rsquo;hébergement et la nationalité de l&rsquo;opérateur.</p>
+      <p>Par ailleurs, le mot «&nbsp;confidentiel&nbsp;» recouvre trois régimes distincts&nbsp;:</p>
+      <ul>
+        <li><strong>Les données personnelles ordinaires</strong> (noms, emails, postes) relèvent du RGPD. Un DPA avec le fournisseur et un cadre pour le transfert hors de l&rsquo;Union européenne suffisent, et les grands fournisseurs les incluent déjà.</li>
+        <li><strong>Les données sensibles au sens de l&rsquo;article 9 du RGPD</strong> (santé, opinions politiques, religion, appartenance syndicale…) relèvent d&rsquo;un RGPD renforcé. Pour la santé, le DPA ne suffit pas&nbsp;: dès qu&rsquo;un tiers héberge ces données, il doit être certifié HDS.</li>
+        <li><strong>Les informations confidentielles d&rsquo;un client</strong> (liasse fiscale, trésorerie, contrats, stratégie) relèvent du secret professionnel, de la lettre de mission ou d&rsquo;un accord de confidentialité, et non du RGPD.</li>
+      </ul>
+      <p>Notre cabinet comptable se situe dans le troisième cas. Or le secret professionnel (article 226-13 du Code pénal) n&rsquo;impose aucune technologie&nbsp;: il impose de ne pas divulguer, et de ne confier les données qu&rsquo;à un prestataire qui présente des garanties suffisantes.</p>
+
+      <h2>Le Cloud Act rend-il l&rsquo;IA américaine interdite&nbsp;?</h2>
+      <p>Non. Le Cloud Act permet aux autorités américaines d&rsquo;exiger d&rsquo;un fournisseur américain des données qu&rsquo;il contrôle, où qu&rsquo;elles soient hébergées. C&rsquo;est un conflit de droits avec le RGPD (son article 48), et non une violation automatique du RGPD. Surtout, cette exposition est exactement la même que celle de Microsoft 365, de Gmail ou de Salesforce, que beaucoup d&rsquo;entreprises utilisent déjà.</p>
+      <p>Ainsi, la liasse rangée dans le SharePoint du cabinet et la même liasse traitée par une offre d&rsquo;IA professionnelle se trouvent dans la même situation&nbsp;: un prestataire américain, sous contrat, sans réutilisation des données. Une offre professionnelle n&rsquo;ajoute pas de risque Cloud Act&nbsp;; elle ajoute un sous-traitant à encadrer. Notons enfin qu&rsquo;héberger les données en Europe chez un fournisseur américain règle la question du transfert, mais pas celle du Cloud Act.</p>
+      <blockquote>Le problème n&rsquo;est jamais «&nbsp;la donnée est stockée quelque part&nbsp;», mais «&nbsp;par qui, pour quoi, sous quel contrat, et qui d&rsquo;autre peut y accéder&nbsp;».</blockquote>
+
+      <h2>Les droits d&rsquo;accès suffisent-ils à protéger les données sensibles&nbsp;?</h2>
+      <p>Non, et c&rsquo;est un point souvent oublié. Les permissions règlent qui peut ouvrir un document, pas ce que l&rsquo;on en fait. Un collaborateur autorisé qui colle l&rsquo;IBAN d&rsquo;un client dans un assistant IA l&rsquo;envoie au traitement, quelles que soient ses permissions. Pour agir sur le contenu lui-même, il faut d&rsquo;autres mécanismes&nbsp;: bloquer certaines données à l&rsquo;entrée, ou les pseudonymiser (remplacer «&nbsp;Jean Dupont&nbsp;» par «&nbsp;Client A&nbsp;») avant de les confier à l&rsquo;IA.</p>
+
+      <h2>Comment choisir l&rsquo;offre d&rsquo;IA adaptée à vos données&nbsp;?</h2>
+      <p>Comme pour tout problème, on qualifie d&rsquo;abord la donnée, puis on choisit la solution. Posez-vous ces cinq questions, dans cet ordre.</p>
+      <ol>
+        <li><strong>Traitez-vous des données de santé recueillies lors de soins, hébergées par un tiers&nbsp;?</strong> Oui&nbsp;: il faut un hébergeur certifié HDS. Avant cela, vérifiez si des données agrégées et anonymisées (par exemple, des consultations par mois et par motif) ne suffiraient pas, car elles ne sont alors plus des données personnelles. Non&nbsp;: passez à la question suivante.</li>
+        <li><strong>Travaillez-vous pour le secteur public sensible, la défense ou un opérateur d&rsquo;importance vitale&nbsp;?</strong> Oui&nbsp;: la doctrine de l&rsquo;État impose un cloud qualifié SecNumCloud. C&rsquo;est un autre projet, avec un autre budget. Non&nbsp;: passez à la question suivante.</li>
+        <li><strong>Vos contrats clients imposent-ils un hébergement en Europe, ou excluent-ils l&rsquo;IA ou les sous-traitants américains&nbsp;?</strong> Relisez vos lettres de mission&nbsp;: c&rsquo;est souvent la vraie contrainte, plus que le RGPD. Oui&nbsp;: choisissez une offre avec résidence européenne (par exemple Claude via AWS Bedrock à Francfort ou Google Vertex AI en région européenne), ou un opérateur non américain si le contrat l&rsquo;exige. Non&nbsp;: passez à la question suivante.</li>
+        <li><strong>Les données que vous confierez à l&rsquo;IA concernent-elles vos clients&nbsp;?</strong> Non&nbsp;: pour un usage interne sans données clients, n&rsquo;importe quelle offre convient, avec l&rsquo;entraînement sur vos conversations désactivé. Oui&nbsp;: passez à la dernière question.</li>
+        <li><strong>L&rsquo;IA a-t-elle vraiment besoin des noms et des identifiants&nbsp;?</strong> Non&nbsp;: pseudonymisez avant l&rsquo;envoi, ce qui règle souvent l&rsquo;essentiel du problème. Oui&nbsp;: utilisez une offre professionnelle sous DPA, sans réutilisation des données (pour Claude&nbsp;: Team, Enterprise ou l&rsquo;API), et interdisez les comptes personnels pour les données clients.</li>
+      </ol>
+      <p>Un point de vigilance sur la quatrième et la cinquième question&nbsp;: les offres grand public (gratuite, Pro, Max chez Claude) ne prévoient pas de DPA. Désactiver le réglage d&rsquo;amélioration des modèles empêche l&rsquo;entraînement sur vos nouvelles conversations, mais ne transforme pas l&rsquo;offre en contrat de sous-traitance. Les conditions de conservation sont détaillées dans <a href="https://www.anthropic.com/news/updates-to-our-consumer-terms" target="_blank" rel="noopener">l&rsquo;annonce d&rsquo;Anthropic sur ses conditions grand public</a>.</p>
+
+      <h2>Que donne cette méthode pour un cabinet comptable&nbsp;?</h2>
+      <p>Reprenons notre associé. Ses dossiers ne contiennent pas de données de santé, et il ne travaille ni pour la défense ni pour le secteur public sensible&nbsp;: les deux premières questions sont réglées. Il relit ensuite ses lettres de mission&nbsp;: aucune n&rsquo;interdit un sous-traitant américain, ce qui est cohérent, puisque ses dossiers vivent déjà dans Microsoft 365.</p>
+      <p>Ses données concernent bien ses clients, et pour préparer une revue de liasse, l&rsquo;IA a besoin des chiffres, mais pas forcément du nom de la société. Le cabinet peut donc pseudonymiser lorsque c&rsquo;est possible, et passer à une offre professionnelle sous DPA pour le reste. Ce qui constituerait une vraie faute, c&rsquo;est qu&rsquo;un collaborateur traite la même liasse dans une IA gratuite avec son compte personnel.</p>
+      <p>Enfin, «&nbsp;je ne peux pas&nbsp;» veut souvent dire «&nbsp;mon Ordre me le déconseille&nbsp;». L&rsquo;Ordre des experts-comptables de Paris, dans son <a href="https://www.oec-paris.fr/wp-content/uploads/2025/09/livre-blanc_IA-et-data.pdf" target="_blank" rel="noopener">livre blanc IA et data</a>, recommande les solutions européennes ou l&rsquo;anonymisation. C&rsquo;est une bonne pratique, à prendre en compte, mais pas une obligation légale.</p>
+
+      <h2>En bref</h2>
+      <h3>Une IA hébergée en Europe protège-t-elle du Cloud Act&nbsp;?</h3>
+      <p>Pas si l&rsquo;opérateur est américain. L&rsquo;hébergement européen règle la question du transfert hors de l&rsquo;Union&nbsp;; seuls un opérateur non américain ou un chiffrement dont le fournisseur n&rsquo;a pas la clé répondent au Cloud Act.</p>
+      <h3>Faut-il passer à une IA souveraine par défaut&nbsp;?</h3>
+      <p>Non. Elle n&rsquo;est une obligation que pour la santé hébergée par un tiers et pour le secteur public sensible, ou lorsqu&rsquo;un contrat client l&rsquo;impose. Ailleurs, c&rsquo;est un choix, qui se paie en confort d&rsquo;usage et en coût d&rsquo;exploitation.</p>
+      <h3>Que faire pour ne pas dépendre de l&rsquo;éditeur d&rsquo;IA choisi&nbsp;?</h3>
+      <p>Gardez vos procédures et vos données dans des fichiers qui vous appartiennent, pour que l&rsquo;outil reste remplaçable. Nous détaillons cette approche dans <a href="/blog/que-reste-t-il-si-votre-outil-ia-disparait.html">Que reste-t-il à votre entreprise si votre outil d&rsquo;IA disparaît demain&nbsp;?</a></p>
+      <h3>Une offre professionnelle coûte-t-elle beaucoup plus cher&nbsp;?</h3>
+      <p>Le coût dépend surtout de la façon dont vous utilisez l&rsquo;IA. Nous en parlons dans <a href="/blog/reduire-cout-ia-entreprise.html">Comment réduire le coût de l&rsquo;IA dans votre entreprise&nbsp;?</a></p>
+      <h3>Qui, chez moi, doit valider ce choix&nbsp;?</h3>
+      <p>Votre DPO s&rsquo;il existe, à partir de votre registre des traitements. Le guide de la CNIL sur <a href="https://www.cnil.fr/fr/rgpd-comment-bien-identifier-son-role" target="_blank" rel="noopener">le rôle de responsable de traitement et de sous-traitant</a> est un bon point de départ.</p>
+
+      <h2>À lire aussi</h2>
+      <ul>
+        <li><a href="/blog/que-reste-t-il-si-votre-outil-ia-disparait.html">Que reste-t-il à votre entreprise si votre outil d&rsquo;IA disparaît demain&nbsp;?</a></li>
+        <li><a href="/blog/reduire-cout-ia-entreprise.html">Comment réduire le coût de l&rsquo;IA dans votre entreprise&nbsp;?</a></li>
+        <li><a href="/blog/integrer-nouveau-modele-ia-processus-existant.html">Comment intégrer un nouveau modèle d&rsquo;IA dans un processus existant&nbsp;?</a></li>
+      </ul>
+    </div>
+
+    <div class="fin-article">
+      <div>
+        <div class="mono">La suite</div>
+        <p>Vous hésitez à ouvrir l&rsquo;IA à vos équipes à cause de vos données&nbsp;? Appelez Amaury ou écrivez-lui au <a href="tel:+33679341331">+33&nbsp;6&nbsp;79&nbsp;34&nbsp;13&nbsp;31</a> (<a href="https://wa.me/33679341331" target="_blank" rel="noopener">WhatsApp</a>)&nbsp;: en dix minutes, il vous dit dans quel cas vous vous trouvez et par où commencer.</p>
+      </div>
+      <a class="btn" href="/rdv">Réserver 15 minutes &rarr;</a>
+    </div>
+
+  </article>
+</main>
+
+<footer class="pied">
+  <div class="wrap">
+    <div class="pied__grille">
+      <div>
+        <a class="marque" href="/">
+          <img class="marque__img marque__img--pied" src="/assets/img/logo-adas-group.png" alt="ADA&rsquo;S Group" width="506" height="240">
+        </a>
+        <p class="mono" style="margin-top:20px">Cabinet de conseil en organisation et méthodes</p>
+      </div>
+      <div>
+        <h4>Nous joindre</h4>
+        <ul>
+          <li><a href="/rdv">Prendre RDV</a></li>
+          <li><a href="mailto:amaury.amal@ada-s.com">amaury.amal@ada-s.com</a></li>
+          <li><a href="tel:+33679341331">+33 6 79 34 13 31</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Me suivre</h4>
+        <ul>
+          <li><a href="https://amauryamal.substack.com" target="_blank" rel="noopener">Substack</a></li>
+          <li><a href="https://forceclub.app" target="_blank" rel="noopener">Force Club</a></li>
+          <li><a href="/blog/">Blog</a></li>
+          <li><a href="https://www.linkedin.com/in/amaury-amal/" target="_blank" rel="noopener">LinkedIn</a></li>
+          <li><a href="https://www.youtube.com/@Amaury_Amal" target="_blank" rel="noopener">YouTube</a></li>
+          <li><a href="https://www.instagram.com/amaury.amal/" target="_blank" rel="noopener">Instagram</a></li>
+          <li><a href="https://www.tiktok.com/@amaury.amal" target="_blank" rel="noopener">TikTok</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="pied__bas mono">
+      <span>ADA&rsquo;S Group &middot; SASU &middot; Genève &middot; CH-FR</span>
+      <span><a href="/mentions-legales.html">Mentions légales</a></span>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
