@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+
+<title>Tableau de bord pour un cabinet médical : faut-il un hébergeur HDS ? — ADA's Group</title>
+<meta name="description" content="Pas forcément : des chiffres agrégés et anonymisés n'exigent pas d'HDS, un tableau nominatif reste en local ou chez un hébergeur HDS. Trois questions.">
+<link rel="canonical" href="https://ada-s.com/blog/tableau-de-bord-cabinet-medical-faut-il-hebergeur-hds.html">
+
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://ada-s.com/blog/tableau-de-bord-cabinet-medical-faut-il-hebergeur-hds.html">
+<meta property="og:site_name" content="ADA's Group">
+<meta property="og:title" content="Tableau de bord pour un cabinet médical : faut-il un hébergeur HDS ?">
+<meta property="og:description" content="Pas forcément : des chiffres agrégés et anonymisés n'exigent pas d'HDS, un tableau nominatif reste en local ou chez un hébergeur HDS. Trois questions.">
+<meta property="article:published_time" content="2026-12-04">
+<meta property="article:author" content="Amaury Amal">
+
+<link rel="icon" href="/assets/img/favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="/assets/img/favicon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700&family=Inter:wght@400;500&family=JetBrains+Mono:wght@500&family=Playfair+Display:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/style.css?v=6">
+<script src="/assets/js/analytics.js" defer></script>
+<script defer src="https://cloud.umami.is/script.js" data-website-id="8a2aaf87-7640-4e18-a8b9-bfd973abfbca" data-domains="ada-s.com"></script>
+<script src="/assets/js/lead-magnet.js?v=2" defer></script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Tableau de bord pour un cabinet médical : faut-il un hébergeur HDS ?",
+  "description": "Pas forcément : des chiffres agrégés et anonymisés n'exigent pas d'HDS, un tableau nominatif reste en local ou chez un hébergeur HDS. Trois questions.",
+  "datePublished": "2026-12-04",
+  "dateModified": "2026-12-04",
+  "inLanguage": "fr-FR",
+  "mainEntityOfPage": { "@type": "WebPage", "@id": "https://ada-s.com/blog/tableau-de-bord-cabinet-medical-faut-il-hebergeur-hds.html" },
+  "author": {
+    "@type": "Person",
+    "name": "Amaury Amal",
+    "jobTitle": "Ingénieur process & automatisation IA",
+    "url": "https://ada-s.com/#qui",
+    "sameAs": ["https://www.linkedin.com/in/amaury-amal/", "https://www.youtube.com/@Amaury_Amal", "https://www.instagram.com/amaury.amal/", "https://www.tiktok.com/@amaury.amal", "https://amauryamal.substack.com"]
+  },
+  "publisher": { "@type": "Organization", "name": "ADA's Group", "url": "https://ada-s.com/" }
+}
+</script>
+</head>
+<body>
+
+<header class="entete">
+  <div class="wrap entete__in">
+    <a class="marque" href="/">
+      <img class="marque__img" src="/assets/img/logo-adas-group.png" alt="ADA&rsquo;S Group" width="506" height="240">
+    </a>
+    <nav class="nav">
+      <a href="/#programmes">Nos programmes</a>
+      <a href="/#qui">Qui&nbsp;?</a>
+      <a href="/blog/">Blog</a>
+      <a href="/rdv">Prendre RDV</a>
+      <a class="btn btn--whatsapp" href="https://wa.me/33679341331?text=Bonjour%20Amaury%2C%20je%20viens%20du%20site%20ada-s.com." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg>Demander un avis</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap" style="padding-top:72px;padding-bottom:96px">
+  <article class="article">
+
+    <div class="article__meta mono">
+      <span><a href="/blog/" style="text-decoration:none">&larr; Blog</a></span>
+      <span><time datetime="2026-12-04">4 décembre 2026</time></span>
+      <span>Méthode</span>
+      <span>6 min</span>
+    </div>
+
+    <h1>Tableau de bord pour un cabinet médical&nbsp;: faut-il un hébergeur HDS&nbsp;?</h1>
+    <p class="article__chapo">Pas forcément. Tout dépend de qui héberge les données et de leur niveau de détail. Trois questions fermées pour construire le tableau de bord d&rsquo;un médecin sans mettre en jeu les données de ses patients.</p>
+
+    <div class="article__corps">
+      <p class="mono">Mis à jour le 04/12/2026</p>
+
+      <p>Un médecin généraliste voudrait suivre son activité&nbsp;: combien de consultations par mois, pour quels motifs, sur quelles tranches d&rsquo;âge. La question vient vite&nbsp;: a-t-il le droit de sortir ces informations de son logiciel métier, ou y est-il enfermé, parce qu&rsquo;il s&rsquo;agit de données de santé&nbsp;?</p>
+      <p>Les données de santé font partie des données sensibles au sens de l&rsquo;article 9 du RGPD, et la France leur ajoute une règle propre&nbsp;: la certification HDS (hébergeur de données de santé). Nous suivrons ce médecin tout au long de l&rsquo;article. Pour le cadre général (données sensibles, souveraineté, choix d&rsquo;une offre d&rsquo;IA), voyez notre article <a href="/blog/donnees-clients-ia-donnees-sensibles-ou-souverainete.html">Données clients et IA&nbsp;: données sensibles ou souveraineté, quel est le vrai risque&nbsp;?</a></p>
+
+      <h2>Un médecin peut-il créer un tableau de bord à partir de ses données patients&nbsp;?</h2>
+      <p>Oui. Le médecin n&rsquo;est pas enfermé dans son outil&nbsp;: ses données sont simplement plus encadrées. Un tableau de bord fait de chiffres agrégés et anonymisés ne contient plus de données personnelles, et n&rsquo;exige donc pas d&rsquo;hébergeur HDS. En revanche, un tableau de bord nominatif doit rester sur le poste du médecin, ou être confié à un hébergeur certifié HDS.</p>
+
+      <h2>Quand la certification HDS est-elle obligatoire&nbsp;?</h2>
+      <p>La règle ne porte pas sur la donnée seule, mais sur la personne qui l&rsquo;héberge. La certification HDS s&rsquo;impose dès qu&rsquo;un tiers héberge des données de santé recueillies lors des soins. Le soignant qui conserve lui-même ces données n&rsquo;y est pas soumis. Il reste toutefois responsable de traitement au sens du RGPD, et doit donc assurer une sécurité adaptée.</p>
+      <p>Il en découle deux leviers, qui permettent presque toujours de trouver une solution&nbsp;:</p>
+      <ul>
+        <li><strong>Le niveau de détail.</strong> Des chiffres agrégés et anonymisés (un nombre de consultations par mois, par motif, par tranche d&rsquo;âge) ne sont plus des données personnelles. Ils ne relèvent donc ni de l&rsquo;article 9 ni de l&rsquo;HDS.</li>
+        <li><strong>Le lieu d&rsquo;hébergement.</strong> Des données nominatives conservées sur le poste du médecin ne sont pas hébergées par un tiers. Dès qu&rsquo;elles partent chez un prestataire (un tableur en ligne, un outil de visualisation dans le cloud, une IA), ce prestataire doit être certifié HDS.</li>
+      </ul>
+      <blockquote>La question n&rsquo;est pas «&nbsp;est-ce une donnée de santé&nbsp;?&nbsp;», mais «&nbsp;qui l&rsquo;héberge, et à quel niveau de détail&nbsp;?&nbsp;».</blockquote>
+      <p>Avant de choisir un hébergement, il faut donc partir de la question à laquelle le tableau de bord doit répondre. C&rsquo;est elle qui fixe le niveau de détail nécessaire, et c&rsquo;est souvent beaucoup moins que ce que l&rsquo;on imagine.</p>
+
+      <h2>Comment choisir la bonne solution pour un tableau de bord médical&nbsp;?</h2>
+      <p>Posez-vous ces trois questions, dans cet ordre.</p>
+      <ol>
+        <li><strong>Votre logiciel métier répond-il déjà à la question que vous vous posez&nbsp;?</strong> Beaucoup proposent des statistiques intégrées, un export ou une API. Oui&nbsp;: utilisez-les, rien ne sort de l&rsquo;outil. Non&nbsp;: passez à la question suivante.</li>
+        <li><strong>Des chiffres agrégés et anonymisés suffisent-ils à répondre&nbsp;?</strong> Oui&nbsp;: c&rsquo;est la solution à privilégier. Agrégez les données avant qu&rsquo;elles ne quittent votre poste, puis construisez le tableau de bord avec l&rsquo;outil de votre choix. Non&nbsp;: passez à la question suivante.</li>
+        <li><strong>Le tableau de bord nominatif peut-il rester sur votre poste&nbsp;?</strong> Oui&nbsp;: travaillez en local, sans prestataire qui héberge les données. Non&nbsp;: confiez-le à un hébergeur certifié HDS, et vérifiez sa certification avant de lui transmettre quoi que ce soit.</li>
+      </ol>
+      <p>Un point de vigilance sur la deuxième question&nbsp;: l&rsquo;agrégation doit avoir lieu avant l&rsquo;envoi. Exporter la liste brute des consultations vers un tableur en ligne, puis faire les totaux dans cet outil, revient à confier des données nominatives à un tiers.</p>
+
+      <h2>Que donne cette méthode pour notre médecin généraliste&nbsp;?</h2>
+      <p>Notre médecin veut savoir comment évolue son activité&nbsp;: le nombre de consultations par mois, la répartition par motif et par tranche d&rsquo;âge. Il commence par regarder son logiciel métier. Celui-ci affiche bien quelques statistiques, mais pas le croisement par motif et par mois qui l&rsquo;intéresse.</p>
+      <p>Il passe donc à la deuxième question. Pour suivre son activité, il n&rsquo;a besoin d&rsquo;aucun nom&nbsp;: des totaux suffisent. Il exporte ainsi un tableau déjà agrégé, sans identité ni date de naissance, et construit son tableau de bord à partir de ce fichier. Ces chiffres ne sont plus des données personnelles&nbsp;: il peut les ouvrir dans l&rsquo;outil qu&rsquo;il veut, et même les analyser avec une IA.</p>
+      <p>Supposons maintenant qu&rsquo;il veuille aussi retrouver, patient par patient, ceux qui n&rsquo;ont pas fait leur suivi annuel. Cette fois, le nom est indispensable. Il garde donc cette vue sur son poste, ou passe par un hébergeur certifié HDS s&rsquo;il veut y accéder depuis plusieurs postes. Ainsi, une seule demande de départ («&nbsp;un tableau de bord&nbsp;») donne deux solutions, parce qu&rsquo;elle recouvrait deux questions de nature différente.</p>
+
+      <h2>En bref</h2>
+      <h3>Un hébergeur certifié HDS protège-t-il du Cloud Act&nbsp;?</h3>
+      <p>Non. AWS, Microsoft et Google sont certifiés HDS, mais restent des opérateurs américains, soumis au Cloud Act. La certification HDS répond à l&rsquo;exigence française sur l&rsquo;hébergement des données de santé, pas à la question de la juridiction. Nous détaillons cette différence dans <a href="/blog/donnees-clients-ia-donnees-sensibles-ou-souverainete.html">Données clients et IA&nbsp;: données sensibles ou souveraineté, quel est le vrai risque&nbsp;?</a></p>
+      <h3>Peut-on utiliser l&rsquo;IA pour analyser ces données&nbsp;?</h3>
+      <p>Pour des chiffres agrégés et anonymisés, oui&nbsp;: ce ne sont plus des données personnelles. Pour des données nominatives, l&rsquo;IA devient un tiers qui les héberge&nbsp;: ne l&rsquo;envisagez qu&rsquo;avec un fournisseur dont vous avez vérifié la certification HDS.</p>
+      <h3>Comment organiser les données de ce tableau de bord&nbsp;?</h3>
+      <p>Une table propre, une ligne par événement, avant tout graphique. Nous en parlons dans <a href="/blog/comment-structurer-donnees-tableau-de-bord-excel-google-sheets.html">Comment structurer les données d&rsquo;un tableau de bord dans Excel ou Google Sheets&nbsp;?</a></p>
+      <h3>Comment ne pas dépendre de l&rsquo;outil choisi&nbsp;?</h3>
+      <p>Gardez vos exports dans des fichiers simples qui vous appartiennent, pour que l&rsquo;outil de visualisation reste remplaçable. C&rsquo;est le sujet de <a href="/blog/que-reste-t-il-si-votre-outil-ia-disparait.html">Que reste-t-il à votre entreprise si votre outil d&rsquo;IA disparaît demain&nbsp;?</a></p>
+
+      <h2>À lire aussi</h2>
+      <ul>
+        <li><a href="/blog/donnees-clients-ia-donnees-sensibles-ou-souverainete.html">Données clients et IA&nbsp;: données sensibles ou souveraineté, quel est le vrai risque&nbsp;?</a></li>
+        <li><a href="/blog/comment-structurer-donnees-tableau-de-bord-excel-google-sheets.html">Comment structurer les données d&rsquo;un tableau de bord dans Excel ou Google Sheets&nbsp;?</a></li>
+        <li><a href="/blog/que-reste-t-il-si-votre-outil-ia-disparait.html">Que reste-t-il à votre entreprise si votre outil d&rsquo;IA disparaît demain&nbsp;?</a></li>
+      </ul>
+    </div>
+
+    <div class="fin-article">
+      <div>
+        <div class="mono">La suite</div>
+        <p>Vous voulez suivre l&rsquo;activité de votre cabinet sans toucher aux données de vos patients&nbsp;? Appelez Amaury ou écrivez-lui au <a href="tel:+33679341331">+33&nbsp;6&nbsp;79&nbsp;34&nbsp;13&nbsp;31</a> (<a href="https://wa.me/33679341331" target="_blank" rel="noopener">WhatsApp</a>)&nbsp;: en dix minutes, il vous dit quel niveau de détail suffit et où le tableau de bord peut vivre.</p>
+      </div>
+      <a class="btn" href="/rdv">Réserver 15 minutes &rarr;</a>
+    </div>
+
+  </article>
+</main>
+
+<footer class="pied">
+  <div class="wrap">
+    <div class="pied__grille">
+      <div>
+        <a class="marque" href="/">
+          <img class="marque__img marque__img--pied" src="/assets/img/logo-adas-group.png" alt="ADA&rsquo;S Group" width="506" height="240">
+        </a>
+        <p class="mono" style="margin-top:20px">Cabinet de conseil en organisation et méthodes</p>
+      </div>
+      <div>
+        <h4>Nous joindre</h4>
+        <ul>
+          <li><a href="/rdv">Prendre RDV</a></li>
+          <li><a href="mailto:amaury.amal@ada-s.com">amaury.amal@ada-s.com</a></li>
+          <li><a href="tel:+33679341331">+33 6 79 34 13 31</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Me suivre</h4>
+        <ul>
+          <li><a href="https://amauryamal.substack.com" target="_blank" rel="noopener">Substack</a></li>
+          <li><a href="https://forceclub.app" target="_blank" rel="noopener">Force Club</a></li>
+          <li><a href="/blog/">Blog</a></li>
+          <li><a href="https://www.linkedin.com/in/amaury-amal/" target="_blank" rel="noopener">LinkedIn</a></li>
+          <li><a href="https://www.youtube.com/@Amaury_Amal" target="_blank" rel="noopener">YouTube</a></li>
+          <li><a href="https://www.instagram.com/amaury.amal/" target="_blank" rel="noopener">Instagram</a></li>
+          <li><a href="https://www.tiktok.com/@amaury.amal" target="_blank" rel="noopener">TikTok</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="pied__bas mono">
+      <span>ADA&rsquo;S Group &middot; SASU &middot; Genève &middot; CH-FR</span>
+      <span><a href="/mentions-legales.html">Mentions légales</a></span>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
