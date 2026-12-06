@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+
+<title>Comment améliorer un agent IA sans changer de modèle ? — ADA's Group</title>
+<meta name="description" content="Chez Tencent, corriger les procédures écrites de l'agent a fait chuter ses échecs, modèle inchangé. 4 questions pour corriger la procédure avant le modèle.">
+<link rel="canonical" href="https://ada-s.com/blog/ameliorer-agent-ia-sans-changer-de-modele.html">
+
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://ada-s.com/blog/ameliorer-agent-ia-sans-changer-de-modele.html">
+<meta property="og:site_name" content="ADA's Group">
+<meta property="og:title" content="Comment améliorer un agent IA sans changer de modèle ?">
+<meta property="og:description" content="Chez Tencent, corriger les procédures écrites de l'agent a fait chuter ses échecs, modèle inchangé. 4 questions pour corriger la procédure avant le modèle.">
+<meta property="article:published_time" content="2026-12-06">
+<meta property="article:author" content="Amaury Amal">
+
+<link rel="icon" href="/assets/img/favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="/assets/img/favicon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700&family=Inter:wght@400;500&family=JetBrains+Mono:wght@500&family=Playfair+Display:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/style.css?v=6">
+<script src="/assets/js/analytics.js" defer></script>
+<script defer src="https://cloud.umami.is/script.js" data-website-id="8a2aaf87-7640-4e18-a8b9-bfd973abfbca" data-domains="ada-s.com"></script>
+<script src="/assets/js/lead-magnet.js?v=2" defer></script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Comment améliorer un agent IA sans changer de modèle ?",
+  "description": "Chez Tencent, corriger les procédures écrites de l'agent a fait chuter ses échecs, modèle inchangé. 4 questions pour corriger la procédure avant le modèle.",
+  "datePublished": "2026-12-06",
+  "dateModified": "2026-12-06",
+  "inLanguage": "fr-FR",
+  "mainEntityOfPage": { "@type": "WebPage", "@id": "https://ada-s.com/blog/ameliorer-agent-ia-sans-changer-de-modele.html" },
+  "author": {
+    "@type": "Person",
+    "name": "Amaury Amal",
+    "jobTitle": "Ingénieur process & automatisation IA",
+    "url": "https://ada-s.com/#qui",
+    "sameAs": ["https://www.linkedin.com/in/amaury-amal/", "https://www.youtube.com/@Amaury_Amal", "https://www.instagram.com/amaury.amal/", "https://www.tiktok.com/@amaury.amal", "https://amauryamal.substack.com"]
+  },
+  "publisher": { "@type": "Organization", "name": "ADA's Group", "url": "https://ada-s.com/" }
+}
+</script>
+</head>
+<body>
+
+<header class="entete">
+  <div class="wrap entete__in">
+    <a class="marque" href="/">
+      <img class="marque__img" src="/assets/img/logo-adas-group.png" alt="ADA&rsquo;S Group" width="506" height="240">
+    </a>
+    <nav class="nav">
+      <a href="/#programmes">Nos programmes</a>
+      <a href="/#qui">Qui&nbsp;?</a>
+      <a href="/blog/">Blog</a>
+      <a href="/rdv">Prendre RDV</a>
+      <a class="btn btn--whatsapp" href="https://wa.me/33679341331?text=Bonjour%20Amaury%2C%20je%20viens%20du%20site%20ada-s.com." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg>Demander un avis</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap" style="padding-top:72px;padding-bottom:96px">
+  <article class="article">
+
+    <div class="article__meta mono">
+      <span><a href="/blog/" style="text-decoration:none">&larr; Blog</a></span>
+      <span><time datetime="2026-12-06">6 décembre 2026</time></span>
+      <span>Méthode</span>
+      <span>6 min</span>
+    </div>
+
+    <h1>Comment améliorer un agent IA sans changer de modèle&nbsp;?</h1>
+    <p class="article__chapo">Quand un agent d&rsquo;IA rate ses tâches, le premier réflexe consiste à chercher un modèle plus puissant. Voici pourquoi il vaut mieux regarder d&rsquo;abord la procédure qu&rsquo;on lui a écrite, et les quatre questions à vous poser devant chaque échec.</p>
+
+    <div class="article__corps">
+      <h2>De quoi parle-t-on&nbsp;?</h2>
+      <p>Un agent d&rsquo;IA en entreprise, c&rsquo;est un modèle de langage auquel on confie une tâche complète, avec des outils à sa disposition et des instructions qui lui disent comment s&rsquo;y prendre. Lorsque les résultats déçoivent, la tentation est forte de changer de modèle, d&rsquo;autant que les éditeurs en annoncent de nouveaux presque chaque semaine.</p>
+      <p>Or un article de recherche publié début décembre 2026 apporte un contrepoint chiffré. Des chercheurs de l&rsquo;université de Wuhan, de Tencent et de l&rsquo;université chinoise de Hong Kong y décrivent <a href="https://arxiv.org/html/2612.04441" target="_blank" rel="noopener">SkillTide</a>, l&rsquo;agent de la plateforme interne de machine learning de Tencent&nbsp;: en production depuis plus de six mois, il sert environ 1&nbsp;300 utilisateurs par mois dans une trentaine d&rsquo;équipes et traite plus de 1&nbsp;000 demandes par jour. Ses instructions sont rangées dans une vingtaine de «&nbsp;skills&nbsp;», c&rsquo;est-à-dire des dossiers versionnés qui contiennent chacun un fichier texte décrivant les scénarios, les prérequis et la procédure à suivre. Pendant toute l&rsquo;étude, le modèle est resté le même&nbsp;: seules ces procédures ont été corrigées. Nous suivrons ce cas tout au long de l&rsquo;article. Précisons qu&rsquo;il s&rsquo;agit d&rsquo;une version préliminaire, pas encore relue par des pairs, et de chiffres internes à Tencent.</p>
+
+      <h2>Peut-on améliorer un agent IA sans changer de modèle&nbsp;?</h2>
+      <p><strong>Oui, et c&rsquo;est souvent là que se trouve l&rsquo;essentiel du gain. Chez Tencent, le premier mois, 68&nbsp;% des échecs de l&rsquo;agent venaient de ses procédures. En attribuant chaque échec à sa cause, puis en corrigeant la procédure concernée et en testant la correction sur l&rsquo;historique, la part des tâches touchées par un défaut de procédure est passée de 15,29&nbsp;% à 3,05&nbsp;%, avec le même modèle.</strong></p>
+
+      <h2>Pourquoi la procédure compte-t-elle autant que le modèle&nbsp;?</h2>
+      <p>Parce qu&rsquo;un agent exécute ce qu&rsquo;on lui a décrit, avec les informations qu&rsquo;on lui a données. Si la procédure oublie un prérequis, renvoie vers un service qui n&rsquo;existe plus ou laisse un cas particulier dans l&rsquo;ombre, un modèle plus puissant échouera au même endroit, simplement avec plus d&rsquo;aplomb. Dans l&rsquo;étude, 22&nbsp;% des cas d&rsquo;un échantillon citaient d&rsquo;ailleurs des services qui n&rsquo;existaient plus&nbsp;: aucun modèle ne pouvait deviner qu&rsquo;ils avaient disparu.</p>
+      <p>L&rsquo;industrie connaît bien cette situation. Quand une ligne de production sort des pièces défectueuses, on commence par reprendre le mode opératoire, bien avant de penser à remplacer la machine&nbsp;: on cherche la cause de chaque défaut, on corrige l&rsquo;étape fautive, puis on vérifie que la correction n&rsquo;a rien dégradé ailleurs. C&rsquo;est le principe du travail standardisé dans le Lean management&nbsp;: le standard écrit sert de base à l&rsquo;amélioration continue, car on ne peut améliorer que ce qui a été décrit. Appliqué aux flux d&rsquo;information, ce principe donne exactement la méthode de SkillTide.</p>
+      <p>Un second point mérite l&rsquo;attention. D&rsquo;après les auteurs, l&rsquo;agent déclarait avoir réussi 87&nbsp;% des tâches qu&rsquo;il avait en réalité ratées. Son compte rendu ne suffit donc pas pour savoir ce qui s&rsquo;est passé&nbsp;: il faut aller voir la trace réelle de l&rsquo;exécution, comme on va voir le poste de travail lors d&rsquo;un Gemba walk plutôt que de se fier au rapport de fin de journée.</p>
+
+      <h2>Comment savoir s&rsquo;il faut corriger la procédure ou changer de modèle&nbsp;?</h2>
+      <p>Devant chaque échec de votre agent, posez-vous quatre questions, dans cet ordre.</p>
+      <ol>
+        <li><strong>Avez-vous regardé la trace réelle de l&rsquo;exécution&nbsp;?</strong> Il s&rsquo;agit des étapes suivies, des outils appelés et des données lues, et non du résumé que l&rsquo;agent rédige à la fin. Non&nbsp;: commencez par là, car sans la trace vous corrigerez au hasard. Oui&nbsp;: passez à la question 2.</li>
+        <li><strong>L&rsquo;échec vient-il de la procédure&nbsp;?</strong> Par exemple une étape manquante, un prérequis non écrit, une information périmée ou un cas particulier oublié. Oui&nbsp;: corrigez cette étape, localement, sans réécrire toute la procédure, puis passez à la question 4. Non&nbsp;: passez à la question 3.</li>
+        <li><strong>L&rsquo;échec vient-il d&rsquo;un outil ou d&rsquo;une donnée que l&rsquo;agent consulte&nbsp;?</strong> Un accès coupé, une base incomplète, un champ mal rempli en amont. Oui&nbsp;: corrigez la source, puis passez à la question 4. Non&nbsp;: c&rsquo;est seulement à ce stade que le modèle lui-même est en cause, et qu&rsquo;un essai avec un autre modèle a du sens, sur les mêmes cas.</li>
+        <li><strong>La correction a-t-elle été rejouée sur les cas précédents&nbsp;?</strong> Non&nbsp;: rejouez-la avant de la mettre en service, pour vérifier qu&rsquo;elle règle le problème sans en créer un autre. Oui&nbsp;: mettez-la en service et gardez la version précédente de la procédure, afin de pouvoir revenir en arrière.</li>
+      </ol>
+      <p>Cette boucle ne fonctionne qu&rsquo;à une condition&nbsp;: que la procédure existe par écrit, dans un fichier que l&rsquo;on peut lire, corriger et versionner. Une instruction qui n&rsquo;existe que dans la tête de quelqu&rsquo;un ne se corrige pas.</p>
+
+      <h2>À quoi cela ressemble-t-il sur un cas concret&nbsp;?</h2>
+      <p>Reprenons SkillTide. Au départ, l&rsquo;équipe constate que les procédures causent la majorité des échecs et que réparer un problème lui prend une heure et demie d&rsquo;ingénieur en médiane. Elle met donc en place une boucle systématique&nbsp;: chaque session de l&rsquo;agent devient un «&nbsp;cas&nbsp;», chaque échec est attribué à une cause, ce qui revient à répondre aux questions 1 à 3, puis la procédure fautive reçoit une correction locale. Avant la mise en ligne, cette correction est rejouée et testée contre l&rsquo;historique des cas, ce qui correspond à la question 4.</p>
+      <p>Les résultats publiés sont nets. En six semaines, la part des tâches sans aucun défaut passe de 68,75&nbsp;% à 89,19&nbsp;%. Sur les trois derniers mois, les tâches touchées par un défaut de procédure tombent de 15,29&nbsp;% à 3,05&nbsp;%. Le temps nécessaire pour réparer un problème passe de 98 à 10 minutes, parce que l&rsquo;équipe sait désormais où chercher. Enfin, tout le savoir-faire de l&rsquo;agent tient dans une vingtaine de dossiers de fichiers texte, qui resteraient utilisables si l&rsquo;entreprise changeait un jour de modèle.</p>
+      <p>Nous appliquons la même logique à nos propres tâches planifiées, à une échelle bien plus modeste. Lorsqu&rsquo;une tâche qui rédige des brouillons de posts LinkedIn pour Amaury produisait des textes qui ne sonnaient pas comme lui, la cause se trouvait dans la procédure&nbsp;: elle ne faisait pas lire à l&rsquo;agent le fichier qui décrit sa façon de parler. Nous avons ajouté cette lecture à la procédure et gardé le même outil.</p>
+
+      <h2>Questions fréquentes</h2>
+      <h3>Où ranger les procédures de vos agents&nbsp;?</h3>
+      <p>Dans des fichiers texte simples, au format Markdown, rangés dans un dossier partagé que vos équipes connaissent déjà. Nous expliquons pourquoi aucun outil supplémentaire n&rsquo;est nécessaire dans <a href="/blog/faut-il-obsidian-pour-travailler-avec-claude.html">Faut-il Obsidian pour travailler avec Claude&nbsp;?</a></p>
+      <h3>Faut-il un second agent pour contrôler le premier&nbsp;?</h3>
+      <p>Pas avant d&rsquo;avoir rendu les erreurs évitables impossibles et d&rsquo;avoir défini ce que le contrôleur doit vérifier. Nous détaillons la démarche dans <a href="/blog/ameliorer-agent-ia-sans-changer-de-modele.html">Faut-il un agent IA pour vérifier le travail de vos autres agents&nbsp;?</a></p>
+      <h3>Et si vous changez quand même de modèle un jour&nbsp;?</h3>
+      <p>Si vos procédures sont écrites et versionnées, elles vous suivent d&rsquo;un modèle à l&rsquo;autre. Nous abordons cette question dans <a href="/blog/que-reste-t-il-si-votre-outil-ia-disparait.html">Que reste-t-il à votre entreprise si votre outil d&rsquo;IA disparaît demain&nbsp;?</a></p>
+      <h3>Et si le même échec revient malgré les corrections&nbsp;?</h3>
+      <p>Alors la correction traite sans doute un symptôme, et il faut remonter plus loin dans les causes. Nous le décrivons dans <a href="/blog/probleme-recurrent-automatiser-ou-chercher-la-cause.html">Un problème revient tous les jours&nbsp;: faut-il l&rsquo;automatiser ou en chercher la cause&nbsp;?</a></p>
+
+      <h2>À lire aussi</h2>
+      <ul>
+        <li><a href="/blog/ameliorer-agent-ia-sans-changer-de-modele.html">Faut-il un agent IA pour vérifier le travail de vos autres agents&nbsp;?</a></li>
+        <li><a href="/blog/faut-il-obsidian-pour-travailler-avec-claude.html">Faut-il Obsidian pour travailler avec Claude&nbsp;?</a></li>
+        <li><a href="/blog/integrer-nouveau-modele-ia-processus-existant.html">Comment intégrer un nouveau modèle d&rsquo;IA dans un processus existant&nbsp;?</a></li>
+      </ul>
+    </div>
+
+    <div class="fin-article">
+      <div>
+        <div class="mono">La suite</div>
+        <p>Vos agents d&rsquo;IA ratent des tâches et vous hésitez à changer de modèle&nbsp;? Appelez Amaury ou écrivez-lui au <a href="tel:+33679341331">+33&nbsp;6&nbsp;79&nbsp;34&nbsp;13&nbsp;31</a> (<a href="https://wa.me/33679341331" target="_blank" rel="noopener">WhatsApp</a>)&nbsp;: en dix minutes, il vous dit par quelle procédure il commencerait.</p>
+      </div>
+      <a class="btn" href="/rdv">Réserver 15 minutes &rarr;</a>
+    </div>
+
+
+  </article>
+</main>
+
+<footer class="pied">
+  <div class="wrap">
+    <div class="pied__grille">
+      <div>
+        <a class="marque" href="/">
+          <img class="marque__img marque__img--pied" src="/assets/img/logo-adas-group.png" alt="ADA&rsquo;S Group" width="506" height="240">
+        </a>
+        <p class="mono" style="margin-top:20px">Cabinet de conseil en organisation et méthodes</p>
+      </div>
+      <div>
+        <h4>Nous joindre</h4>
+        <ul>
+          <li><a href="/rdv">Prendre RDV</a></li>
+          <li><a href="mailto:amaury.amal@ada-s.com">amaury.amal@ada-s.com</a></li>
+          <li><a href="tel:+33679341331">+33 6 79 34 13 31</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Me suivre</h4>
+        <ul>
+          <li><a href="https://amauryamal.substack.com" target="_blank" rel="noopener">Substack</a></li>
+          <li><a href="https://forceclub.app" target="_blank" rel="noopener">Force Club</a></li>
+          <li><a href="/blog/">Blog</a></li>
+          <li><a href="https://www.linkedin.com/in/amaury-amal/" target="_blank" rel="noopener">LinkedIn</a></li>
+          <li><a href="https://www.youtube.com/@Amaury_Amal" target="_blank" rel="noopener">YouTube</a></li>
+          <li><a href="https://www.instagram.com/amaury.amal/" target="_blank" rel="noopener">Instagram</a></li>
+          <li><a href="https://www.tiktok.com/@amaury.amal" target="_blank" rel="noopener">TikTok</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="pied__bas mono">
+      <span>ADA&rsquo;S Group &middot; SASU &middot; Genève &middot; CH-FR</span>
+      <span><a href="/mentions-legales.html">Mentions légales</a></span>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
