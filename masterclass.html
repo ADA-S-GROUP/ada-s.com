@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Masterclass · Organiser l&rsquo;information pour travailler avec l&rsquo;IA · ADA's Group</title>
+<meta name="description" content="Masterclass gratuite d'une heure : organiser les connaissances, les procédures et les données de votre entreprise pour que l'IA et vos équipes travaillent ensemble de façon fiable, partagée et durable.">
+<link rel="canonical" href="https://ada-s.com/masterclass">
+
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ada-s.com/masterclass">
+<meta property="og:site_name" content="ADA's Group">
+<meta property="og:title" content="Masterclass · Organiser l'information pour travailler avec l'IA">
+<meta property="og:description" content="Masterclass gratuite d'une heure : organiser les connaissances, les procédures et les données de votre entreprise pour que l'IA et vos équipes travaillent ensemble de façon fiable, partagée et durable.">
+<meta property="og:locale" content="fr_FR">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:image" content="https://ada-s.com/assets/img/amaury.jpg">
+
+<link rel="icon" href="/assets/img/favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="/assets/img/favicon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700&family=Inter:wght@400;500&family=JetBrains+Mono:wght@500&family=Playfair+Display:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/style.css?v=6">
+<script src="/assets/js/analytics.js" defer></script>
+<script defer src="https://cloud.umami.is/script.js" data-website-id="8a2aaf87-7640-4e18-a8b9-bfd973abfbca" data-domains="ada-s.com"></script>
+
+<!-- Styles propres à cette page : gardés ici pour ne pas toucher style.css (et son ?v=). -->
+<style>
+.hero--masterclass h1{ font-size:clamp(32px,4.6vw,60px); max-width:24ch; }
+.video{ position:relative; aspect-ratio:16/9; background:var(--encre); border-radius:4px; overflow:hidden; }
+.video iframe{ position:absolute; inset:0; width:100%; height:100%; border:0; }
+.video__lancer{
+  position:absolute; inset:0; width:100%; height:100%;
+  display:flex; flex-direction:column; align-items:center; justify-content:center; gap:16px;
+  border:0; cursor:pointer; color:var(--papier); background:var(--encre) center/cover no-repeat;
+  font-family:var(--mono); font-size:12px; letter-spacing:.12em; text-transform:uppercase;
+}
+.video__lancer::before{ content:""; position:absolute; inset:0; background:rgba(10,11,12,.45); }
+.video__lancer > *{ position:relative; }
+.video__rond{ width:72px; height:72px; border-radius:50%; background:var(--papier); display:flex; align-items:center; justify-content:center; }
+.video__rond::after{ content:""; border-left:20px solid var(--encre); border-top:12px solid transparent; border-bottom:12px solid transparent; margin-left:6px; }
+.video__lancer:hover .video__rond{ opacity:.85; }
+.video__suite{ margin-top:16px; display:flex; justify-content:space-between; align-items:center; gap:16px 32px; flex-wrap:wrap; }
+.video__note{ margin:0; color:var(--acier-700); font-size:15px; }
+.video__rdv{ margin:0; display:flex; align-items:center; gap:16px; flex-wrap:wrap; font-weight:500; }
+.capture{ margin-top:48px; display:grid; grid-template-columns:1fr 1fr; gap:48px; align-items:center; background:var(--blanc); border:1px solid var(--acier-200); border-radius:4px; padding:40px; }
+.capture h2{ font-size:clamp(24px,3vw,32px); }
+.capture p{ color:var(--acier-700); }
+.capture .form-offre{ padding:0; }
+.capture .form-offre .btn{ align-self:stretch; }
+.form-ligne{ display:flex; gap:12px; }
+.form-ligne input{ flex:1; min-width:0; }
+.form-ok{ font-weight:500; }
+.attente{ max-width:640px; margin:0 auto; text-align:center; }
+.attente p{ color:var(--acier-700); }
+.attente .form-offre{ padding:0; margin-top:24px; }
+@media (max-width:900px){ .capture{ grid-template-columns:1fr; gap:24px; padding:32px 24px; } }
+@media (max-width:640px){ .form-ligne{ flex-direction:column; } }
+</style>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "VideoObject",
+  "name": "Masterclass : organiser l'information de votre entreprise pour travailler avec l'IA",
+  "description": "Comment organiser l'information de votre entreprise, ses connaissances, ses procédures, ses données, afin que l'IA et vos équipes travaillent ensemble de façon fiable, partagée et durable.",
+  "inLanguage": "fr-FR",
+  "thumbnailUrl": "https://ada-s.com/assets/img/amaury.jpg",
+  "uploadDate": "2026-12-08",
+  "publisher": { "@type": "Organization", "name": "ADA's Group", "url": "https://ada-s.com/" }
+}
+</script>
+</head>
+<body>
+
+<header class="entete">
+  <div class="wrap entete__in">
+    <a class="marque" href="/">
+      <img class="marque__img" src="/assets/img/logo-adas-group.png" alt="ADA&rsquo;S Group" width="506" height="240">
+    </a>
+    <nav class="nav">
+      <a href="/#programmes">Nos programmes</a>
+      <a href="/blog/">Blog</a>
+      <a href="/rdv" data-umami-event="masterclass-rdv" data-umami-event-position="entete">Prendre RDV</a>
+    </nav>
+  </div>
+</header>
+
+<main class="programme">
+
+  <!-- 1 · HERO -->
+  <section class="hero hero--programme hero--masterclass">
+    <div class="wrap">
+      <p class="mono puce">Masterclass gratuite &middot; 1&nbsp;h &middot; Vidéo en accès libre</p>
+      <h1>Organisez l&rsquo;information de votre entreprise pour que l&rsquo;IA et vos équipes travaillent ensemble.</h1>
+      <p class="hero__sous">Vos connaissances, vos procédures, vos données, rangées pour que l&rsquo;IA et vos équipes travaillent de façon fiable, partagée et durable. Pour les dirigeants de TPE et PME, et les indépendants, qui veulent intégrer l&rsquo;IA et rendre leurs équipes autonomes. Pas un tuto ChatGPT&nbsp;: une méthode d&rsquo;organisation et de gouvernance.</p>
+
+      <div class="hero__actions">
+        <a class="btn" href="#video">Voir la masterclass &darr;</a>
+      </div>
+    </div>
+    <div class="wrap hero__graduee"><div class="graduee"></div></div>
+  </section>
+
+  <!-- 2 · LE PROBLEME -->
+  <section class="section" id="probleme">
+    <div class="wrap">
+      <div class="section__tag mono"><span>01</span><span>Le problème</span></div>
+      <div class="triptyque triptyque--plein">
+        <div class="bloc">
+          <div class="bloc__num mono">01</div>
+          <h3>Votre IA repart de zéro.</h3>
+          <p>À chaque demande, vous répétez ce que vous savez déjà. Et le nouveau collaborateur arrive avec une IA vierge, qui ne sait pas naviguer dans l&rsquo;entreprise.</p>
+        </div>
+        <div class="bloc">
+          <div class="bloc__num mono">02</div>
+          <h3>Chacun utilise l&rsquo;IA à sa façon.</h3>
+          <p>Sans compétences mutualisées, l&rsquo;usage est inconsistant d&rsquo;un collaborateur à l&rsquo;autre, et les résultats ne se reproduisent pas.</p>
+        </div>
+        <div class="bloc">
+          <div class="bloc__num mono">03</div>
+          <h3>N&rsquo;importe qui peut tout modifier.</h3>
+          <p>Quand l&rsquo;IA est intégrée dans les équipes, une seule modification d&rsquo;un fichier commun impacte directement tous les collaborateurs. Sans gouvernance, personne ne sait qui modifie quoi.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3 · LA VIDEO -->
+  <section class="section" id="video">
+    <div class="wrap">
+      <div class="section__tag mono"><span>02</span><span>La masterclass</span></div>
+
+      <!-- VIDEO : renseigner l'identifiant YouTube (la partie après v= dans le lien) dans data-video. -->
+      <div class="video" id="lecteur" data-video="ibsTTWg41EA">
+        <button class="video__lancer" type="button" aria-label="Lancer la masterclass">
+          <span class="video__rond" aria-hidden="true"></span>
+          <span>Lancer la masterclass &middot; 1&nbsp;h</span>
+        </button>
+      </div>
+      <div class="video__suite">
+        <p class="video__note">Pas de slides&nbsp;: un tableau blanc, sept cas concrets. Prenez des notes.</p>
+        <p class="video__rdv">Vous voulez qu&rsquo;on regarde votre situation&nbsp;? <a class="btn" href="/rdv" data-umami-event="masterclass-rdv" data-umami-event-position="video">Réserver 30 minutes</a></p>
+      </div>
+
+      <div class="capture">
+        <div>
+          <div class="mono">À garder sous la main</div>
+          <h2 style="margin-top:12px">Recevez le modèle d&rsquo;arborescence de dossiers.</h2>
+          <p>L&rsquo;arborescence présentée en conclusion de la masterclass&nbsp;: stockage partagé, handbook, procédures, contexte, agents et second cerveau. Nous vous l&rsquo;envoyons par email.</p>
+        </div>
+        <form class="form-offre" name="masterclass-modele" method="POST" data-netlify="true" netlify-honeypot="societe" action="/masterclass#video" data-umami-envoi="masterclass-modele">
+          <input type="hidden" name="form-name" value="masterclass-modele">
+          <p class="cachette"><label>Ne pas remplir : <input name="societe" tabindex="-1" autocomplete="off"></label></p>
+          <label class="form-offre__champ">
+            <span>Votre email</span>
+            <input type="email" name="email" placeholder="vous@entreprise.com" required autocomplete="email">
+          </label>
+          <button class="btn" type="submit">Recevoir le modèle</button>
+          <p class="form-offre__note">Votre email sert à vous envoyer ce que vous avez demandé. Nous pourrons aussi vous écrire si une autre de nos ressources peut vous intéresser. Vous pouvez nous demander de ne plus le faire à tout moment.</p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4 · CE QUE VOUS ALLEZ VOIR -->
+  <section class="section" id="contenu">
+    <div class="wrap">
+      <div class="section__tag mono"><span>03</span><span>Ce que vous allez voir</span></div>
+      <p class="intro">Un système qui résout quatre problèmes&nbsp;: des tâches que n&rsquo;importe qui peut reprendre, une IA qui ne repart pas de zéro, des règles claires sur qui modifie quoi et quand, une seule version de chaque information.</p>
+
+      <div class="echelle">
+        <div class="barreau">
+          <div class="mono">01</div>
+          <div>
+            <h3>Trois piliers&nbsp;: minimalisme, cohérence, indépendance.</h3>
+            <p>Peu d&rsquo;outils et peu de complexité&nbsp;: des dossiers, des fichiers texte, des tableaux. Un système qui ne dépend d&rsquo;aucun logiciel en particulier.</p>
+          </div>
+        </div>
+        <div class="barreau">
+          <div class="mono">02</div>
+          <div>
+            <h3>Sept cas d&rsquo;usage, du plus simple au plus complet.</h3>
+            <p>La note de frais, la mise à jour du design system, les notes d&rsquo;une formation, l&rsquo;arrivée d&rsquo;un nouveau collaborateur, le tableau de bord du matin, la production de contenu, la réponse aux appels d&rsquo;offres.</p>
+          </div>
+        </div>
+        <div class="barreau">
+          <div class="mono">03</div>
+          <div>
+            <h3>Où ranger quoi.</h3>
+            <p>Le stockage partagé et son handbook (procédures, contexte, agents), le stockage personnel et le second cerveau, et les deux fichiers à la racine qui permettent à n&rsquo;importe quelle IA de s&rsquo;y retrouver.</p>
+          </div>
+        </div>
+        <div class="barreau">
+          <div class="mono">04</div>
+          <div>
+            <h3>Comment mobiliser l&rsquo;IA.</h3>
+            <p>Le chat, les tâches planifiées (dans le cloud ou sur votre poste), les skills qui aiguillent vers la bonne procédure, les connecteurs, les artefacts et les agents.</p>
+          </div>
+        </div>
+        <div class="barreau">
+          <div class="mono">05</div>
+          <div>
+            <h3>La gouvernance.</h3>
+            <p>Les droits de chaque rôle sur le stockage, qui se répercutent sur l&rsquo;IA, et le cadre contractuel pour les données sensibles.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5 · QUI PARLE -->
+  <section class="section section--serre" id="fondateur">
+    <div class="wrap">
+      <div class="section__tag mono"><span>04</span><span>Qui parle</span></div>
+      <div class="qui">
+        <div class="portrait"><img src="/assets/img/amaury.jpg" alt="Amaury Amal" width="280" height="350" loading="lazy"></div>
+        <div>
+          <h2>Amaury Amal</h2>
+          <div class="qui__role mono">Fondateur d&rsquo;ADA&rsquo;s Group &middot; Ingénieur process &amp; automatisation IA</div>
+          <p style="margin-top:24px">Je viens de l&rsquo;industrie. Ingénieur de formation (mécanique, puis procédés industriels et logistique), j&rsquo;ai piloté les stocks et la logistique France chez AB InBev avant de lancer ADA&rsquo;s Group en 2025.</p>
+          <p>J&rsquo;ai commencé par optimiser les flux de pièces. J&rsquo;applique aujourd&rsquo;hui les mêmes techniques aux flux d&rsquo;information, et c&rsquo;est précisément sur ces flux que l&rsquo;IA vient travailler.</p>
+        </div>
+      </div>
+      <p class="mono" style="margin-top:48px">Des résultats d&rsquo;organisation et de process</p>
+      <div class="preuve" style="margin-top:12px;border-top:1px solid var(--acier-200);border-radius:4px">
+        <div><strong>Socomec</strong> &middot; 280&nbsp;k&euro;/an récupérés</div>
+        <div><strong>AB InBev</strong> &middot; &minus;65&nbsp;% de temps de planning</div>
+        <div><strong>Carré Partners</strong> &middot; +10&nbsp;M&euro; levés, 0 embauche ops</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6 · CTA PRINCIPAL -->
+  <section class="section" id="rdv">
+    <div class="wrap">
+      <div class="cta">
+        <div class="mono" style="color:var(--acier-400)">Pour les entreprises</div>
+        <h2>La méthode est une fondation. La mise en place, c&rsquo;est là que tout se joue.</h2>
+        <p class="cta__p">Elle s&rsquo;inscrit dans la durée, avec vos équipes, vos outils et vos contraintes. En 30 minutes, nous faisons le point sur votre maturité vis-à-vis de l&rsquo;IA et vos challenges, et nous vous disons honnêtement comment nous pouvons vous aider.</p>
+        <a class="btn" href="/rdv" data-umami-event="masterclass-rdv" data-umami-event-position="cta">Réserver 30 minutes</a>
+        <p class="cta__alt"><a href="mailto:amaury.amal@ada-s.com">amaury.amal@ada-s.com</a></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7 · CTA SECONDAIRE : liste d'attente -->
+  <section class="section section--serre" id="formation">
+    <div class="wrap">
+      <div class="attente">
+        <div class="mono">Vous êtes indépendant&nbsp;?</div>
+        <p style="margin-top:12px">Nous préparons une formation. Laissez votre email pour être prévenu de son ouverture.</p>
+        <form class="form-offre" name="masterclass-attente" method="POST" data-netlify="true" netlify-honeypot="societe" action="/masterclass#formation" data-umami-envoi="masterclass-attente">
+          <input type="hidden" name="form-name" value="masterclass-attente">
+          <p class="cachette"><label>Ne pas remplir : <input name="societe" tabindex="-1" autocomplete="off"></label></p>
+          <div class="form-ligne">
+            <input type="email" name="email" placeholder="vous@exemple.com" required autocomplete="email" aria-label="Votre email">
+            <button class="btn btn--ligne" type="submit">Être prévenu</button>
+          </div>
+          <p class="form-offre__note">Votre email sert uniquement à vous prévenir de l&rsquo;ouverture de la formation. Vous pouvez nous demander de ne plus vous écrire à tout moment.</p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<script>
+(function () {
+  function suivre(nom) { if (window.umami && umami.track) umami.track(nom); }
+
+  // Video : l'iframe YouTube n'est chargee qu'au clic (aucun cookie avant, page plus legere).
+  var lecteur = document.getElementById('lecteur');
+  var id = lecteur.getAttribute('data-video');
+  var bouton = lecteur.querySelector('.video__lancer');
+  if (id) bouton.style.backgroundImage = 'url(https://i.ytimg.com/vi/' + id + '/hqdefault.jpg)';
+  bouton.addEventListener('click', function () {
+    if (!id) { bouton.lastElementChild.textContent = 'Vidéo bientôt en ligne'; return; }
+    var f = document.createElement('iframe');
+    f.src = 'https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1&rel=0';
+    f.title = 'Masterclass ADA’s Group';
+    f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+    f.allowFullscreen = true;
+    lecteur.innerHTML = '';
+    lecteur.appendChild(f);
+    suivre('masterclass-video');
+  });
+
+  // Formulaires : envoi a Netlify sans quitter la page.
+  document.querySelectorAll('form[data-umami-envoi]').forEach(function (f) {
+    f.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var b = f.querySelector('button[type=submit]');
+      var note = f.querySelector('.form-offre__note');
+      b.disabled = true;
+      fetch('/', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+        body: new URLSearchParams(new FormData(f)).toString()
+      }).then(function (r) {
+        if (!r.ok) throw new Error(r.status);
+        var ok = document.createElement('p');
+        ok.className = 'form-ok';
+        ok.textContent = f.name === 'masterclass-modele'
+          ? 'C’est noté. Nous vous envoyons le modèle par email.'
+          : 'C’est noté. Nous vous prévenons dès l’ouverture.';
+        f.replaceWith(ok);
+        suivre(f.getAttribute('data-umami-envoi'));
+      }).catch(function () {
+        b.disabled = false;
+        note.textContent = 'L’envoi n’a pas abouti. Réessayez, ou écrivez-nous à amaury.amal@ada-s.com.';
+      });
+    });
+  });
+})();
+</script>
+
+<footer class="pied">
+  <div class="wrap">
+    <div class="pied__grille">
+      <div>
+        <a class="marque" href="/">
+          <img class="marque__img marque__img--pied" src="/assets/img/logo-adas-group.png" alt="ADA&rsquo;S Group" width="506" height="240">
+        </a>
+        <p class="mono" style="margin-top:20px">Cabinet de conseil en organisation et méthodes</p>
+      </div>
+      <div>
+        <h4>Nous joindre</h4>
+        <ul>
+          <li><a href="/rdv" data-umami-event="masterclass-rdv" data-umami-event-position="pied">Prendre RDV</a></li>
+          <li><a href="mailto:amaury.amal@ada-s.com">amaury.amal@ada-s.com</a></li>
+          <li><a href="tel:+33679341331">+33 6 79 34 13 31</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Me suivre</h4>
+        <ul>
+          <li><a href="https://amauryamal.substack.com" target="_blank" rel="noopener">Substack</a></li>
+          <li><a href="/blog/">Blog</a></li>
+          <li><a href="https://www.linkedin.com/in/amaury-amal/" target="_blank" rel="noopener">LinkedIn</a></li>
+          <li><a href="https://www.youtube.com/@Amaury_Amal" target="_blank" rel="noopener">YouTube</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="pied__bas mono">
+      <span>ADA&rsquo;S Group &middot; SASU &middot; Genève &middot; CH-FR</span>
+      <span><a href="/mentions-legales.html">Mentions légales</a></span>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
