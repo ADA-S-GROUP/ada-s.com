@@ -132,10 +132,35 @@
     </div>
   </section>
 
-  <!-- 3 · LA VIDEO -->
+  <!-- 3 · LE POURQUOI -->
+  <section class="section" id="pourquoi">
+    <div class="wrap">
+      <div class="section__tag mono"><span>02</span><span>Le pourquoi</span></div>
+      <h2>Créer le cerveau de son entreprise.</h2>
+      <div class="triptyque triptyque--plein" style="margin-top:32px">
+        <div class="bloc">
+          <div class="bloc__num mono">01</div>
+          <h3>Une IA vierge.</h3>
+          <p>Un cerveau d&rsquo;IA est mature et très intelligent, mais il n&rsquo;a rien vécu, rien entendu. Vis-à-vis de votre entreprise, il ne sait rien.</p>
+        </div>
+        <div class="bloc">
+          <div class="bloc__num mono">02</div>
+          <h3>Un cerveau à créer.</h3>
+          <p>L&rsquo;entreprise n&rsquo;a pas de premier cerveau&nbsp;: le sien, c&rsquo;est l&rsquo;ensemble des cerveaux de ses employés. Pour passer à une entreprise IA, il faut en créer un cerveau numérique.</p>
+        </div>
+        <div class="bloc">
+          <div class="bloc__num mono">03</div>
+          <h3>Ce qui est dans les têtes, aussi dans le PC.</h3>
+          <p>Morning brief et evening brief, chaque contenu lu enregistré avec ses notes, tous les meetings enregistrés automatiquement. L&rsquo;objectif&nbsp;: que l&rsquo;IA prenne les décisions que vous auriez prises.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4 · LA VIDEO -->
   <section class="section" id="video">
     <div class="wrap">
-      <div class="section__tag mono"><span>02</span><span>La masterclass</span></div>
+      <div class="section__tag mono"><span>03</span><span>La masterclass</span></div>
 
       <!-- VIDEO : renseigner l'identifiant YouTube (la partie après v= dans le lien) dans data-video. -->
       <div class="video" id="lecteur" data-video="ibsTTWg41EA">
@@ -152,27 +177,31 @@
       <div class="capture">
         <div>
           <div class="mono">À garder sous la main</div>
-          <h2 style="margin-top:12px">Recevez le modèle d&rsquo;arborescence de dossiers.</h2>
-          <p>L&rsquo;arborescence présentée en conclusion de la masterclass&nbsp;: stockage partagé, handbook, procédures, contexte, agents et second cerveau. Nous vous l&rsquo;envoyons par email.</p>
+          <h2 style="margin-top:12px">Recevez l&rsquo;ebook de la masterclass.</h2>
+          <p>Le contenu de la masterclass dans un fichier structuré, avec les schémas&nbsp;: le pourquoi, puis les sept cas d&rsquo;usage et la conclusion. Nous vous l&rsquo;envoyons par email.</p>
         </div>
-        <form class="form-offre" name="masterclass-modele" method="POST" data-netlify="true" netlify-honeypot="societe" action="/masterclass#video" data-umami-envoi="masterclass-modele">
-          <input type="hidden" name="form-name" value="masterclass-modele">
+        <form class="form-offre" name="masterclass-ebook" method="POST" data-netlify="true" netlify-honeypot="societe" action="/masterclass#video" data-umami-envoi="masterclass-ebook">
+          <input type="hidden" name="form-name" value="masterclass-ebook">
           <p class="cachette"><label>Ne pas remplir : <input name="societe" tabindex="-1" autocomplete="off"></label></p>
           <label class="form-offre__champ">
             <span>Votre email</span>
             <input type="email" name="email" placeholder="vous@entreprise.com" required autocomplete="email">
           </label>
-          <button class="btn" type="submit">Recevoir le modèle</button>
-          <p class="form-offre__note">Votre email sert à vous envoyer ce que vous avez demandé. Nous pourrons aussi vous écrire si une autre de nos ressources peut vous intéresser. Vous pouvez nous demander de ne plus le faire à tout moment.</p>
+          <label class="form-offre__champ">
+            <span>Votre téléphone (facultatif)</span>
+            <input type="tel" name="telephone" autocomplete="tel">
+          </label>
+          <button class="btn" type="submit">Recevoir l&rsquo;ebook</button>
+          <p class="form-offre__note">Vos coordonnées servent à vous envoyer ce que vous avez demandé. Nous pourrons aussi vous écrire si une autre de nos ressources peut vous intéresser. Vous pouvez nous demander de ne plus le faire à tout moment.</p>
         </form>
       </div>
     </div>
   </section>
 
-  <!-- 4 · CE QUE VOUS ALLEZ VOIR -->
+  <!-- 5 · CE QUE VOUS ALLEZ VOIR -->
   <section class="section" id="contenu">
     <div class="wrap">
-      <div class="section__tag mono"><span>03</span><span>Ce que vous allez voir</span></div>
+      <div class="section__tag mono"><span>04</span><span>Ce que vous allez voir</span></div>
       <p class="intro">Un système qui résout quatre problèmes&nbsp;: des tâches que n&rsquo;importe qui peut reprendre, une IA qui ne repart pas de zéro, des règles claires sur qui modifie quoi et quand, une seule version de chaque information.</p>
 
       <div class="echelle">
@@ -215,16 +244,17 @@
     </div>
   </section>
 
-  <!-- 5 · QUI PARLE -->
+  <!-- 6 · QUI PARLE -->
   <section class="section section--serre" id="fondateur">
     <div class="wrap">
-      <div class="section__tag mono"><span>04</span><span>Qui parle</span></div>
+      <div class="section__tag mono"><span>05</span><span>Qui parle</span></div>
       <div class="qui">
         <div class="portrait"><img src="/assets/img/amaury.jpg" alt="Amaury Amal" width="280" height="350" loading="lazy"></div>
         <div>
           <h2>Amaury Amal</h2>
           <div class="qui__role mono">Fondateur d&rsquo;ADA&rsquo;s Group &middot; Ingénieur process &amp; automatisation IA</div>
           <p style="margin-top:24px">Je viens de l&rsquo;industrie. Ingénieur de formation (mécanique, puis procédés industriels et logistique), j&rsquo;ai piloté les stocks et la logistique France chez AB InBev avant de lancer ADA&rsquo;s Group en 2025.</p>
+          <p>J&rsquo;utilise l&rsquo;IA depuis deux ans, de ChatGPT à Claude Code. Couplés à mon expertise d&rsquo;ingénieur méthodes, ces deux ans ont donné la méthode que vous allez voir.</p>
           <p>J&rsquo;ai commencé par optimiser les flux de pièces. J&rsquo;applique aujourd&rsquo;hui les mêmes techniques aux flux d&rsquo;information, et c&rsquo;est précisément sur ces flux que l&rsquo;IA vient travailler.</p>
         </div>
       </div>
@@ -237,7 +267,7 @@
     </div>
   </section>
 
-  <!-- 6 · CTA PRINCIPAL -->
+  <!-- 7 · CTA PRINCIPAL -->
   <section class="section" id="rdv">
     <div class="wrap">
       <div class="cta">
@@ -250,7 +280,7 @@
     </div>
   </section>
 
-  <!-- 7 · CTA SECONDAIRE : liste d'attente -->
+  <!-- 8 · CTA SECONDAIRE : liste d'attente -->
   <section class="section section--serre" id="formation">
     <div class="wrap">
       <div class="attente">
@@ -307,8 +337,8 @@
         if (!r.ok) throw new Error(r.status);
         var ok = document.createElement('p');
         ok.className = 'form-ok';
-        ok.textContent = f.name === 'masterclass-modele'
-          ? 'C’est noté. Nous vous envoyons le modèle par email.'
+        ok.textContent = f.name === 'masterclass-ebook'
+          ? 'C’est noté. Nous vous envoyons l’ebook par email.'
           : 'C’est noté. Nous vous prévenons dès l’ouverture.';
         f.replaceWith(ok);
         suivre(f.getAttribute('data-umami-envoi'));
