@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+
+
+<title>Vos tests passent : comment savoir si une automatisation IA ne cassera pas sur un cas imprévu ? — ADA's Group</title>
+<meta name="description" content="Un code écrit par l'IA peut passer tous ses tests et rester faux. Quatre questions pour trouver les cas non testés avant qu'ils cassent en production.">
+<link rel="canonical" href="https://ada-s.com/blog/automatisation-ia-tests-passent-cas-imprevu.html">
+
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://ada-s.com/blog/automatisation-ia-tests-passent-cas-imprevu.html">
+<meta property="og:site_name" content="ADA's Group">
+<meta property="og:title" content="Vos tests passent : comment savoir si une automatisation IA ne cassera pas sur un cas imprévu ?">
+<meta property="og:description" content="Un code écrit par l'IA peut passer tous ses tests et rester faux. Quatre questions pour trouver les cas non testés avant qu'ils cassent en production.">
+<meta property="article:published_time" content="2026-12-12">
+<meta property="article:author" content="Amaury Amal">
+
+<link rel="icon" href="/assets/img/favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="/assets/img/favicon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700&family=Inter:wght@400;500&family=JetBrains+Mono:wght@500&family=Playfair+Display:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/style.css?v=6">
+<script src="/assets/js/analytics.js" defer></script>
+<script defer src="https://cloud.umami.is/script.js" data-website-id="8a2aaf87-7640-4e18-a8b9-bfd973abfbca" data-domains="ada-s.com"></script>
+<script src="/assets/js/lead-magnet.js?v=2" defer></script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Vos tests passent : comment savoir si une automatisation IA ne cassera pas sur un cas imprévu ?",
+  "description": "Un code écrit par l'IA peut passer tous ses tests et rester faux. Quatre questions pour trouver les cas non testés avant qu'ils cassent en production.",
+  "datePublished": "2026-12-12",
+  "dateModified": "2026-12-12",
+  "inLanguage": "fr-FR",
+  "mainEntityOfPage": { "@type": "WebPage", "@id": "https://ada-s.com/blog/automatisation-ia-tests-passent-cas-imprevu.html" },
+  "author": {
+    "@type": "Person",
+    "name": "Amaury Amal",
+    "jobTitle": "Ingénieur process & automatisation IA",
+    "url": "https://ada-s.com/#qui",
+    "sameAs": ["https://www.linkedin.com/in/amaury-amal/", "https://www.youtube.com/@Amaury_Amal", "https://www.instagram.com/amaury.amal/", "https://www.tiktok.com/@amaury.amal", "https://amauryamal.substack.com"]
+  },
+  "publisher": { "@type": "Organization", "name": "ADA's Group", "url": "https://ada-s.com/" }
+}
+</script>
+</head>
+<body>
+
+<header class="entete">
+  <div class="wrap entete__in">
+    <a class="marque" href="/">
+      <img class="marque__img" src="/assets/img/logo-adas-group.png" alt="ADA&rsquo;S Group" width="506" height="240">
+    </a>
+    <nav class="nav">
+      <a href="/#programmes">Nos programmes</a>
+      <a href="/#qui">Qui&nbsp;?</a>
+      <a href="/masterclass">Masterclass</a>
+      <a href="/blog/">Blog</a>
+      <a href="/rdv">Prendre RDV</a>
+      <a class="btn btn--whatsapp" href="https://wa.me/33679341331?text=Bonjour%20Amaury%2C%20je%20viens%20du%20site%20ada-s.com." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg>Demander un avis</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap" style="padding-top:72px;padding-bottom:96px">
+  <article class="article">
+
+    <div class="article__meta mono">
+      <span><a href="/blog/" style="text-decoration:none">&larr; Blog</a></span>
+      <span><time datetime="2026-12-12">12 décembre 2026</time></span>
+      <span>Méthode</span>
+      <span>6 min</span>
+    </div>
+
+    <h1>Vos tests passent&nbsp;: comment savoir si une automatisation IA ne cassera pas sur un cas imprévu&nbsp;?</h1>
+    <p class="article__chapo">Des chercheurs de Nvidia ont mesuré qu&rsquo;un code écrit par l&rsquo;IA sur dix-sept passe tous ses tests et reste défaillant. Voici comment trouver, avant la mise en service, les cas que vos tests ne voient pas.</p>
+
+    <div class="article__corps">
+      <h2>De quoi parle-t-on&nbsp;?</h2>
+      <p>De plus en plus d&rsquo;entreprises confient à l&rsquo;IA l&rsquo;écriture d&rsquo;un petit programme ou d&rsquo;une automatisation&nbsp;: un script qui importe les commandes d&rsquo;un fournisseur, un workflow qui recopie des données d&rsquo;un outil à l&rsquo;autre, un calcul de prix. Avant de le mettre en service, on le teste sur quelques cas réels, et s&rsquo;il donne le bon résultat, on le valide.</p>
+      <p>Or une étude de chercheurs de Nvidia, relayée le 10 décembre 2026 par <a href="https://www.helpnetsecurity.com/2026/12/10/nvidia-ai-generated-cuda-kernels/" target="_blank" rel="noopener">Help Net Security</a>, montre les limites de ce réflexe. Les chercheurs ont fait écrire par huit modèles d&rsquo;IA des programmes de calcul très techniques, destinés aux cartes graphiques. Sur 2&nbsp;876 programmes acceptés par leur banc d&rsquo;essai, 170, soit 5,9&nbsp;%, présentaient pourtant un défaut confirmé. La moitié environ ne cassait que sur des données que les tests n&rsquo;avaient jamais utilisées, et les autres donnaient même le bon résultat sur les données qui déclenchaient le défaut. Dans l&rsquo;un des cas cités, un calcul débordait au-delà d&rsquo;une certaine longueur de texte, si bien que l&rsquo;ensemble du système plantait sur tous les textes plus longs testés ensuite. Les chercheurs résument ainsi leur constat&nbsp;: «&nbsp;Passing tests only tells you the code works on the inputs you tried&nbsp;», c&rsquo;est-à-dire que réussir les tests montre seulement que le code fonctionne sur les données essayées. Ces chiffres sont ceux rapportés par Help Net Security, et le <a href="https://arxiv.org/pdf/2612.06798" target="_blank" rel="noopener">texte de l&rsquo;étude</a> est disponible pour ceux qui veulent creuser.</p>
+
+      <h2>Comment savoir si une automatisation tiendra sur un cas imprévu&nbsp;?</h2>
+      <p><strong>Des tests réussis ne le garantissent pas, et demander à l&rsquo;IA d&rsquo;être prudente non plus. Avant la mise en service, listez avec l&rsquo;équipe qui fait la tâche les cas inhabituels qu&rsquo;elle rencontre, donnez-les à l&rsquo;IA comme spécifications dès le départ, faites chercher activement les données qui cassent, et placez autour de l&rsquo;automatisation un contrôle qui ne dépend pas d&rsquo;elle.</strong></p>
+
+      <h2>Pourquoi un test réussi ne suffit-il pas&nbsp;?</h2>
+      <p>Parce qu&rsquo;un test ne vérifie que ce qu&rsquo;on a choisi de lui montrer. L&rsquo;industrie connaît bien ce piège&nbsp;: une pièce peut être conforme sur le banc de contrôle et casser chez le client, lorsque le plan de contrôle ne mesure que les cotes qu&rsquo;on a pensé à mesurer, dans les conditions qu&rsquo;on a prévues. Le contrôle est alors bien fait, mais il est mal conçu, puisque l&rsquo;échantillon ne représente pas la réalité de l&rsquo;usage. Une automatisation testée sur les vingt derniers fichiers reçus se trouve exactement dans cette situation, car elle n&rsquo;a jamais vu le fichier du fournisseur qui n&rsquo;écrit qu&rsquo;une fois par an, ni la commande exceptionnellement longue.</p>
+      <p>L&rsquo;étude apporte un second enseignement, plus surprenant. Les chercheurs ont retiré la demande de rapidité, ajouté une consigne de sécurité et exigé un résultat juste pour toutes les tailles de données&nbsp;: aucune de ces consignes n&rsquo;a eu d&rsquo;effet mesurable prise seule, et même avec les trois réunies, 2,5&nbsp;% des programmes restaient défaillants. Demander à l&rsquo;IA de relire son propre travail n&rsquo;a pas mieux fonctionné, puisqu&rsquo;elle n&rsquo;a repéré qu&rsquo;environ un tiers des vrais défauts, en levant autant de fausses alertes. Le Lean management propose ici une réponse connue, le poka-yoke, ou détrompeur&nbsp;: plutôt que de compter sur la vigilance de celui qui travaille, on place un dispositif extérieur qui rend l&rsquo;erreur impossible ou immédiatement visible. Or les deux mesures qui ont réellement fonctionné dans l&rsquo;étude relèvent de cette logique. D&rsquo;une part, donner au départ les dimensions exactes des données a fait passer les défauts hors des cas testés de 2,7&nbsp;% à 1,1&nbsp;%. D&rsquo;autre part, un auditeur chargé de chercher activement les données qui cassent a ramené les programmes défaillants de 17 à 2 sur 157 pour l&rsquo;un des modèles.</p>
+
+      <h2>Comment préparer la mise en service, concrètement&nbsp;?</h2>
+      <p>Avant de valider une automatisation écrite par l&rsquo;IA, posez-vous ces quatre questions, dans l&rsquo;ordre.</p>
+      <ol>
+        <li><strong>Avez-vous listé, avec les personnes qui font la tâche aujourd&rsquo;hui, les cas inhabituels qu&rsquo;elles corrigent à la main&nbsp;?</strong> Non&nbsp;: allez les voir travailler et demandez-leur quels dossiers les font hésiter, ce que le Lean appelle un Gemba walk. Ces cas sont précisément ceux que vos tests ne contiennent pas. Oui&nbsp;: passez à la question 2.</li>
+        <li><strong>Ces cas, et les limites des données (longueur, format, valeurs vides, volumes extrêmes), figurent-ils dans la demande faite à l&rsquo;IA avant qu&rsquo;elle écrive l&rsquo;automatisation&nbsp;?</strong> Non&nbsp;: écrivez-les dans la spécification et faites refaire l&rsquo;automatisation, car c&rsquo;est le levier qui a le plus réduit les défauts dans l&rsquo;étude. Oui&nbsp;: passez à la question 3.</li>
+        <li><strong>Quelqu&rsquo;un, ou un outil, a-t-il cherché volontairement les données qui font casser l&rsquo;automatisation, au-delà des cas réels déjà passés&nbsp;?</strong> Non&nbsp;: construisez quelques fichiers piégés (une ligne de trop, un champ vide, un format inattendu) et faites-les passer avant la mise en service. Oui&nbsp;: passez à la question 4.</li>
+        <li><strong>Un contrôle extérieur à l&rsquo;automatisation signale-t-il une anomalie en production&nbsp;?</strong> Par exemple un rapprochement entre le nombre de lignes reçues et le nombre de lignes créées, ou un total recalculé dans l&rsquo;outil de destination. Non&nbsp;: mettez-le en place avant d&rsquo;arrêter le traitement manuel. Oui&nbsp;: l&rsquo;automatisation peut partir, et chaque anomalie remontée rejoint la liste de la question 1.</li>
+      </ol>
+      <p>Cette liste de cas inhabituels devient ainsi un document vivant&nbsp;: elle sert de spécification à la prochaine version, et elle évite de redécouvrir le même défaut chaque fois que l&rsquo;automatisation est modifiée.</p>
+
+      <h2>À quoi cela ressemble-t-il sur un cas concret&nbsp;?</h2>
+      <p>Prenons un cas type, pour illustrer la méthode&nbsp;: une PME de distribution qui reçoit chaque jour des fichiers de commandes de ses clients professionnels, ressaisis jusqu&rsquo;ici dans son logiciel de gestion. Elle fait écrire par l&rsquo;IA un script d&rsquo;import, le teste sur les fichiers du mois précédent, et tout passe. En allant voir les deux personnes qui faisaient la saisie, l&rsquo;équipe projet découvre pourtant trois cas qu&rsquo;aucun fichier du mois ne contenait&nbsp;: un client dont les références commencent par des zéros, un autre qui envoie ses quantités avec une virgule, et les commandes de fin d&rsquo;année, bien plus longues que les autres.</p>
+      <p>Ces trois cas sont ajoutés à la demande faite à l&rsquo;IA, puis l&rsquo;équipe prépare un fichier piégé pour chacun. Le premier fait apparaître le défaut&nbsp;: lues comme des nombres, les références perdent leurs zéros et ne correspondent plus à aucun article. Le script est corrigé avant la mise en service. Enfin, un rapprochement quotidien compare le nombre de lignes reçues et le nombre de lignes créées dans le logiciel, et envoie une alerte en cas d&rsquo;écart. Le jour où un nouveau client enverra un format que personne n&rsquo;a prévu, l&rsquo;écart sera visible le jour même, au lieu d&rsquo;apparaître dans une livraison incomplète.</p>
+
+      <h2>Questions fréquentes</h2>
+      <h3>Faut-il ajouter un agent IA qui relit le travail du premier&nbsp;?</h3>
+      <p>Il peut aider, à condition qu&rsquo;il cherche activement les cas qui cassent et que l&rsquo;on surveille s&rsquo;il contrôle encore. Nous détaillons comment le concevoir dans <a href="/blog/faut-il-agent-ia-pour-verifier-travail-autres-agents.html">Faut-il un agent IA pour vérifier le travail de vos autres agents&nbsp;?</a></p>
+      <h3>Une consigne de prudence dans le prompt ne suffit-elle pas&nbsp;?</h3>
+      <p>Dans l&rsquo;étude de Nvidia, aucune consigne seule n&rsquo;a eu d&rsquo;effet mesurable. Ce qui a fonctionné, ce sont des informations précises données au départ et un contrôle extérieur au modèle.</p>
+      <h3>Et si la tâche peut se décrire par une règle simple&nbsp;?</h3>
+      <p>Une règle écrite se teste plus facilement qu&rsquo;un agent, et ses cas limites se voient mieux. Nous expliquons comment trancher dans <a href="/blog/faut-il-agent-ia-ou-regle-ecrite-suffit.html">Faut-il un agent IA, ou une règle écrite suffit-elle&nbsp;?</a></p>
+      <h3>Que faire quand l&rsquo;automatisation échoue malgré tout en production&nbsp;?</h3>
+      <p>Chaque échec doit être relié à sa cause, puis corrigé dans la procédure plutôt que dans l&rsquo;urgence. Nous décrivons cette démarche dans <a href="/blog/ameliorer-agent-ia-sans-changer-de-modele.html">Comment améliorer un agent IA sans changer de modèle&nbsp;?</a></p>
+
+      <h2>À lire aussi</h2>
+      <ul>
+        <li><a href="/blog/faut-il-agent-ia-pour-verifier-travail-autres-agents.html">Faut-il un agent IA pour vérifier le travail de vos autres agents&nbsp;?</a></li>
+        <li><a href="/blog/ameliorer-agent-ia-sans-changer-de-modele.html">Comment améliorer un agent IA sans changer de modèle&nbsp;?</a></li>
+        <li><a href="/blog/integrer-nouveau-modele-ia-processus-existant.html">Comment intégrer un nouveau modèle d&rsquo;IA dans un processus existant&nbsp;?</a></li>
+      </ul>
+    </div>
+
+    <div class="fin-article">
+      <div>
+        <div class="mono">La suite</div>
+        <p>Vous préparez la mise en service d&rsquo;une automatisation et vous voulez savoir quels cas vos tests ne couvrent pas&nbsp;? Appelez Amaury ou écrivez-lui au <a href="tel:+33679341331">+33&nbsp;6&nbsp;79&nbsp;34&nbsp;13&nbsp;31</a> (<a href="https://wa.me/33679341331" target="_blank" rel="noopener">WhatsApp</a>)&nbsp;: en dix minutes, il vous dit par où il commencerait.</p>
+      </div>
+      <a class="btn" href="/rdv">Réserver 15 minutes &rarr;</a>
+    </div>
+
+
+  </article>
+</main>
+
+<footer class="pied">
+  <div class="wrap">
+    <div class="pied__grille">
+      <div>
+        <a class="marque" href="/">
+          <img class="marque__img marque__img--pied" src="/assets/img/logo-adas-group.png" alt="ADA&rsquo;S Group" width="506" height="240">
+        </a>
+        <p class="mono" style="margin-top:20px">Cabinet de conseil en organisation et méthodes</p>
+      </div>
+      <div>
+        <h4>Nous joindre</h4>
+        <ul>
+          <li><a href="/rdv">Prendre RDV</a></li>
+          <li><a href="mailto:amaury.amal@ada-s.com">amaury.amal@ada-s.com</a></li>
+          <li><a href="tel:+33679341331">+33 6 79 34 13 31</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Me suivre</h4>
+        <ul>
+          <li><a href="https://amauryamal.substack.com" target="_blank" rel="noopener">Substack</a></li>
+          <li><a href="https://forceclub.app" target="_blank" rel="noopener">Force Club</a></li>
+          <li><a href="/blog/">Blog</a></li>
+          <li><a href="https://www.linkedin.com/in/amaury-amal/" target="_blank" rel="noopener">LinkedIn</a></li>
+          <li><a href="https://www.youtube.com/@Amaury_Amal" target="_blank" rel="noopener">YouTube</a></li>
+          <li><a href="https://www.instagram.com/amaury.amal/" target="_blank" rel="noopener">Instagram</a></li>
+          <li><a href="https://www.tiktok.com/@amaury.amal" target="_blank" rel="noopener">TikTok</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="pied__bas mono">
+      <span>ADA&rsquo;S Group &middot; SASU &middot; Genève &middot; CH-FR</span>
+      <span><a href="/mentions-legales.html">Mentions légales</a></span>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

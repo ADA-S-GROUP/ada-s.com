@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+
+
+<title>Faut-il un agent IA, ou une règle écrite suffit-elle ? — ADA's Group</title>
+<meta name="description" content="Avant de construire un agent IA, vérifiez qu'une règle écrite ou un workflow ne suffit pas. Cinq questions, dans l'ordre, pour trancher étape par étape.">
+<link rel="canonical" href="https://ada-s.com/blog/faut-il-agent-ia-ou-regle-ecrite-suffit.html">
+
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://ada-s.com/blog/faut-il-agent-ia-ou-regle-ecrite-suffit.html">
+<meta property="og:site_name" content="ADA's Group">
+<meta property="og:title" content="Faut-il un agent IA, ou une règle écrite suffit-elle ?">
+<meta property="og:description" content="Avant de construire un agent IA, vérifiez qu'une règle écrite ou un workflow ne suffit pas. Cinq questions, dans l'ordre, pour trancher étape par étape.">
+<meta property="article:published_time" content="2026-12-10">
+<meta property="article:author" content="Amaury Amal">
+
+<link rel="icon" href="/assets/img/favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="/assets/img/favicon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700&family=Inter:wght@400;500&family=JetBrains+Mono:wght@500&family=Playfair+Display:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/style.css?v=6">
+<script src="/assets/js/analytics.js" defer></script>
+<script defer src="https://cloud.umami.is/script.js" data-website-id="8a2aaf87-7640-4e18-a8b9-bfd973abfbca" data-domains="ada-s.com"></script>
+<script src="/assets/js/lead-magnet.js?v=2" defer></script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Faut-il un agent IA, ou une règle écrite suffit-elle ?",
+  "description": "Avant de construire un agent IA, vérifiez qu'une règle écrite ou un workflow ne suffit pas. Cinq questions, dans l'ordre, pour trancher étape par étape.",
+  "datePublished": "2026-12-10",
+  "dateModified": "2026-12-10",
+  "inLanguage": "fr-FR",
+  "mainEntityOfPage": { "@type": "WebPage", "@id": "https://ada-s.com/blog/faut-il-agent-ia-ou-regle-ecrite-suffit.html" },
+  "author": {
+    "@type": "Person",
+    "name": "Amaury Amal",
+    "jobTitle": "Ingénieur process & automatisation IA",
+    "url": "https://ada-s.com/#qui",
+    "sameAs": ["https://www.linkedin.com/in/amaury-amal/", "https://www.youtube.com/@Amaury_Amal", "https://www.instagram.com/amaury.amal/", "https://www.tiktok.com/@amaury.amal", "https://amauryamal.substack.com"]
+  },
+  "publisher": { "@type": "Organization", "name": "ADA's Group", "url": "https://ada-s.com/" }
+}
+</script>
+</head>
+<body>
+
+<header class="entete">
+  <div class="wrap entete__in">
+    <a class="marque" href="/">
+      <img class="marque__img" src="/assets/img/logo-adas-group.png" alt="ADA&rsquo;S Group" width="506" height="240">
+    </a>
+    <nav class="nav">
+      <a href="/#programmes">Nos programmes</a>
+      <a href="/#qui">Qui&nbsp;?</a>
+      <a href="/masterclass">Masterclass</a>
+      <a href="/blog/">Blog</a>
+      <a href="/rdv">Prendre RDV</a>
+      <a class="btn btn--whatsapp" href="https://wa.me/33679341331?text=Bonjour%20Amaury%2C%20je%20viens%20du%20site%20ada-s.com." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg>Demander un avis</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap" style="padding-top:72px;padding-bottom:96px">
+  <article class="article">
+
+    <div class="article__meta mono">
+      <span><a href="/blog/" style="text-decoration:none">&larr; Blog</a></span>
+      <span><time datetime="2026-12-10">10 décembre 2026</time></span>
+      <span>Méthode</span>
+      <span>6 min</span>
+    </div>
+
+    <h1>Faut-il un agent IA, ou une règle écrite suffit-elle&nbsp;?</h1>
+    <p class="article__chapo">Beaucoup d&rsquo;entreprises se demandent quel agent d&rsquo;IA construire avant de s&rsquo;être demandé si un agent est nécessaire. Voici comment trancher, étape par étape, entre une règle écrite, un workflow et un agent.</p>
+
+    <div class="article__corps">
+      <h2>De quoi parle-t-on&nbsp;?</h2>
+      <p>Un agent d&rsquo;IA est un modèle de langage auquel on confie une tâche complète, avec des outils et des instructions. Une règle écrite, à l&rsquo;inverse, décrit une décision qui ne varie pas&nbsp;: si la facture vient de tel fournisseur, alors elle va dans tel dossier. Elle se programme dans un workflow (n8n, Make, les automatisations de votre CRM) ou dans quelques lignes de code, et elle donne toujours le même résultat pour la même entrée.</p>
+      <p>Or, le 7 décembre 2026, Anthropic, l&rsquo;éditeur de Claude, a publié la méthode que ses propres équipes suivent pour mener un projet d&rsquo;agent jusqu&rsquo;à la production&nbsp;: <a href="https://claude.com/blog/how-anthropics-engineers-turn-ideas-into-ai-agents" target="_blank" rel="noopener">How Anthropic&rsquo;s engineers turn ideas into AI agents</a>. Sa recommandation la plus reprise tient en une phrase&nbsp;: «&nbsp;Where deterministic rules are enough, we recommend writing code&nbsp;», autrement dit, là où des règles fixes suffisent, écrivez du code. Le guide cite même comme erreur fréquente le fait de construire un agent pour un travail qui se révèle entièrement déterministe une fois les règles écrites. C&rsquo;est donc un éditeur d&rsquo;IA qui conseille à ses clients de vérifier d&rsquo;abord qu&rsquo;ils n&rsquo;ont pas besoin de lui.</p>
+
+      <h2>Comment savoir si une règle écrite suffit&nbsp;?</h2>
+      <p><strong>Écrivez d&rsquo;abord la procédure, étape par étape, après avoir observé comment la tâche se fait vraiment. Chaque étape qui s&rsquo;écrit sous la forme «&nbsp;si ceci, alors cela&nbsp;» relève d&rsquo;une règle ou d&rsquo;un workflow&nbsp;; l&rsquo;agent ne se justifie que pour les étapes qui demandent un jugement et dont le résultat peut être vérifié.</strong></p>
+
+      <h2>Pourquoi la question se pose-t-elle après la procédure, et pas avant&nbsp;?</h2>
+      <p>Parce que tant que la tâche n&rsquo;est pas décrite, on ne sait pas quelle part demande réellement du jugement. Une tâche paraît souvent «&nbsp;intelligente&nbsp;» tant qu&rsquo;elle vit dans la tête de la personne qui la fait. Une fois écrite, une grande partie se ramène à des règles simples, et l&rsquo;agent ne garde que les quelques étapes où il faut lire, interpréter ou s&rsquo;adapter.</p>
+      <p>L&rsquo;industrie raisonne ainsi depuis longtemps. Avant d&rsquo;automatiser un poste, on va le voir sur le terrain (c&rsquo;est le Gemba walk du Lean management), on décrit le mode opératoire, puis on choisit pour chaque geste le moyen le plus simple qui le rend fiable. Un détrompeur, ce que le Lean appelle un poka-yoke, coûte moins cher qu&rsquo;un robot et ne se trompe jamais&nbsp;: il rend l&rsquo;erreur impossible au lieu de la corriger. Appliqué aux flux d&rsquo;information, ce principe donne la même hiérarchie&nbsp;: une règle quand c&rsquo;est possible, un agent quand c&rsquo;est nécessaire, un humain quand le risque l&rsquo;exige.</p>
+      <p>Le guide d&rsquo;Anthropic ajoute un point qui rejoint cette logique&nbsp;: écrire les critères d&rsquo;acceptation avec les équipes qui valideront le résultat, avant de construire. Selon lui, le seuil convenu conditionne la mise en service, et rien n&rsquo;empêche l&rsquo;agent de le dépasser ensuite. Définir ce qui fait qu&rsquo;un résultat est bon oblige, une fois encore, à décrire la tâche avant de choisir l&rsquo;outil.</p>
+
+      <h2>Comment trancher, étape par étape&nbsp;?</h2>
+      <p>Prenez la procédure de la tâche, puis posez-vous ces cinq questions, dans l&rsquo;ordre.</p>
+      <ol>
+        <li><strong>La procédure est-elle écrite, après avoir observé comment la tâche se fait réellement&nbsp;?</strong> Non&nbsp;: commencez par là, car vous ne pouvez pas encore savoir ce qui demande un agent. Oui&nbsp;: passez à la question 2, étape par étape.</li>
+        <li><strong>Cette étape peut-elle s&rsquo;écrire sous la forme «&nbsp;si ceci, alors cela&nbsp;», sans exception&nbsp;?</strong> Oui&nbsp;: c&rsquo;est une règle, confiez-la à un workflow ou à un script. Non&nbsp;: passez à la question 3.</li>
+        <li><strong>L&rsquo;étape demande-t-elle vraiment un jugement, par exemple lire un document rédigé librement, naviguer dans une interface qui change ou traiter un cas jamais vu&nbsp;?</strong> Non&nbsp;: il manque une règle à votre procédure, revenez à la question 2 et écrivez-la. Oui&nbsp;: passez à la question 4.</li>
+        <li><strong>Le résultat de l&rsquo;agent peut-il être vérifié par une règle simple&nbsp;?</strong> Par exemple&nbsp;: le fichier existe, le montant est présent, le nom suit le format prévu. Non&nbsp;: gardez un humain sur cette étape, ou définissez d&rsquo;abord ce contrôle. Oui&nbsp;: passez à la question 5.</li>
+        <li><strong>Les critères d&rsquo;acceptation ont-ils été écrits avec la personne qui validera le résultat&nbsp;?</strong> Non&nbsp;: écrivez-les avant de construire. Oui&nbsp;: construisez l&rsquo;agent pour cette étape seulement, et faites-le tourner en parallèle de la méthode actuelle avant de basculer.</li>
+      </ol>
+      <p>Au bout de l&rsquo;arbre, on obtient le plus souvent une procédure dont la majorité des étapes sont des règles, avec un agent sur une ou deux étapes précises et un contrôle simple à la sortie.</p>
+
+      <h2>À quoi cela ressemble-t-il sur un cas concret&nbsp;?</h2>
+      <p>Prenons une tâche que nous avons mise en place pour nous-mêmes&nbsp;: récupérer chaque dimanche les factures de nos fournisseurs, Microsoft d&rsquo;abord, puis SFR. Un agent «&nbsp;qui récupère les factures&nbsp;» n&rsquo;y arrive pas tant qu&rsquo;on ne lui a pas montré comment faire, car chaque espace client est différent. Nous avons donc commencé par la procédure, fournisseur par fournisseur, avant de la confier à une tâche planifiée.</p>
+      <p>Si l&rsquo;on passe cette tâche dans l&rsquo;arbre, elle se découpe nettement. Déclencher la tâche le dimanche, nommer le fichier selon un format fixe et le ranger dans le dossier du mois sont des règles&nbsp;: aucune n&rsquo;a besoin d&rsquo;un modèle de langage. En revanche, se connecter à un espace client et y retrouver la bonne facture demande de s&rsquo;adapter à une interface que l&rsquo;éditeur peut modifier sans prévenir, et c&rsquo;est là qu&rsquo;un agent a sa place. Enfin, le contrôle de sortie reste une règle&nbsp;: une facture par fournisseur et par mois doit se trouver dans le dossier, sinon la tâche le signale.</p>
+      <p>Le même raisonnement s&rsquo;applique ailleurs dans notre propre organisation. Le catalogue des sources de nos contenus est reconstruit par un petit script, et la règle qui empêche nos articles en préparation d&rsquo;être mis en ligne est une simple ligne de configuration. Ni l&rsquo;un ni l&rsquo;autre n&rsquo;a besoin d&rsquo;IA, et c&rsquo;est précisément pour cela qu&rsquo;ils sont fiables.</p>
+
+      <h2>Questions fréquentes</h2>
+      <h3>Un workflow sans IA n&rsquo;est-il pas dépassé&nbsp;?</h3>
+      <p>Non, car il fait exactement ce qu&rsquo;on lui a décrit, au même coût à chaque exécution et sans variation. Pour une étape purement déterministe, c&rsquo;est la solution la plus fiable et la moins chère. Nous détaillons la question du coût dans <a href="/blog/reduire-cout-ia-entreprise.html">Comment réduire le coût de l&rsquo;IA dans votre entreprise&nbsp;?</a></p>
+      <h3>Par quelles tâches commencer&nbsp;?</h3>
+      <p>Par celles qui reviennent souvent, qui coûtent du temps et dont la procédure peut s&rsquo;écrire. Nous proposons une méthode de priorisation dans <a href="/blog/quelles-taches-automatiser-en-priorite.html">Quelles tâches automatiser en priorité dans votre entreprise&nbsp;?</a></p>
+      <h3>Faut-il un second agent pour contrôler le premier&nbsp;?</h3>
+      <p>Pas avant d&rsquo;avoir vérifié si une règle simple peut faire ce contrôle, comme à la question 4. Nous développons ce point dans <a href="/blog/faut-il-agent-ia-pour-verifier-travail-autres-agents.html">Faut-il un agent IA pour vérifier le travail de vos autres agents&nbsp;?</a></p>
+      <h3>Et si l&rsquo;agent rate des tâches une fois en place&nbsp;?</h3>
+      <p>Regardez d&rsquo;abord la procédure qu&rsquo;il suit avant d&rsquo;accuser le modèle. Nous expliquons comment dans <a href="/blog/ameliorer-agent-ia-sans-changer-de-modele.html">Comment améliorer un agent IA sans changer de modèle&nbsp;?</a></p>
+
+      <h2>À lire aussi</h2>
+      <ul>
+        <li><a href="/blog/quelles-taches-automatiser-en-priorite.html">Quelles tâches automatiser en priorité dans votre entreprise&nbsp;?</a></li>
+        <li><a href="/blog/faut-il-agent-ia-pour-verifier-travail-autres-agents.html">Faut-il un agent IA pour vérifier le travail de vos autres agents&nbsp;?</a></li>
+        <li><a href="/blog/ameliorer-agent-ia-sans-changer-de-modele.html">Comment améliorer un agent IA sans changer de modèle&nbsp;?</a></li>
+        <li><a href="/blog/ia-pme-comment-choisir-projets-a-lancer.html">IA en PME&nbsp;: comment choisir les trois projets à lancer parmi trente&nbsp;?</a></li>
+      </ul>
+    </div>
+
+    <div class="fin-article">
+      <div>
+        <div class="mono">La suite</div>
+        <p>Vous hésitez entre un agent IA et un simple workflow pour une tâche précise&nbsp;? Appelez Amaury ou écrivez-lui au <a href="tel:+33679341331">+33&nbsp;6&nbsp;79&nbsp;34&nbsp;13&nbsp;31</a> (<a href="https://wa.me/33679341331" target="_blank" rel="noopener">WhatsApp</a>)&nbsp;: en dix minutes, il vous dit quelles étapes il confierait à une règle et lesquelles à un agent.</p>
+      </div>
+      <a class="btn" href="/rdv">Réserver 15 minutes &rarr;</a>
+    </div>
+
+
+  </article>
+</main>
+
+<footer class="pied">
+  <div class="wrap">
+    <div class="pied__grille">
+      <div>
+        <a class="marque" href="/">
+          <img class="marque__img marque__img--pied" src="/assets/img/logo-adas-group.png" alt="ADA&rsquo;S Group" width="506" height="240">
+        </a>
+        <p class="mono" style="margin-top:20px">Cabinet de conseil en organisation et méthodes</p>
+      </div>
+      <div>
+        <h4>Nous joindre</h4>
+        <ul>
+          <li><a href="/rdv">Prendre RDV</a></li>
+          <li><a href="mailto:amaury.amal@ada-s.com">amaury.amal@ada-s.com</a></li>
+          <li><a href="tel:+33679341331">+33 6 79 34 13 31</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Me suivre</h4>
+        <ul>
+          <li><a href="https://amauryamal.substack.com" target="_blank" rel="noopener">Substack</a></li>
+          <li><a href="https://forceclub.app" target="_blank" rel="noopener">Force Club</a></li>
+          <li><a href="/blog/">Blog</a></li>
+          <li><a href="https://www.linkedin.com/in/amaury-amal/" target="_blank" rel="noopener">LinkedIn</a></li>
+          <li><a href="https://www.youtube.com/@Amaury_Amal" target="_blank" rel="noopener">YouTube</a></li>
+          <li><a href="https://www.instagram.com/amaury.amal/" target="_blank" rel="noopener">Instagram</a></li>
+          <li><a href="https://www.tiktok.com/@amaury.amal" target="_blank" rel="noopener">TikTok</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="pied__bas mono">
+      <span>ADA&rsquo;S Group &middot; SASU &middot; Genève &middot; CH-FR</span>
+      <span><a href="/mentions-legales.html">Mentions légales</a></span>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
