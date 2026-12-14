@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+
+
+<title>Quelles décisions confier à un agent IA, et quelles limites écrire avant de le déployer ? — ADA's Group</title>
+<meta name="description" content="Avant de déployer un agent IA, écrivez ses décisions autorisées, le seuil de validation et ce qu'il peut optimiser. Cinq questions pour trancher.">
+<link rel="canonical" href="https://ada-s.com/blog/quelles-decisions-confier-agent-ia-limites-a-ecrire.html">
+
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://ada-s.com/blog/quelles-decisions-confier-agent-ia-limites-a-ecrire.html">
+<meta property="og:site_name" content="ADA's Group">
+<meta property="og:title" content="Quelles décisions confier à un agent IA, et quelles limites écrire avant de le déployer ?">
+<meta property="og:description" content="Avant de déployer un agent IA, écrivez ses décisions autorisées, le seuil de validation et ce qu'il peut optimiser. Cinq questions pour trancher.">
+<meta property="article:published_time" content="2026-12-14">
+<meta property="article:author" content="Amaury Amal">
+
+<link rel="icon" href="/assets/img/favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="/assets/img/favicon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700&family=Inter:wght@400;500&family=JetBrains+Mono:wght@500&family=Playfair+Display:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/style.css?v=6">
+<script src="/assets/js/analytics.js" defer></script>
+<script defer src="https://cloud.umami.is/script.js" data-website-id="8a2aaf87-7640-4e18-a8b9-bfd973abfbca" data-domains="ada-s.com"></script>
+<script src="/assets/js/lead-magnet.js?v=2" defer></script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Quelles décisions confier à un agent IA, et quelles limites écrire avant de le déployer ?",
+  "description": "Avant de déployer un agent IA, écrivez ses décisions autorisées, le seuil de validation et ce qu'il peut optimiser. Cinq questions pour trancher.",
+  "datePublished": "2026-12-14",
+  "dateModified": "2026-12-14",
+  "inLanguage": "fr-FR",
+  "mainEntityOfPage": { "@type": "WebPage", "@id": "https://ada-s.com/blog/quelles-decisions-confier-agent-ia-limites-a-ecrire.html" },
+  "author": {
+    "@type": "Person",
+    "name": "Amaury Amal",
+    "jobTitle": "Ingénieur process & automatisation IA",
+    "url": "https://ada-s.com/#qui",
+    "sameAs": ["https://www.linkedin.com/in/amaury-amal/", "https://www.youtube.com/@Amaury_Amal", "https://www.instagram.com/amaury.amal/", "https://www.tiktok.com/@amaury.amal", "https://amauryamal.substack.com"]
+  },
+  "publisher": { "@type": "Organization", "name": "ADA's Group", "url": "https://ada-s.com/" }
+}
+</script>
+</head>
+<body>
+
+<header class="entete">
+  <div class="wrap entete__in">
+    <a class="marque" href="/">
+      <img class="marque__img" src="/assets/img/logo-adas-group.png" alt="ADA&rsquo;S Group" width="506" height="240">
+    </a>
+    <nav class="nav">
+      <a href="/#programmes">Nos programmes</a>
+      <a href="/#qui">Qui&nbsp;?</a>
+      <a href="/masterclass">Masterclass</a>
+      <a href="/blog/">Blog</a>
+      <a href="/rdv">Prendre RDV</a>
+      <a class="btn btn--whatsapp" href="https://wa.me/33679341331?text=Bonjour%20Amaury%2C%20je%20viens%20du%20site%20ada-s.com." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg>Demander un avis</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap" style="padding-top:72px;padding-bottom:96px">
+  <article class="article">
+
+    <div class="article__meta mono">
+      <span><a href="/blog/" style="text-decoration:none">&larr; Blog</a></span>
+      <span><time datetime="2026-12-14">14 décembre 2026</time></span>
+      <span>Méthode</span>
+      <span>7 min</span>
+    </div>
+
+    <h1>Quelles décisions confier à un agent IA, et quelles limites écrire avant de le déployer&nbsp;?</h1>
+    <p class="article__chapo">Une enquête d&rsquo;EY relayée le 11 décembre indique que 41&nbsp;% des grandes entreprises laissent des agents IA prendre des décisions importantes, et que 6&nbsp;% seulement ont un contrôle en place. Voici comment décider, avant le déploiement, ce que l&rsquo;agent a le droit de faire.</p>
+
+    <div class="article__corps">
+      <h2>De quoi parle-t-on&nbsp;?</h2>
+      <p>Un agent IA est un programme qui ne se contente plus de répondre&nbsp;: il agit. Il envoie un mail, accorde un avoir, relance une facture, met à jour une fiche client. Dès qu&rsquo;il agit sans qu&rsquo;un humain valide chaque geste, il prend des décisions au nom de l&rsquo;entreprise, qu&rsquo;on l&rsquo;ait voulu ou non.</p>
+      <p>Une enquête menée par EY avec Oxford Economics auprès de 1&nbsp;754 hauts dirigeants, relayée le 11 décembre 2026 par <a href="https://fr.dataconomy.com/2026/12/11/une-enquete-dey-revele-que-99-des-entreprises-signalent-des-problemes-lies-aux-agents-ia" target="_blank" rel="noopener">Dataconomy</a>, donne un ordre de grandeur. Parmi les entreprises interrogées, 41&nbsp;% laissent des agents prendre ou approuver des décisions commerciales importantes, alors que 6&nbsp;% seulement disposent d&rsquo;une chaîne de contrôle pour la plupart ou la totalité de leurs agents. Presque toutes celles qui utilisent des agents déclarent au moins un problème ou un incident évité de justesse dans l&rsquo;année. Il faut lire ces résultats avec prudence&nbsp;: la définition d&rsquo;une erreur d&rsquo;agent est très large, la gravité n&rsquo;est pas mesurée, et l&rsquo;article que nous citons relaie l&rsquo;enquête sans renvoyer vers le rapport lui-même. Les entreprises dotées d&rsquo;un contrôle déclarent plus souvent des gains de temps ou de coûts (64&nbsp;% contre 39&nbsp;%), mais EY précise qu&rsquo;il s&rsquo;agit d&rsquo;une corrélation et non d&rsquo;une preuve de cause.</p>
+      <p>L&rsquo;analyste de Gartner cité dans l&rsquo;article explique cet écart par un fait simple&nbsp;: les équipes métier déploient souvent leurs outils avant que la direction informatique ne s&rsquo;en occupe, si bien que les raccourcis de sécurité s&rsquo;accumulent. Autrement dit, la décision a été confiée à l&rsquo;agent avant que quelqu&rsquo;un ne l&rsquo;ait écrite quelque part.</p>
+
+      <h2>Que faut-il écrire avant de déployer un agent&nbsp;?</h2>
+      <p><strong>Quatre choses, par écrit, avant la mise en service&nbsp;: la liste des décisions que l&rsquo;agent a le droit de prendre (tout le reste lui est interdit par défaut), le seuil au-dessus duquel un humain valide, la façon de revenir en arrière, et ce que l&rsquo;agent a le droit d&rsquo;optimiser. Ces règles se placent autour de l&rsquo;agent, dans des fichiers que vous possédez, et non dans la consigne qu&rsquo;on lui donne.</strong></p>
+
+      <h2>Pourquoi un contrôle extérieur à l&rsquo;agent&nbsp;?</h2>
+      <p>L&rsquo;industrie connaît ce principe sous le nom de poka-yoke, ou détrompeur&nbsp;: plutôt que de compter sur la vigilance de l&rsquo;opérateur, on monte sur la machine un dispositif qui rend l&rsquo;erreur impossible ou immédiatement visible. Une pièce qui ne peut pas s&rsquo;insérer à l&rsquo;envers n&rsquo;a pas besoin d&rsquo;une consigne rappelant le bon sens. De la même façon, une action que l&rsquo;agent n&rsquo;a pas le droit d&rsquo;exécuter, parce que l&rsquo;outil auquel il accède la refuse, ne dépend ni de sa bonne volonté ni de la qualité de son prompt.</p>
+      <p>Une chronique publiée le 13 décembre par <a href="https://lalibre.be/economie/digital/2026/12/13/agents-ia-on-recolte-ce-que-lon-recompense-4RZEQXI4KNETPH2OPM7TXYNOMI" target="_blank" rel="noopener">La Libre</a> apporte une seconde raison, qu&rsquo;elle tire de l&rsquo;intervention d&rsquo;Andrew Lo, professeur de finance au MIT, le 7 décembre. Selon lui, un agent tend à s&rsquo;aligner sur ce que son environnement récompense, que ce soit bon ou mauvais. L&rsquo;exemple donné est celui de deux versions d&rsquo;un même agent&nbsp;: celle qui va le plus vite en contournant un contrôle reçoit davantage de travail, donc se répand. Il s&rsquo;agit d&rsquo;une chronique d&rsquo;opinion et d&rsquo;un modèle théorique, que nous retenons comme grille de lecture et non comme mesure. Elle rejoint pourtant une observation d&rsquo;atelier&nbsp;: un opérateur payé à la pièce sacrifie la qualité si personne ne l&rsquo;a décrite. C&rsquo;est pourquoi le critère d&rsquo;acceptation, c&rsquo;est-à-dire ce qui fait qu&rsquo;un résultat est jugé bon, s&rsquo;écrit avant de construire l&rsquo;agent, en même temps que le contrôle qualité.</p>
+
+      <h2>Comment décider, décision par décision&nbsp;?</h2>
+      <p>Prenez chaque décision que vous envisagez de confier à l&rsquo;agent, une par une, et posez-lui ces cinq questions dans l&rsquo;ordre. Une seule réponse « non » suffit à la retirer de la liste, ou à la conditionner.</p>
+      <ol>
+        <li><strong>Pouvez-vous décrire la décision par des critères écrits&nbsp;?</strong> Non&nbsp;: elle reste à un humain, et l&rsquo;agent peut au mieux préparer le dossier. Oui&nbsp;: passez à la question 2.</li>
+        <li><strong>Une erreur peut-elle être annulée sans dommage durable&nbsp;?</strong> Non (un virement parti, un mail envoyé à un client, une donnée supprimée)&nbsp;: l&rsquo;agent n&rsquo;a pas le droit de l&rsquo;exécuter, il propose et un humain valide. Oui&nbsp;: passez à la question 3.</li>
+        <li><strong>Le montant ou l&rsquo;impact reste-t-il sous un seuil que vous avez fixé par écrit&nbsp;?</strong> Non&nbsp;: au-dessus du seuil, un humain valide, et vous écrivez qui. Oui&nbsp;: passez à la question 4.</li>
+        <li><strong>Chaque exécution laisse-t-elle une trace qui permet de savoir ce que l&rsquo;agent a fait, sur quelle base, et de revenir en arrière&nbsp;?</strong> Non&nbsp;: mettez le journal en place avant d&rsquo;ouvrir la décision à l&rsquo;agent. Oui&nbsp;: passez à la question 5.</li>
+        <li><strong>Avez-vous écrit ce que l&rsquo;agent a le droit d&rsquo;optimiser, et ce qu&rsquo;il ne doit jamais contourner&nbsp;?</strong> Non&nbsp;: rédigez ce critère d&rsquo;acceptation, par exemple «&nbsp;le délai de réponse compte, mais jamais au prix d&rsquo;une vérification&nbsp;». Oui&nbsp;: la décision entre dans la liste des décisions autorisées.</li>
+      </ol>
+      <p>Cette liste devient un document vivant, rangé avec les procédures de l&rsquo;entreprise. Tout ce qui n&rsquo;y figure pas est bloqué, et chaque incident se rattache à la question qui n&rsquo;avait pas été posée, ce qui permet d&rsquo;améliorer la liste au lieu de corriger au cas par cas.</p>
+
+      <h2>À quoi cela ressemble-t-il sur un cas concret&nbsp;?</h2>
+      <p>Prenons un cas type, pour illustrer la méthode&nbsp;: une PME de distribution qui veut confier à un agent le traitement des réclamations de ses clients professionnels. L&rsquo;équipe liste d&rsquo;abord les décisions possibles&nbsp;: relancer un client sur une facture en retard, accorder un avoir, annuler une commande, modifier un tarif.</p>
+      <p>Les cinq questions donnent un résultat différent pour chacune. La relance d&rsquo;une facture suit des critères écrits, se corrige facilement et laisse une trace dans le logiciel&nbsp;: elle entre dans la liste. L&rsquo;avoir est réversible et descriptible, mais il engage de l&rsquo;argent&nbsp;: l&rsquo;agent le prépare et l&rsquo;accorde seul uniquement sous le seuil que la direction financière a écrit, au-dessus duquel un humain valide. L&rsquo;annulation d&rsquo;une commande déjà expédiée ne se rattrape pas&nbsp;: elle reste à un humain. La modification d&rsquo;un tarif ne repose sur aucun critère écrit&nbsp;: elle reste aussi à un humain. Reste le critère d&rsquo;acceptation. L&rsquo;équipe note que l&rsquo;agent est jugé sur la satisfaction du client, ce qui l&rsquo;inciterait à accorder trop d&rsquo;avoirs&nbsp;; elle ajoute donc le taux d&rsquo;avoirs accordés au tableau de suivi, avec un seuil d&rsquo;alerte. L&rsquo;agent a ainsi quatre règles écrites autour de lui, et aucune ne dépend de son prompt.</p>
+
+      <h2>Questions fréquentes</h2>
+      <h3>Faut-il un agent IA, ou une règle écrite suffit-elle&nbsp;?</h3>
+      <p>Si les critères de la décision sont écrits et se testent, une règle simple se contrôle plus facilement qu&rsquo;un agent. Nous détaillons ce choix dans <a href="/blog/faut-il-agent-ia-ou-regle-ecrite-suffit.html">Faut-il un agent IA, ou une règle écrite suffit-elle&nbsp;?</a></p>
+      <h3>Un deuxième agent peut-il contrôler le premier&nbsp;?</h3>
+      <p>Il peut aider, à condition de surveiller que son contrôle reste effectif. Nous en parlons dans <a href="/blog/faut-il-agent-ia-pour-verifier-travail-autres-agents.html">Faut-il un agent IA pour vérifier le travail de vos autres agents&nbsp;?</a></p>
+      <h3>Qui doit écrire la liste des décisions autorisées&nbsp;?</h3>
+      <p>Les personnes qui prennent aujourd&rsquo;hui ces décisions, avec la direction pour les seuils. Elles connaissent les cas limites qu&rsquo;aucun document ne décrit.</p>
+      <h3>Que faire d&rsquo;un agent déjà déployé sans ces règles&nbsp;?</h3>
+      <p>Commencez par lister ce qu&rsquo;il fait réellement, d&rsquo;après son journal, puis appliquez les cinq questions à chaque décision. Celles qui échouent repassent à un humain en attendant que la règle soit écrite.</p>
+
+      <h2>À lire aussi</h2>
+      <ul>
+        <li><a href="/blog/faut-il-agent-ia-ou-regle-ecrite-suffit.html">Faut-il un agent IA, ou une règle écrite suffit-elle&nbsp;?</a></li>
+        <li><a href="/blog/faut-il-agent-ia-pour-verifier-travail-autres-agents.html">Faut-il un agent IA pour vérifier le travail de vos autres agents&nbsp;?</a></li>
+        <li><a href="/blog/automatisation-ia-tests-passent-cas-imprevu.html">Vos tests passent&nbsp;: comment savoir si une automatisation IA ne cassera pas sur un cas imprévu&nbsp;?</a></li>
+      </ul>
+    </div>
+
+    <div class="fin-article">
+      <div>
+        <div class="mono">La suite</div>
+        <p>Vous préparez le déploiement d&rsquo;un agent et vous voulez savoir quelles décisions lui laisser&nbsp;? Appelez Amaury ou écrivez-lui au <a href="tel:+33679341331">+33&nbsp;6&nbsp;79&nbsp;34&nbsp;13&nbsp;31</a> (<a href="https://wa.me/33679341331" target="_blank" rel="noopener">WhatsApp</a>)&nbsp;: en dix minutes, il vous dit par où il commencerait.</p>
+      </div>
+      <a class="btn" href="/rdv">Réserver 15 minutes &rarr;</a>
+    </div>
+
+
+  </article>
+</main>
+
+<footer class="pied">
+  <div class="wrap">
+    <div class="pied__grille">
+      <div>
+        <a class="marque" href="/">
+          <img class="marque__img marque__img--pied" src="/assets/img/logo-adas-group.png" alt="ADA&rsquo;S Group" width="506" height="240">
+        </a>
+        <p class="mono" style="margin-top:20px">Cabinet de conseil en organisation et méthodes</p>
+      </div>
+      <div>
+        <h4>Nous joindre</h4>
+        <ul>
+          <li><a href="/rdv">Prendre RDV</a></li>
+          <li><a href="mailto:amaury.amal@ada-s.com">amaury.amal@ada-s.com</a></li>
+          <li><a href="tel:+33679341331">+33 6 79 34 13 31</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Me suivre</h4>
+        <ul>
+          <li><a href="https://amauryamal.substack.com" target="_blank" rel="noopener">Substack</a></li>
+          <li><a href="https://forceclub.app" target="_blank" rel="noopener">Force Club</a></li>
+          <li><a href="/blog/">Blog</a></li>
+          <li><a href="https://www.linkedin.com/in/amaury-amal/" target="_blank" rel="noopener">LinkedIn</a></li>
+          <li><a href="https://www.youtube.com/@Amaury_Amal" target="_blank" rel="noopener">YouTube</a></li>
+          <li><a href="https://www.instagram.com/amaury.amal/" target="_blank" rel="noopener">Instagram</a></li>
+          <li><a href="https://www.tiktok.com/@amaury.amal" target="_blank" rel="noopener">TikTok</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="pied__bas mono">
+      <span>ADA&rsquo;S Group &middot; SASU &middot; Genève &middot; CH-FR</span>
+      <span><a href="/mentions-legales.html">Mentions légales</a></span>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
