@@ -22,7 +22,7 @@
   </url>
   <url>
     <loc>https://ada-s.com/experts/</loc>
-    <lastmod>2026-10-01</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
@@ -244,8 +244,43 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://ada-s.com/blog/que-faut-il-ecrire-avant-de-laisser-agent-ia-travailler-seul.html</loc>
+    <lastmod>2026-12-15</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://ada-s.com/blog/quelles-decisions-confier-agent-ia-limites-a-ecrire.html</loc>
+    <lastmod>2026-12-14</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://ada-s.com/blog/faut-il-agent-ia-ou-regle-ecrite-suffit.html</loc>
     <lastmod>2026-12-10</lastmod>
     <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://ada-s.com/blog/qui-peut-modifier-les-procedures-suivies-par-votre-ia.html</loc>
+    <lastmod>2026-12-16</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://ada-s.com/blog/que-faut-il-cadrer-dans-un-process-avant-de-le-confier-a-des-agents-ia.html</loc>
+    <lastmod>2026-12-17</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://ada-s.com/blog/ia-gain-de-temps-sur-une-tache-pourquoi-entreprise-ne-le-voit-pas.html</loc>
+    <lastmod>2026-12-18</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://ada-s.com/ia-cabinet-comptable</loc>
+    <lastmod>2026-12-18</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://ada-s.com/notre-pratique-de-claude</loc>
+    <lastmod>2026-12-18</lastmod>
+    <priority>0.8</priority>
   </url>
 </urlset>

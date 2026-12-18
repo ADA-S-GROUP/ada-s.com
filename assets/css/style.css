@@ -636,3 +636,71 @@ a.carte:hover{ border-color:var(--encre); }
   .experts-cartes,.chantiers{ grid-template-columns:1fr; }
   .certif{ grid-template-columns:1fr; gap:16px; padding:24px; }
 }
+
+/* ---------- Accueil : titre et programme phare (18/12/2026) ---------- */
+
+.hero--accueil h1{ font-size:clamp(36px,5.2vw,68px); max-width:18ch; }
+
+.carte--phare{
+  border:2px solid var(--encre);
+  padding:40px;
+  margin-bottom:16px;
+}
+.carte--phare .carte__tete{ justify-content:flex-start; }
+.carte--phare h3{ font-size:clamp(24px,3vw,34px); line-height:1.05; max-width:24ch; }
+.carte--phare p{ font-size:17px; max-width:62ch; }
+.carte--phare .carte__pied{ display:flex; flex-wrap:wrap; gap:12px; }
+.etiquette--pleine{ background:var(--encre); color:var(--papier); }
+.etiquette--pleine::before{ background:var(--papier); }
+
+.offres--petites{ grid-template-columns:repeat(4,1fr); }
+.offres--petites .carte{ padding:24px; }
+.offres--petites .carte__nom{ font-size:19px; margin-top:8px; }
+.offres--petites .carte h3{ font-size:16px; margin-top:14px; }
+.offres--petites .carte p{ font-size:14px; }
+.offres--petites .carte__pied{ padding-top:20px; }
+
+/* ---------- Texte sur toute la largeur, en colonnes ---------- */
+
+.colonnes{ display:grid; grid-template-columns:repeat(3,1fr); gap:32px; }
+.colonnes p{ margin:0; color:var(--acier-700); font-size:16px; line-height:1.65; }
+.colonnes--2{ grid-template-columns:repeat(2,1fr); }
+.titre-section{ font-size:clamp(28px,4vw,44px); line-height:1; margin:0 0 32px; max-width:24ch; }
+
+.barreau__actions{ margin-top:24px; display:flex; flex-wrap:wrap; gap:12px; align-items:center; }
+.barreau__actions .mono{ color:var(--acier-400); }
+
+/* ---------- FAQ dépliable ---------- */
+
+.faq{ border-top:1px solid var(--acier-200); max-width:860px; }
+.faq details{ border-bottom:1px solid var(--acier-200); }
+.faq summary{
+  cursor:pointer; list-style:none;
+  display:flex; justify-content:space-between; gap:24px; align-items:baseline;
+  padding:22px 0;
+  font-family:var(--titre); font-weight:700; font-size:19px; letter-spacing:-.02em; line-height:1.25;
+}
+.faq summary::-webkit-details-marker{ display:none; }
+.faq summary::after{ content:"+"; font-family:var(--mono); font-weight:500; color:var(--acier-400); }
+.faq details[open] summary::after{ content:"\2212"; }
+.faq details p{ margin:0 0 24px; color:var(--acier-700); font-size:16px; line-height:1.65; max-width:70ch; }
+
+/* ---------- Experts : cartes outils ---------- */
+
+.carte--large{ grid-column:1 / -1; }
+.carte--large h3{ font-size:clamp(22px,2.6vw,28px); max-width:30ch; }
+.carte--large p{ max-width:64ch; }
+.carte__actions{ margin-top:auto; padding-top:28px; display:flex; flex-wrap:wrap; gap:12px; }
+.carte__nom-outil{ display:flex; align-items:center; gap:12px; font-family:var(--titre); font-weight:700; font-size:28px; line-height:1; letter-spacing:-.03em; }
+.carte__icone{ height:26px; width:26px; }
+.carte__equiv{ margin-top:14px; color:var(--acier-400); }
+
+@media (max-width:900px){
+  .offres--petites{ grid-template-columns:repeat(2,1fr); }
+  .colonnes,.colonnes--2{ grid-template-columns:1fr; gap:16px; }
+  .experts-cartes{ grid-template-columns:1fr; }
+  .carte--phare{ padding:28px 24px; }
+}
+@media (max-width:640px){
+  .offres--petites{ grid-template-columns:1fr; }
+}

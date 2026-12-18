@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Notre pratique de Claude : SharePoint, skills, tâches planifiées, Team et DPA — ADA&#x27;s Group</title>
+<meta name="description" content="Comment on travaille avec Claude : SharePoint comme base de contexte, skills et tâches planifiées, passage de Claude Pro à Claude Team, DPA et RGPD. Retour d&#x27;usage.">
+<link rel="canonical" href="https://ada-s.com/notre-pratique-de-claude">
+
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ada-s.com/notre-pratique-de-claude">
+<meta property="og:site_name" content="ADA's Group">
+<meta property="og:title" content="Notre pratique de Claude : SharePoint, skills, tâches planifiées, Team et DPA — ADA&#x27;s Group">
+<meta property="og:description" content="Comment on travaille avec Claude : SharePoint comme base de contexte, skills et tâches planifiées, passage de Claude Pro à Claude Team, DPA et RGPD. Retour d&#x27;usage.">
+<meta property="og:locale" content="fr_FR">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:image" content="https://ada-s.com/assets/img/amaury.jpg">
+
+<link rel="icon" href="/assets/img/favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="/assets/img/favicon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700&family=Inter:wght@400;500&family=JetBrains+Mono:wght@500&family=Playfair+Display:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/style.css?v=7">
+<script src="/assets/js/analytics.js" defer></script>
+<script defer src="https://cloud.umami.is/script.js" data-website-id="8a2aaf87-7640-4e18-a8b9-bfd973abfbca" data-domains="ada-s.com"></script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "name": "Notre pratique de Claude",
+  "url": "https://ada-s.com/notre-pratique-de-claude",
+  "description": "Comment ADA's Group travaille avec Claude : SharePoint comme base de contexte, skills, tâches planifiées, passage de Claude Pro à Claude Team, DPA et RGPD.",
+  "isPartOf": { "@type": "WebSite", "name": "ADA's Group", "url": "https://ada-s.com/" },
+  "author": { "@type": "Person", "name": "Amaury Amal", "url": "https://ada-s.com/#qui" }
+}
+</script>
+</head>
+<body>
+
+<header class="entete">
+  <div class="wrap entete__in">
+    <a class="marque" href="/">
+      <img class="marque__img" src="/assets/img/logo-adas-group.png" alt="ADA&rsquo;S Group" width="506" height="240">
+    </a>
+    <nav class="nav">
+      <a href="/#programmes">Nos programmes</a>
+      <a href="/#qui">Qui&nbsp;?</a>
+      <a href="/masterclass">Masterclass</a>
+      <a href="/blog/">Blog</a>
+      <a href="/rdv">Prendre RDV</a>
+      <a class="btn btn--whatsapp" href="https://wa.me/33679341331?text=Bonjour%20Amaury%2C%20je%20viens%20du%20site%20ada-s.com." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg>Demander un avis</a>
+    </nav>
+  </div>
+</header>
+
+<main class="programme">
+
+  <!-- Sources : SharePoint CLAUDE.md (racine), Offers/Prompt/assets/ressources/IA en entreprise - architecture de connaissance, Claude ou Copilot.md (section 7),
+       Offers/Prompt/assets/ressources/Claude - migration d'un plan Pro vers un plan Team.md, Assets/Resources/Masterclass IA - fiche.md.
+       Aucun badge, logo Anthropic ni formulation de partenariat. -->
+
+  <!-- 1 · HOOK -->
+  <section class="hero hero--programme hero--next">
+    <div class="wrap">
+      <p class="mono puce">Notre pratique de Claude</p>
+      <h1>Comment on travaille avec Claude, chez nous et chez nos clients.</h1>
+      <p class="hero__sous">La connaissance vit dans les fichiers, pas dans l&rsquo;IA. L&rsquo;IA comprend la demande, trouve la bonne procédure et l&rsquo;applique. Changer de modèle ne fait pas perdre le savoir-faire.</p>
+    </div>
+    <div class="wrap hero__graduee"><div class="graduee"></div></div>
+  </section>
+
+  <!-- 2 · LA MASTERCLASS -->
+  <section class="section" id="methode">
+    <div class="wrap">
+      <div class="section__tag mono"><span>01</span><span>La base&nbsp;: la masterclass</span></div>
+      <p class="intro">Tout ce qui suit applique la méthode présentée dans la masterclass&nbsp;: une heure, sept cas d&rsquo;usage, en accès libre.</p>
+
+      <div class="triptyque">
+        <div class="bloc coins">
+          <div class="bloc__num mono">Minimalisme</div>
+          <h3>Peu d&rsquo;outils, peu de complexité.</h3>
+          <p>Des dossiers, des fichiers texte, des fichiers tableau, la bureautique et une interface IA.</p>
+        </div>
+        <div class="bloc coins">
+          <div class="bloc__num mono">Cohérence</div>
+          <h3>Des résultats reproductibles.</h3>
+          <p>Des connaissances structurées et des compétences mutualisées entre collaborateurs.</p>
+        </div>
+        <div class="bloc coins">
+          <div class="bloc__num mono">Indépendance</div>
+          <h3>Aucune dépendance à un logiciel.</h3>
+          <p>Vos connaissances et vos procédures ne sont enfermées nulle part.</p>
+        </div>
+      </div>
+      <p style="margin-top:24px"><a class="btn btn--ligne" href="/masterclass">Voir la masterclass &rarr;</a></p>
+    </div>
+  </section>
+
+  <!-- 3 · SHAREPOINT -->
+  <section class="section" id="contexte">
+    <div class="wrap">
+      <div class="section__tag mono"><span>02</span><span>SharePoint, la base de contexte</span></div>
+      <h2 class="titre-section">Tout le contexte vit dans le stockage partagé.</h2>
+      <div class="colonnes">
+        <p>Chez nous, c&rsquo;est SharePoint&nbsp;; chez un client sur Google, c&rsquo;est un Drive partagé. Un élément de contexte qui vit ailleurs ne sert à rien&nbsp;: pas dans un skill, pas dans un chat, pas dans une tâche planifiée. Ils peuvent lire et écrire dans SharePoint. Ils ne stockent rien.</p>
+        <p>À la racine, un <code>CLAUDE.md</code> donne les règles et la façon de lire l&rsquo;arborescence, un <code>INDEX.md</code> dit où se trouve chaque procédure. L&rsquo;IA d&rsquo;un nouveau collaborateur, vierge de tout historique, s&rsquo;y retrouve tout de suite. Les procédures vivent dans un handbook, les documents qu&rsquo;elles produisent dans le dossier du département.</p>
+        <p>Les droits de chaque rôle sur le stockage s&rsquo;appliquent à l&rsquo;IA, puisqu&rsquo;elle agit avec les droits de l&rsquo;utilisateur&nbsp;: la direction écrit le contexte de l&rsquo;organisation, les équipes le lisent.</p>
+      </div>
+      <div class="liste-articles" style="margin-top:32px">
+        <a class="ligne-article" href="/blog/qui-peut-modifier-les-procedures-suivies-par-votre-ia.html">
+          <div class="mono">Article</div>
+          <div><h3>Qui a le droit de modifier les procédures que suit votre IA, et comment voir qu&rsquo;une ligne a changé&nbsp;?</h3></div>
+          <div class="mono">Lire &rarr;</div>
+        </a>
+        <a class="ligne-article" href="/blog/faut-il-obsidian-pour-travailler-avec-claude.html">
+          <div class="mono">Article</div>
+          <div><h3>Faut-il Obsidian pour travailler avec Claude&nbsp;?</h3></div>
+          <div class="mono">Lire &rarr;</div>
+        </a>
+        <a class="ligne-article" href="/blog/que-reste-t-il-si-votre-outil-ia-disparait.html">
+          <div class="mono">Article</div>
+          <div><h3>Que reste-t-il à votre entreprise si votre outil d&rsquo;IA disparaît demain&nbsp;?</h3></div>
+          <div class="mono">Lire &rarr;</div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4 · SKILLS ET TÂCHES PLANIFIÉES -->
+  <section class="section" id="mobiliser">
+    <div class="wrap">
+      <div class="section__tag mono"><span>03</span><span>Skills et tâches planifiées</span></div>
+
+      <div class="echelle">
+        <div class="barreau">
+          <div class="mono">Skill</div>
+          <div>
+            <h3>Un aiguillage, pas un stock.</h3>
+            <p><strong>La formulation de la demande déclenche le skill, qui pointe vers une seule procédure.</strong> C&rsquo;est la procédure, rangée dans SharePoint, qui liste les fichiers à lire et les étapes. Avec Claude Team, les skills sont partagés à toute l&rsquo;organisation&nbsp;: chacun appelle les mêmes procédures.</p>
+          </div>
+        </div>
+        <div class="barreau">
+          <div class="mono">Tâche planifiée</div>
+          <div>
+            <h3>Le même chat, à heure fixe.</h3>
+            <p><strong>Dans le cloud, elle tourne PC éteint</strong>&nbsp;; en local, quand l&rsquo;IA doit agir dans le navigateur. Son prompt tient en un paragraphe&nbsp;: où se trouve la procédure et, le cas échéant, quel agent l&rsquo;utilise. Exemple&nbsp;: le brief du matin, qui ordonne la journée et met à jour le tableau de bord.</p>
+          </div>
+        </div>
+        <div class="barreau">
+          <div class="mono">Agent</div>
+          <div>
+            <h3>Une étape 2.</h3>
+            <p><strong>On clarifie d&rsquo;abord le process, puis on met en commun ce qui se répète.</strong> Un agent, c&rsquo;est un dossier avec ses règles et sa mémoire. Il doit se justifier&nbsp;; sinon, c&rsquo;est une tâche planifiée. Un agent par métier, jamais un agent par tâche.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="liste-articles" style="margin-top:32px">
+        <a class="ligne-article" href="/blog/faut-il-agent-ia-ou-regle-ecrite-suffit.html">
+          <div class="mono">Article</div>
+          <div><h3>Faut-il un agent IA, ou une règle écrite suffit-elle&nbsp;?</h3></div>
+          <div class="mono">Lire &rarr;</div>
+        </a>
+        <a class="ligne-article" href="/blog/que-faut-il-ecrire-avant-de-laisser-agent-ia-travailler-seul.html">
+          <div class="mono">Article</div>
+          <div><h3>Que faut-il écrire avant de laisser un agent IA travailler seul pendant des heures&nbsp;?</h3></div>
+          <div class="mono">Lire &rarr;</div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5 · PRO → TEAM -->
+  <section class="section" id="team">
+    <div class="wrap">
+      <div class="section__tag mono"><span>04</span><span>Le passage de Pro à Team</span></div>
+      <h2 class="titre-section">On l&rsquo;a fait en décembre 2026. Les tâches tournent.</h2>
+      <p class="intro">D&rsquo;un abonnement Claude Pro personnel à un plan Claude Team sur notre tenant Microsoft. La difficulté n&rsquo;est pas technique&nbsp;: c&rsquo;est de retrouver les mêmes habitudes et les mêmes résultats sur le nouveau compte.</p>
+
+      <div class="triptyque">
+        <div class="bloc coins">
+          <div class="bloc__num mono">Cas 01</div>
+          <h3>Le test devient un déploiement.</h3>
+          <p>Pro a permis de tester&nbsp;; maintenant, on déploie dans l&rsquo;équipe.</p>
+        </div>
+        <div class="bloc coins">
+          <div class="bloc__num mono">Cas 02</div>
+          <h3>Le besoin de sécurité.</h3>
+          <p>On passe sur Team pour avoir le DPA, et être mieux couvert sur les données manipulées.</p>
+        </div>
+        <div class="bloc coins">
+          <div class="bloc__num mono">Cas 03</div>
+          <h3>La croissance.</h3>
+          <p>On a démarré seul ou à deux, l&rsquo;entreprise grandit.</p>
+        </div>
+      </div>
+
+      <div style="margin-top:40px">
+        <h3 style="font-size:22px">Ce qu&rsquo;on a retenu</h3>
+        <p style="color:var(--acier-700);font-size:16px;line-height:1.65;margin:16px 0 0">Garder Pro et Team en parallèle un mois. Travailler avec deux fenêtres, dont une en navigation privée. Prévoir un compte dédié aux automatisations, qui porte ce qui sert à toute l&rsquo;organisation. Puis, dans l&rsquo;ordre&nbsp;: la mémoire (retranscrite au bon endroit, pas importée telle quelle), les artefacts, le connecteur Microsoft 365, les tâches planifiées cloud, les skills partagés à l&rsquo;organisation, les autres connecteurs, la bascule de Claude Desktop, les tâches planifiées locales, et une seconde passe sur la mémoire.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6 · DPA / RGPD -->
+  <section class="section" id="dpa">
+    <div class="wrap">
+      <div class="section__tag mono"><span>05</span><span>DPA et RGPD</span></div>
+      <h2 class="titre-section">Le DPA, ce que l&rsquo;offre professionnelle apporte.</h2>
+      <div class="colonnes colonnes--2">
+        <p>Claude Team inclut un DPA, le contrat de sous-traitance des données imposé par le RGPD&nbsp;: Anthropic ne traite les données que selon les directives du client, sans les réutiliser pour entraîner les modèles. Même logique que Microsoft 365 ou Google Workspace en abonnement entreprise. Les offres grand public (gratuite, Pro, Max) n&rsquo;en prévoient pas.</p>
+        <p>Pour la plupart des données, ce cadre suffit. Pour la santé ou le public sensible, il faut aller plus loin&nbsp;: hébergeur certifié HDS pour la santé, cloud qualifié SecNumCloud pour le public sensible.</p>
+      </div>
+      <div class="liste-articles" style="margin-top:32px">
+        <a class="ligne-article" href="/blog/donnees-clients-ia-donnees-sensibles-ou-souverainete.html">
+          <div class="mono">Article</div>
+          <div><h3>Données clients et IA&nbsp;: données sensibles ou souveraineté, quel est le vrai risque&nbsp;?</h3></div>
+          <div class="mono">Lire &rarr;</div>
+        </a>
+        <a class="ligne-article" href="/blog/tableau-de-bord-cabinet-medical-faut-il-hebergeur-hds.html">
+          <div class="mono">Article</div>
+          <div><h3>Tableau de bord pour un cabinet médical&nbsp;: faut-il un hébergeur HDS&nbsp;?</h3></div>
+          <div class="mono">Lire &rarr;</div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7 · CABINETS -->
+  <section class="section section--serre" id="secteurs">
+    <div class="wrap">
+      <div class="certif">
+        <div>
+          <div class="mono">Secteurs</div>
+          <p><strong>Cabinets d&rsquo;expertise comptable.</strong> La même pratique, appliquée au secret professionnel, à la rentabilité par dossier et à la gouvernance des procédures.</p>
+        </div>
+        <a class="btn btn--ligne" href="/ia-cabinet-comptable">En savoir plus &rarr;</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8 · CTA -->
+  <section class="section" id="cta">
+    <div class="wrap">
+      <div class="cta">
+        <div class="mono" style="color:var(--acier-400)">Prendre rendez-vous</div>
+        <h2>Vous voulez la même chose dans votre entreprise&nbsp;?</h2>
+        <p>30 minutes pour faire le point sur votre usage de l&rsquo;IA et vous dire honnêtement ce qu&rsquo;on peut faire.</p>
+        <a class="btn" href="/rdv">Réserver 30 minutes &rarr;</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="pied">
+  <div class="wrap">
+    <div class="pied__grille">
+      <div>
+        <a class="marque" href="/">
+          <img class="marque__img marque__img--pied" src="/assets/img/logo-adas-group.png" alt="ADA&rsquo;S Group" width="506" height="240">
+        </a>
+        <p class="mono" style="margin-top:20px">Cabinet de conseil en organisation et méthodes</p>
+      </div>
+      <div>
+        <h4>Nous joindre</h4>
+        <ul>
+          <li><a href="/rdv">Prendre RDV</a></li>
+          <li><a href="mailto:amaury.amal@ada-s.com">amaury.amal@ada-s.com</a></li>
+          <li><a href="tel:+33679341331">+33 6 79 34 13 31</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Me suivre</h4>
+        <ul>
+          <li><a href="https://amauryamal.substack.com" target="_blank" rel="noopener">Substack</a></li>
+          <li><a href="https://forceclub.app" target="_blank" rel="noopener">Force Club</a></li>
+          <li><a href="/blog/">Blog</a></li>
+          <li><a href="https://www.linkedin.com/in/amaury-amal/" target="_blank" rel="noopener">LinkedIn</a></li>
+          <li><a href="https://www.youtube.com/@Amaury_Amal" target="_blank" rel="noopener">YouTube</a></li>
+          <li><a href="https://www.instagram.com/amaury.amal/" target="_blank" rel="noopener">Instagram</a></li>
+          <li><a href="https://www.tiktok.com/@amaury.amal" target="_blank" rel="noopener">TikTok</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="pied__bas mono">
+      <span>ADA&rsquo;S Group &middot; SASU &middot; Genève &middot; CH-FR</span>
+      <span><a href="/mentions-legales.html">Mentions légales</a></span>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

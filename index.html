@@ -21,7 +21,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700&family=Inter:wght@400;500&family=JetBrains+Mono:wght@500&family=Playfair+Display:wght@500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/css/style.css?v=6">
+<link rel="stylesheet" href="/assets/css/style.css?v=7">
 <script src="/assets/js/analytics.js" defer></script>
 <script defer src="https://cloud.umami.is/script.js" data-website-id="8a2aaf87-7640-4e18-a8b9-bfd973abfbca" data-domains="ada-s.com"></script>
 
@@ -97,11 +97,11 @@
 <main>
 
   <!-- 1 · HOOK -->
-  <section class="hero">
+  <section class="hero hero--accueil">
     <div class="wrap">
       <p class="mono">Cabinet de conseil en organisation et méthodes</p>
-      <h1>Organisation, process et automatisation IA&nbsp;: de la méthode à l&rsquo;exécution.</h1>
-      <p class="hero__sous">Issus du monde industriel, nous appliquons à vos flux d&rsquo;information les techniques d&rsquo;optimisation des flux de pièces. Nous intégrons les outils, nous accompagnons vos équipes dans le changement et nous restons jusqu&rsquo;au résultat.</p>
+      <h1>Organisation de l&rsquo;information, de la méthode à l&rsquo;exécution.</h1>
+      <p class="hero__sous">Votre CRM, vos bases de données, vos tableaux de bord, les connexions entre vos outils, vos espaces de travail partagés et le contexte que lit votre IA. Issus du monde industriel, nous appliquons à ces flux d&rsquo;information les méthodes d&rsquo;optimisation des flux de pièces. Nous intégrons les outils, nous accompagnons vos équipes dans le changement et nous restons jusqu&rsquo;au résultat.</p>
       <div class="hero__actions">
         <a class="btn" href="#programmes">Voir nos programmes &darr;</a>
         <a class="btn btn--ligne" href="/rdv">Réserver l&rsquo;appel de cadrage</a>
@@ -118,18 +118,18 @@
       <div class="triptyque">
         <div class="bloc coins">
           <div class="bloc__num mono">01</div>
-          <h3>Une capacité d&rsquo;exécution en plus, le temps qu&rsquo;il faut.</h3>
-          <p>De quelques jours pour une automatisation à plusieurs mois pour une réorganisation.</p>
+          <h3>Des méthodes d&rsquo;usine sur vos flux d&rsquo;information.</h3>
+          <p>Audit, analyse des causes racines, mesure, comité de pilotage&nbsp;: la démarche Lean Six Sigma, appliquée à l&rsquo;information. Ce qui s&rsquo;accumule, ce qui attend, ce qu&rsquo;on refait&nbsp;: le même problème qu&rsquo;une ligne de production.</p>
         </div>
         <div class="bloc coins">
           <div class="bloc__num mono">02</div>
-          <h3>Zéro dépendance.</h3>
-          <p>Tout est documenté et transmis&nbsp;: vos équipes reprennent la main.</p>
+          <h3>Jusqu&rsquo;au résultat.</h3>
+          <p>Un indicateur choisi avec vous, mesuré avant de commencer et suivi en comité de pilotage. De quelques jours pour une automatisation à plusieurs mois pour une réorganisation&nbsp;: le temps qu&rsquo;il faut.</p>
         </div>
         <div class="bloc coins">
           <div class="bloc__num mono">03</div>
-          <h3>Des méthodes d&rsquo;usine sur vos flux d&rsquo;information.</h3>
-          <p>Le même problème qu&rsquo;une ligne de production : ça s&rsquo;accumule, ça attend, on refait.</p>
+          <h3>Zéro dépendance.</h3>
+          <p>Tout est documenté et transmis. Vos équipes reprennent la main, et votre savoir-faire ne dépend d&rsquo;aucun logiciel.</p>
         </div>
       </div>
 
@@ -185,10 +185,24 @@
       <div class="section__tag mono"><span>04</span><span>Nos programmes</span></div>
       <p class="intro">Chaque programme répond à un problème qu&rsquo;on rencontre en boucle. Prenez le vôtre.</p>
 
-      <div class="offres__groupe mono">Pour les PME</div>
-      <div class="offres">
+      <article class="carte carte--phare">
+        <div class="carte__tete">
+          <span class="etiquette etiquette--pleine">Programme phare</span>
+          <span class="mono" style="color:var(--acier-400)">Expertise comptable &middot; commissariat aux comptes</span>
+        </div>
+        <div class="carte__nom">Cabinets d&rsquo;expertise comptable</div>
+        <h3>L&rsquo;IA dans tout le cabinet, pas seulement chez les associés.</h3>
+        <p>Un cadre pour le secret professionnel, des procédures partagées par toute l&rsquo;équipe, et la rentabilité de chaque dossier enfin visible, en production comptable comme sur les mandats de commissariat aux comptes.</p>
+        <div class="carte__pied">
+          <a class="btn" href="/ia-cabinet-comptable">En savoir plus &rarr;</a>
+          <a class="btn btn--ligne" href="/rdv">Réserver 30 minutes</a>
+        </div>
+      </article>
+
+      <div class="offres offres--petites">
 
         <article class="carte coins">
+          <div class="mono">Pour les PME</div>
           <div class="carte__nom">Next</div>
           <h3>Un poste vacant n&rsquo;est pas un trou à combler. C&rsquo;est l&rsquo;occasion de repenser l&rsquo;équipe.</h3>
           <p>On prend le poste avant le titulaire, et on construit dessus votre premier pilote d&rsquo;opérations IA.</p>
@@ -198,21 +212,18 @@
         </article>
 
         <article class="carte coins">
+          <div class="mono">Pour les PME</div>
           <div class="carte__nom">Experts</div>
-          <h3>Votre solution, déployée chez vos clients jusqu&rsquo;au résultat.</h3>
-          <p>Partenaire intégrateur des éditeurs&nbsp;: on comprend les besoins de vos clients, on paramètre, on forme les équipes et on suit le ROI.</p>
-          <div class="carte__outils mono">Expert officiel Attio &middot; n8n en cours</div>
+          <h3>Les outils qu&rsquo;on intègre chez vous.</h3>
+          <p>CRM, automatisations, IA, collaboration&nbsp;: on comprend l&rsquo;outil, on comprend vos besoins, et on intègre l&rsquo;un chez l&rsquo;autre.</p>
+          <div class="carte__outils mono">Expert officiel Attio</div>
           <div class="carte__pied">
             <a class="btn btn--ligne" href="/experts/">Découvrir &rarr;</a>
           </div>
         </article>
 
-      </div>
-
-      <div class="offres__groupe mono">Pour les start-ups</div>
-      <div class="offres">
-
         <article class="carte coins">
+          <div class="mono">Pour les start-ups</div>
           <div class="carte__nom">First</div>
           <h3>Votre prochaine opération, tenue sans recruter.</h3>
           <p>Un engagement public et daté que votre effectif ne peut pas absorber.</p>
@@ -222,6 +233,7 @@
         </article>
 
         <article class="carte coins">
+          <div class="mono">Pour les start-ups</div>
           <div class="carte__nom">Board Pack</div>
           <h3>Générez votre reporting investisseur en un clic.</h3>
           <p>Répondre à la question de votre board ne devrait pas vous prendre la semaine.</p>
