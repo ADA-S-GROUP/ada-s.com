@@ -125,6 +125,17 @@ a{ color:inherit; }
 .btn--whatsapp{ background:#1a8f47; border-color:#1a8f47; color:#fff; gap:8px; }
 .btn--whatsapp svg{ flex:none; }
 
+/* CTA unique de l'en-tete : bleu pastel de la palette, texte encre */
+.btn--rdv{ background:#8DB4EC; border-color:#8DB4EC; color:var(--encre); gap:8px; }
+.btn--rdv:hover{ background:#7AA5E6; border-color:#7AA5E6; opacity:1; }
+.btn--rdv svg{ flex:none; }
+.btn--rdv{ white-space:nowrap; }
+.btn--rdv .cta-court{ display:none; }
+@media (max-width:600px){
+  .btn--rdv .cta-long{ display:none; }
+  .btn--rdv .cta-court{ display:inline; }
+}
+
 /* ---------- En-tete ---------- */
 
 .entete{
@@ -146,6 +157,7 @@ a{ color:inherit; }
 }
 .nav a:hover{ color:var(--encre); }
 .nav .btn{ padding:10px 16px; color:var(--papier); }
+.nav .btn--rdv{ color:var(--encre); }
 
 /* ---------- Marque ---------- */
 
@@ -379,7 +391,7 @@ h1,h2,h3{
 /* ---------- Pied ---------- */
 
 .pied{ border-top:1px solid var(--acier-200); padding:56px 0 40px; }
-.pied__grille{ display:grid; grid-template-columns:2fr 1fr 1fr; gap:40px; }
+.pied__grille{ display:grid; grid-template-columns:2fr 1fr 1fr 1fr; gap:40px; }
 .pied h4{ font-family:var(--mono); font-size:11px; font-weight:500; letter-spacing:.12em; text-transform:uppercase; color:var(--acier-400); margin:0 0 16px; }
 .pied ul{ list-style:none; margin:0; padding:0; }
 .pied li{ margin-bottom:10px; font-size:14px; }
