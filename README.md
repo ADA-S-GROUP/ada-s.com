@@ -15,7 +15,7 @@ index.html               Accueil : Hook, Différenciants, Qui ?, Nos programmes 
 board-pack.html          Page programme Board Pack, servie sur /board-pack (URL propres Netlify)
 first.html               Page programme First, servie sur /first
 next.html                Page programme Next, servie sur /next (formulaire d'analyse d'offre)
-experts/index.html       Page Experts, servie sur /experts/ : les outils qu'on intègre (Attio en grand, certifié ; Claude, Microsoft 365, n8n, tableaux de bord, Brevo, Fillout, Evalyo, Velatir), puis une section pour les éditeurs (partenaire intégrateur)
+experts/index.html       Page Experts, servie sur /experts/ : les outils qu'on intègre (Attio en grand, certifié ; Claude, Microsoft 365, n8n, tableaux de bord, Brevo, Fillout, Evalyo, Velatir, Lexform), puis une section pour les éditeurs (partenaire intégrateur)
 ia-cabinet-comptable.html Page programme Cabinets d'expertise comptable, servie sur /ia-cabinet-comptable
 notre-pratique-de-claude.html Page « Notre pratique de Claude », servie sur /notre-pratique-de-claude (aucun badge ni logo Anthropic)
 experts/attio.html       Page expert Attio, servie sur /experts/attio
