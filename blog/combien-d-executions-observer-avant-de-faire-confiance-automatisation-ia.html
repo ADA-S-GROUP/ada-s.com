@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>Combien d'exécutions faut-il observer avant de faire confiance à une automatisation IA ? — ADA's Group</title>
+<meta name="description" content="Dix exécutions sans erreur ne prouvent pas grand-chose. Calculez le nombre à observer selon l'erreur tolérable, puis fixez une règle d'arrêt écrite.">
+<link rel="canonical" href="https://ada-s.com/blog/combien-d-executions-observer-avant-de-faire-confiance-automatisation-ia.html">
+
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://ada-s.com/blog/combien-d-executions-observer-avant-de-faire-confiance-automatisation-ia.html">
+<meta property="og:site_name" content="ADA's Group">
+<meta property="og:title" content="Combien d'exécutions faut-il observer avant de faire confiance à une automatisation IA ?">
+<meta property="og:description" content="Dix exécutions sans erreur ne prouvent pas grand-chose. Calculez le nombre à observer selon l'erreur tolérable, puis fixez une règle d'arrêt écrite.">
+<meta property="article:published_time" content="2026-12-30">
+<meta property="article:author" content="Amaury Amal">
+
+<link rel="icon" href="/assets/img/favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="/assets/img/favicon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700&family=Inter:wght@400;500&family=JetBrains+Mono:wght@500&family=Playfair+Display:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/style.css?v=8">
+<script src="/assets/js/analytics.js" defer></script>
+<script defer src="https://cloud.umami.is/script.js" data-website-id="8a2aaf87-7640-4e18-a8b9-bfd973abfbca" data-domains="ada-s.com"></script>
+<script src="/assets/js/lead-magnet.js?v=2" defer></script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Combien d'exécutions faut-il observer avant de faire confiance à une automatisation IA ?",
+  "description": "Dix exécutions sans erreur ne prouvent pas grand-chose. Calculez le nombre à observer selon l'erreur tolérable, puis fixez une règle d'arrêt écrite.",
+  "datePublished": "2026-12-30",
+  "dateModified": "2026-12-30",
+  "inLanguage": "fr-FR",
+  "mainEntityOfPage": { "@type": "WebPage", "@id": "https://ada-s.com/blog/combien-d-executions-observer-avant-de-faire-confiance-automatisation-ia.html" },
+  "author": {
+    "@type": "Person",
+    "name": "Amaury Amal",
+    "jobTitle": "Ingénieur process & automatisation IA",
+    "url": "https://ada-s.com/#qui",
+    "sameAs": ["https://www.linkedin.com/in/amaury-amal/", "https://www.youtube.com/@Amaury_Amal", "https://www.instagram.com/amaury.amal/", "https://www.tiktok.com/@amaury.amal", "https://amauryamal.substack.com"]
+  },
+  "publisher": { "@type": "Organization", "name": "ADA's Group", "url": "https://ada-s.com/" }
+}
+</script>
+</head>
+<body>
+
+<header class="entete">
+  <div class="wrap entete__in">
+    <a class="marque" href="/">
+      <img class="marque__img" src="/assets/img/logo-adas-group.png" alt="ADA&rsquo;S Group" width="506" height="240">
+    </a>
+    <nav class="nav">
+      <a href="/#programmes">Nos programmes</a>
+      <a href="/masterclass">Masterclass</a>
+      <a class="btn btn--rdv" href="/rdv" data-umami-event="rdv-entete"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><rect x="3" y="5" width="18" height="16"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span class="cta-long">Réserver un cadrage gratuit</span><span class="cta-court">Cadrage gratuit</span></a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap" style="padding-top:72px;padding-bottom:96px">
+  <article class="article">
+
+    <div class="article__meta mono">
+      <span><a href="/blog/" style="text-decoration:none">&larr; Blog</a></span>
+      <span>30 décembre 2026</span>
+      <span>Méthode</span>
+      <span>6 min</span>
+    </div>
+
+    <h1>Combien d&rsquo;exécutions faut-il observer avant de faire confiance à une automatisation IA&nbsp;?</h1>
+    <p class="article__chapo">Dix exécutions sans erreur rassurent, mais elles laissent encore beaucoup de place au doute. Voici comment calculer le nombre d&rsquo;exécutions à observer selon l&rsquo;erreur que vous pouvez tolérer, et comment écrire à l&rsquo;avance la règle qui vous fait desserrer le contrôle.</p>
+
+    <div class="article__corps">
+      <h2>De quoi parle-t-on&nbsp;?</h2>
+      <p>Vous avez confié une tâche répétitive à une automatisation IA, par exemple rédiger des accusés de réception de commandes ou classer des demandes entrantes. Pendant les premiers jours, quelqu&rsquo;un relit chaque résultat, et la question arrive vite&nbsp;: au bout de combien d&rsquo;exécutions correctes peut-on cesser de tout relire&nbsp;?</p>
+      <p>Les réponses habituelles sont des nombres ronds (dix, vingt, cent), choisis à l&rsquo;intuition. Cet article part de ce qu&rsquo;un nombre d&rsquo;exécutions permet réellement d&rsquo;affirmer, et il propose une règle simple pour fixer le vôtre. Il prolonge les articles où nous avons décrit comment <a href="/blog/comment-savoir-si-une-ia-reussit-une-tache-repetitive-quels-cas-reunir.html">réunir les cas à observer</a> et comment <a href="/blog/automatisation-ia-quelle-part-reprise-a-la-main-comment-la-mesurer.html">mesurer la part reprise à la main</a>.</p>
+
+      <h2>Quelle est la réponse courte&nbsp;?</h2>
+      <p>Il n&rsquo;existe pas de nombre universel, il dépend du taux d&rsquo;erreur grave que vous acceptez. Une règle de calcul classique (dite «&nbsp;règle des trois&nbsp;») dit que, si vous n&rsquo;observez aucune erreur sur <em>n</em> exécutions, le taux réel d&rsquo;erreur peut encore atteindre environ 3 divisé par <em>n</em> (avec 95&nbsp;% de confiance). Sur dix exécutions, il peut donc aller jusqu&rsquo;à 30&nbsp;%, sur trente jusqu&rsquo;à 10&nbsp;%, sur soixante jusqu&rsquo;à 5&nbsp;%, sur cent jusqu&rsquo;à 3&nbsp;%. Choisissez le taux tolérable, déduisez-en le nombre d&rsquo;exécutions, et écrivez avant de commencer ce qui vous fera desserrer, ou resserrer, le contrôle.</p>
+
+      <h2>Pourquoi dix exécutions sans erreur ne suffisent-elles pas&nbsp;?</h2>
+      <p>Une automatisation qui se trompe une fois sur quatre peut très bien réussir dix fois de suite&nbsp;: la probabilité est d&rsquo;environ 6&nbsp;%, soit une fois sur dix-huit. Dix bonnes exécutions disent donc que l&rsquo;automatisation n&rsquo;est probablement pas catastrophique, mais elles ne disent rien de plus précis.</p>
+      <p>La même difficulté existe pour les cas rares. Si un cas particulier se présente une fois sur vingt (une pièce jointe illisible, un client qui écrit autrement), dix exécutions ne le font apparaître que dans quatre séries sur dix environ. Pour avoir neuf chances sur dix de le voir au moins une fois, il faut environ 45 exécutions, et environ 115 pour un cas qui se présente une fois sur cinquante. Ces deux chiffres viennent d&rsquo;un calcul de probabilité simple, ils ne dépendent d&rsquo;aucun outil ni d&rsquo;aucun modèle.</p>
+      <p>L&rsquo;industrie traite ce sujet depuis longtemps avec les plans d&rsquo;échantillonnage du contrôle de réception. On ne choisit pas la taille de l&rsquo;échantillon au feeling&nbsp;: on part du niveau de défaut acceptable pour le client, puis on en déduit combien de pièces contrôler. On contrôle aussi 100&nbsp;% d&rsquo;un lot quand le défaut serait grave (une pièce de sécurité), et on échantillonne quand il est bénin. Un flux d&rsquo;information traité par une IA se pilote de la même façon.</p>
+
+      <h2>Comment fixer le nombre d&rsquo;exécutions et la règle d&rsquo;arrêt, étape par étape&nbsp;?</h2>
+      <p>Voici cinq étapes, à suivre dans cet ordre avant de desserrer le moindre contrôle.</p>
+      <ol>
+        <li><strong>Séparer l&rsquo;erreur grave de l&rsquo;erreur bénigne.</strong> Une erreur grave coûte de l&rsquo;argent, un client ou une décision fausse (un mauvais montant, une quantité confirmée à tort). Une erreur bénigne se corrige en une minute sans conséquence (un ton, une tournure). Les deux ne se comptent pas ensemble, car on n&rsquo;accepte pas le même taux pour chacune.</li>
+        <li><strong>Écrire le taux d&rsquo;erreur grave que vous tolérez.</strong> Une personne qui connaît la tâche répond à la question «&nbsp;sur cent résultats, combien d&rsquo;erreurs graves peut-on laisser passer sans que cela nous pose un problème&nbsp;?&nbsp;». Si la réponse est zéro, la tâche garde un contrôle humain à 100&nbsp;% et la question du nombre d&rsquo;exécutions ne se pose plus.</li>
+        <li><strong>En déduire le nombre d&rsquo;exécutions.</strong> Divisez 3 par le taux toléré&nbsp;: 5&nbsp;% donne 60 exécutions sans erreur grave, 10&nbsp;% en donne 30, 3&nbsp;% en donne 100. Ces exécutions se relèvent sur la tâche réelle, avec un contrôle de chaque résultat par la personne qui faisait la tâche.</li>
+        <li><strong>Vérifier que les cas variés sont passés.</strong> Soixante exécutions identiques n&rsquo;apprennent presque rien. Parcourez le relevé et repérez les cas particuliers que l&rsquo;équipe connaît (formats inhabituels, demandes ambiguës). S&rsquo;ils n&rsquo;ont pas été rencontrés, ajoutez-les volontairement, car attendre qu&rsquo;ils se présentent seuls peut prendre des mois.</li>
+        <li><strong>Écrire la règle d&rsquo;arrêt avant de commencer.</strong> Par exemple&nbsp;: «&nbsp;après soixante exécutions sans erreur grave, on ne relit plus qu&rsquo;un résultat sur trois&nbsp;; à la première erreur grave, ou à tout changement de modèle ou de procédure, on repasse à 100&nbsp;% et on recompte depuis zéro&nbsp;». Une règle écrite à l&rsquo;avance évite que le contrôle se relâche par lassitude, ou que personne n&rsquo;ose le desserrer par prudence.</li>
+      </ol>
+      <p>Chaque palier suivant se justifie de la même façon&nbsp;: passer d&rsquo;un résultat relu sur trois à un sur dix demande de montrer, sur les résultats relus, que le taux reste sous la barre. C&rsquo;est le principe des contrôles renforcé, normal puis allégé qu&rsquo;on pratique en atelier, avec un retour au contrôle renforcé dès qu&rsquo;un défaut apparaît.</p>
+
+      <h2>À quoi cela ressemble-t-il sur un cas concret&nbsp;?</h2>
+      <p>Prenons un cas type, pour illustrer la méthode, avec des chiffres choisis pour la démonstration. Une PME de distribution a confié à une IA la rédaction des accusés de réception de commandes envoyés aux clients. L&rsquo;équipe traite environ douze commandes par jour, soit soixante par semaine.</p>
+      <p>Le dirigeant et la responsable des commandes écrivent d&rsquo;abord ce qu&rsquo;est une erreur grave&nbsp;: une référence, une quantité ou une date de livraison fausses dans l&rsquo;accusé de réception. Un ton trop sec ou une formule maladroite sont classés bénins. Ils décident de tolérer au plus 5&nbsp;% d&rsquo;erreurs graves, ce qui donne soixante exécutions à relever. Elles tiennent dans une semaine de travail, avec une relecture de chaque accusé par la responsable.</p>
+      <p>En fin de semaine, aucune erreur grave n&rsquo;a été relevée, mais aucune commande aux formats inhabituels (bon de commande scanné de travers, commande modifiée par email) n&rsquo;est passée. Ils ajoutent donc volontairement quatre cas de ce type, que la responsable choisit dans l&rsquo;historique du trimestre, et ils les font traiter par l&rsquo;IA. Un de ces quatre accusés annonce une date erronée. La règle prévoyait ce cas&nbsp;: retour à 100&nbsp;%, nouvelle consigne dans la procédure sur les commandes modifiées, puis un nouveau comptage de soixante exécutions.</p>
+      <p>Une semaine plus tard, le seuil est atteint sans erreur grave et ces cas particuliers figurent dans le relevé. La responsable passe à un accusé relu sur trois, et la règle écrite lui dit quand elle devra revenir à 100&nbsp;%&nbsp;: au prochain changement de modèle ou à la première erreur grave.</p>
+
+      <h2>Questions fréquentes</h2>
+      <h3>Et si l&rsquo;automatisation traite peu de cas par semaine&nbsp;?</h3>
+      <p>Si la tâche revient une dizaine de fois par mois, atteindre soixante exécutions prend six mois. Dans ce cas, gardez la relecture à 100&nbsp;%, qui reste peu coûteuse en volume, et consacrez le temps gagné à écrire les cas pénibles dans la procédure. La méthode pour les réunir est dans <a href="/blog/comment-savoir-si-une-ia-reussit-une-tache-repetitive-quels-cas-reunir.html">Comment savoir si une IA réussit une tâche répétitive</a>.</p>
+      <h3>Dix exécutions suffisent-elles quand l&rsquo;enjeu est faible&nbsp;?</h3>
+      <p>Souvent, oui, si une erreur ne coûte presque rien et se corrige seule. Écrivez alors la règle quand même, avec un taux toléré élevé, pour que le choix soit explicite. La mesure de la reprise manuelle, décrite dans <a href="/blog/automatisation-ia-quelle-part-reprise-a-la-main-comment-la-mesurer.html">Une automatisation IA tourne&nbsp;: quelle part de son travail faut-il encore reprendre à la main</a>, complète ce relevé.</p>
+      <h3>Faut-il tout recompter après un changement de modèle&nbsp;?</h3>
+      <p>Oui, par prudence, car les résultats d&rsquo;un nouveau modèle sont une nouvelle série à observer. Le jeu de cas déjà réuni accélère ce second relevé, et l&rsquo;article <a href="/blog/integrer-nouveau-modele-ia-processus-existant.html">Comment intégrer un nouveau modèle d&rsquo;IA dans un process existant</a> détaille la démarche.</p>
+      <h3>Une automatisation qui réussit les tests est-elle fiable&nbsp;?</h3>
+      <p>Pas forcément, car les tests ne couvrent que les cas prévus. Les questions à se poser sont dans <a href="/blog/automatisation-ia-tests-passent-cas-imprevu.html">Vos tests passent&nbsp;: comment savoir si une automatisation IA ne cassera pas sur un cas imprévu</a>.</p>
+
+      <h2>À lire aussi</h2>
+      <ul>
+        <li><a href="/blog/automatisation-ia-quelle-part-reprise-a-la-main-comment-la-mesurer.html">Une automatisation IA tourne&nbsp;: quelle part de son travail faut-il encore reprendre à la main, et comment la mesurer&nbsp;?</a></li>
+        <li><a href="/blog/comment-savoir-si-une-ia-reussit-une-tache-repetitive-quels-cas-reunir.html">Comment savoir si une IA réussit une tâche répétitive&nbsp;: quels cas réunir avant de comparer des modèles&nbsp;?</a></li>
+        <li><a href="/blog/automatisation-ia-tests-passent-cas-imprevu.html">Vos tests passent&nbsp;: comment savoir si une automatisation IA ne cassera pas sur un cas imprévu&nbsp;?</a></li>
+        <li><a href="/blog/comment-savoir-ce-que-votre-agent-ia-a-vraiment-decide.html">Comment savoir ce que votre agent IA a vraiment décidé quand personne ne regarde&nbsp;?</a></li>
+      </ul>
+    </div>
+
+    <div class="fin-article">
+      <div>
+        <div class="mono">La suite</div>
+        <p>Une automatisation tourne chez vous et vous hésitez à relâcher la relecture&nbsp;? Appelez Amaury ou écrivez-lui au +33&nbsp;6&nbsp;79&nbsp;34&nbsp;13&nbsp;31 (WhatsApp)&nbsp;: en dix minutes, il vous dit quel taux d&rsquo;erreur fixer et combien d&rsquo;exécutions relever.</p>
+      </div>
+      <a class="btn" href="/rdv">Réserver 15 minutes &rarr;</a>
+    </div>
+
+  </article>
+</main>
+
+<footer class="pied">
+  <div class="wrap">
+    <div class="pied__grille">
+      <div>
+        <a class="marque" href="/">
+          <img class="marque__img marque__img--pied" src="/assets/img/logo-adas-group.png" alt="ADA&rsquo;S Group" width="506" height="240">
+        </a>
+        <p class="mono" style="margin-top:20px">Cabinet de conseil en organisation et méthodes</p>
+      </div>
+      <div>
+        <h4>Nous joindre</h4>
+        <ul>
+          <li><a href="/rdv">Réserver un cadrage gratuit</a></li>
+          <li><a href="https://wa.me/33679341331?text=Bonjour%20Amaury%2C%20je%20viens%20du%20site%20ada-s.com." target="_blank" rel="noopener">WhatsApp</a></li>
+          <li><a href="mailto:amaury.amal@ada-s.com">amaury.amal@ada-s.com</a></li>
+          <li><a href="tel:+33679341331">+33 6 79 34 13 31</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Découvrir</h4>
+        <ul>
+          <li><a href="/#programmes">Nos programmes</a></li>
+          <li><a href="/masterclass">Masterclass</a></li>
+          <li><a href="/#qui">Qui&nbsp;?</a></li>
+          <li><a href="/blog/">Blog</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Suivre notre fondateur</h4>
+        <ul>
+          <li><a href="https://amauryamal.substack.com" target="_blank" rel="noopener">Substack</a></li>
+          <li><a href="https://forceclub.app" target="_blank" rel="noopener">Force Club</a></li>
+          <li><a href="https://www.linkedin.com/in/amaury-amal/" target="_blank" rel="noopener">LinkedIn</a></li>
+          <li><a href="https://www.youtube.com/@Amaury_Amal" target="_blank" rel="noopener">YouTube</a></li>
+          <li><a href="https://www.instagram.com/amaury.amal/" target="_blank" rel="noopener">Instagram</a></li>
+          <li><a href="https://www.tiktok.com/@amaury.amal" target="_blank" rel="noopener">TikTok</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="pied__bas mono">
+      <span>ADA&rsquo;S Group &middot; SASU &middot; Genève &middot; CH-FR</span>
+      <span><a href="/mentions-legales.html">Mentions légales</a></span>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
