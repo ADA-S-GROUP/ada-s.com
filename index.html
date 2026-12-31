@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ADA's Group — Cabinet de conseil en organisation et méthodes</title>
+<title>ADA's Group · Cabinet de conseil en organisation et méthodes</title>
 <meta name="description" content="ADA&#39;s Group renforce les entreprises sur leurs projets opérationnels : structuration, intégration d&#39;outils et automatisations IA, de quelques jours à plusieurs mois.">
 <link rel="canonical" href="https://ada-s.com/">
 
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://ada-s.com/">
 <meta property="og:site_name" content="ADA's Group">
-<meta property="og:title" content="ADA's Group — Cabinet de conseil en organisation et méthodes">
+<meta property="og:title" content="ADA's Group · Cabinet de conseil en organisation et méthodes">
 <meta property="og:description" content="ADA&#39;s Group renforce les entreprises sur leurs projets opérationnels : structuration, intégration d&#39;outils et automatisations IA, de quelques jours à plusieurs mois.">
 <meta property="og:locale" content="fr_FR">
 <meta name="twitter:card" content="summary_large_image">
@@ -21,7 +21,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700&family=Inter:wght@400;500&family=JetBrains+Mono:wght@500&family=Playfair+Display:wght@500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/css/style.css?v=8">
+<link rel="stylesheet" href="/assets/css/style.css?v=9">
 <script src="/assets/js/analytics.js" defer></script>
 <script defer src="https://cloud.umami.is/script.js" data-website-id="8a2aaf87-7640-4e18-a8b9-bfd973abfbca" data-domains="ada-s.com"></script>
 
@@ -80,13 +80,25 @@
 
 <header class="entete">
   <div class="wrap entete__in">
+    <details class="menu">
+      <summary aria-label="Menu"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></summary>
+      <nav class="menu__liens" aria-label="Menu" onclick="this.parentElement.removeAttribute('open')">
+        <a href="/#programmes">Nos programmes</a>
+        <a class="menu__sous" href="/cerveau-d-entreprise">Cerveau d&rsquo;entreprise</a>
+        <a class="menu__sous" href="/ia-cabinet-comptable">Cabinets comptables</a>
+        <a class="menu__sous" href="/#programmes" aria-label="Tous les programmes">&hellip;</a>
+        <a href="/masterclass">Masterclass</a>
+        <a href="/blog/">Blog</a>
+      </nav>
+    </details>
     <a class="marque" href="/">
       <img class="marque__img" src="/assets/img/logo-adas-group.png" alt="ADA&rsquo;S Group" width="506" height="240">
     </a>
     <nav class="nav">
-      <a href="#programmes">Nos programmes</a>
+      <a href="/cerveau-d-entreprise">Cerveau d&rsquo;entreprise</a>
+      <a href="/#programmes">Nos programmes</a>
       <a href="/masterclass">Masterclass</a>
-      <a class="btn btn--rdv" href="/rdv" data-umami-event="rdv-entete"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><rect x="3" y="5" width="18" height="16"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span class="cta-long">Réserver un cadrage gratuit</span><span class="cta-court">Cadrage gratuit</span></a>
+      <a class="btn btn--rdv" href="/rdv" data-umami-event="rdv-entete"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><rect x="3" y="5" width="18" height="16"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span class="cta-long">Réserver 30 minutes</span><span class="cta-court">Réserver</span></a>
     </nav>
   </div>
 </header>
@@ -97,11 +109,40 @@
   <section class="hero hero--accueil">
     <div class="wrap">
       <p class="mono">Cabinet de conseil en organisation et méthodes</p>
-      <h1>Organisation de l&rsquo;information, de la méthode à l&rsquo;exécution.</h1>
-      <p class="hero__sous">Votre CRM, vos bases de données, vos tableaux de bord, les connexions entre vos outils, vos espaces de travail partagés et le contexte que lit votre IA. Issus du monde industriel, nous appliquons à ces flux d&rsquo;information les méthodes d&rsquo;optimisation des flux de pièces. Nous intégrons les outils, nous accompagnons vos équipes dans le changement et nous restons jusqu&rsquo;au résultat.</p>
+      <h1>Créez le cerveau de votre entreprise.</h1>
+      <p class="hero__sous">Vos connaissances, vos procédures et vos données, rangées pour que l&rsquo;IA fasse gagner du temps à toute l&rsquo;équipe. Nous le mettons en place avec votre équipe SI, en cadrant vos données sensibles.</p>
       <div class="hero__actions">
-        <a class="btn" href="#programmes">Voir nos programmes &darr;</a>
-        <a class="btn btn--ligne" href="/rdv">Réserver l&rsquo;appel de cadrage</a>
+        <a class="btn" href="/rdv">Réserver 30 minutes</a>
+        <a class="btn btn--ligne" href="/cerveau-d-entreprise#kit">Récupérer le kit gratuit</a>
+      </div>
+      <p class="hero__lien"><a href="/ia-cabinet-comptable">Pour les experts-comptables &rarr;</a></p>
+
+      <!-- Avant / après : illustration, données fictives. Ne pas présenter comme un résultat client. -->
+      <div class="duel">
+        <p class="duel__demande"><span class="mono">La même demande</span><strong>&laquo;&nbsp;Fais ma note de frais du mois dernier.&nbsp;&raquo;</strong></p>
+        <div class="duel__cote duel__cote--vierge">
+          <h2 class="mono">Une IA vierge</h2>
+          <ul class="duel__questions">
+            <li>Où sont vos justificatifs&nbsp;?</li>
+            <li>Quel modèle utilise votre entreprise&nbsp;?</li>
+            <li>Quelles dépenses sont remboursées&nbsp;?</li>
+            <li>Où faut-il ranger le document&nbsp;?</li>
+          </ul>
+        </div>
+        <div class="duel__cote duel__cote--branchee">
+          <h2 class="mono">L&rsquo;IA branchée sur votre cerveau d&rsquo;entreprise</h2>
+          <div class="note">
+            <div class="note__tete"><strong>Note de frais</strong><span class="mono">Novembre</span></div>
+            <dl class="note__lignes">
+              <div><dt>Train, aller-retour</dt><dd>94,00&nbsp;&euro;</dd></div>
+              <div><dt>Hôtel, une nuit</dt><dd>112,00&nbsp;&euro;</dd></div>
+              <div><dt>Repas client</dt><dd>46,50&nbsp;&euro;</dd></div>
+              <div class="note__total"><dt>Total</dt><dd>252,50&nbsp;&euro;</dd></div>
+            </dl>
+            <p class="note__etat">Prête à signer, rangée dans Comptabilité.</p>
+          </div>
+        </div>
+        <p class="duel__legende">Illustration, données fictives.</p>
       </div>
     </div>
     <div class="wrap hero__graduee"><div class="graduee"></div></div>
@@ -152,7 +193,7 @@
           <p class="qui__role mono">Ingénieur process &amp; automatisation IA</p>
           <p>Ce qui me fait avancer, c&rsquo;est de voir des projets ambitieux prendre forme, et d&rsquo;y contribuer. Mon rôle&nbsp;: faire en sorte que l&rsquo;organisation suive, pour que ce qui a été imaginé fonctionne vraiment, et dans la durée.</p>
           <p>Ingénieur de formation (mécanique, puis procédés industriels et logistique), j&rsquo;ai piloté les stocks et la logistique France chez AB InBev avant de lancer ADA&rsquo;s Group en 2025. J&rsquo;applique aux flux d&rsquo;information les méthodes qui optimisent les flux de pièces.</p>
-          <p>Basé près de Genève, j&rsquo;interviens sur site comme à distance, partout en Europe.</p>
+          <p>Basé aux Rousses, dans le Jura, près de Genève, j&rsquo;interviens sur site comme à distance, partout en Europe.</p>
 
           <div class="vignettes">
             <div class="vignette coins">
@@ -180,65 +221,55 @@
   <section class="section" id="programmes">
     <div class="wrap">
       <div class="section__tag mono"><span>04</span><span>Nos programmes</span></div>
-      <p class="intro">Chaque programme répond à un problème qu&rsquo;on rencontre en boucle. Prenez le vôtre.</p>
+      <p class="intro">Chaque programme répond à un problème que nous rencontrons en boucle. Prenez le vôtre.</p>
 
       <article class="carte carte--phare">
-        <div class="carte__tete">
-          <span class="etiquette etiquette--pleine">Programme phare</span>
-          <span class="mono" style="color:var(--acier-400)">Expertise comptable &middot; commissariat aux comptes</span>
+        <div class="carte__nom">Cerveau d&rsquo;entreprise</div>
+        <h3>Créez le cerveau de votre entreprise, pour que l&rsquo;IA prenne les décisions que vous auriez prises.</h3>
+        <p>Des tâches que n&rsquo;importe qui peut reprendre, une IA qui ne repart pas de zéro, des règles claires sur qui modifie quoi et quand, une seule version de chaque information.</p>
+        <div class="carte__pied">
+          <a class="btn" href="/cerveau-d-entreprise">En savoir plus &rarr;</a>
+          <a class="btn btn--ligne" href="/cerveau-d-entreprise#kit">Récupérer le kit gratuit</a>
         </div>
+      </article>
+
+      <article class="carte carte--second">
+        <div class="mono">Expertise comptable &middot; commissariat aux comptes</div>
         <div class="carte__nom">Cabinets d&rsquo;expertise comptable</div>
         <h3>L&rsquo;IA dans tout le cabinet, pas seulement chez les associés.</h3>
         <p>Un cadre pour le secret professionnel, des procédures partagées par toute l&rsquo;équipe, et la rentabilité de chaque dossier enfin visible, en production comptable comme sur les mandats de commissariat aux comptes.</p>
         <div class="carte__pied">
-          <a class="btn" href="/ia-cabinet-comptable">En savoir plus &rarr;</a>
+          <a class="btn btn--ligne" href="/ia-cabinet-comptable">En savoir plus &rarr;</a>
           <a class="btn btn--ligne" href="/rdv">Réserver 30 minutes</a>
         </div>
       </article>
 
-      <div class="offres offres--petites">
+      <article class="carte carte--second">
+        <div class="mono">Expert officiel Attio</div>
+        <div class="carte__nom">Experts</div>
+        <h3>Les outils que nous intégrons chez vous.</h3>
+        <p>CRM, automatisations, IA, collaboration&nbsp;: nous partons de vos besoins et nous intégrons l&rsquo;outil dans votre façon de travailler.</p>
+        <div class="carte__pied">
+          <a class="btn btn--ligne" href="/experts/">Découvrir &rarr;</a>
+        </div>
+      </article>
 
-        <article class="carte coins">
-          <div class="mono">Pour les PME</div>
-          <div class="carte__nom">Next</div>
-          <h3>Un poste vacant n&rsquo;est pas un trou à combler. C&rsquo;est l&rsquo;occasion de repenser l&rsquo;équipe.</h3>
-          <p>On prend le poste avant le titulaire, et on construit dessus votre premier pilote d&rsquo;opérations IA.</p>
-          <div class="carte__pied">
-            <a class="btn btn--ligne" href="/next">Découvrir &rarr;</a>
-          </div>
-        </article>
-
-        <article class="carte coins">
-          <div class="mono">Pour les PME</div>
-          <div class="carte__nom">Experts</div>
-          <h3>Les outils qu&rsquo;on intègre chez vous.</h3>
-          <p>CRM, automatisations, IA, collaboration&nbsp;: on comprend l&rsquo;outil, on comprend vos besoins, et on intègre l&rsquo;un chez l&rsquo;autre.</p>
-          <div class="carte__outils mono">Expert officiel Attio</div>
-          <div class="carte__pied">
-            <a class="btn btn--ligne" href="/experts/">Découvrir &rarr;</a>
-          </div>
-        </article>
-
-        <article class="carte coins">
-          <div class="mono">Pour les start-ups</div>
-          <div class="carte__nom">First</div>
-          <h3>Votre prochaine opération, tenue sans recruter.</h3>
-          <p>Un engagement public et daté que votre effectif ne peut pas absorber.</p>
-          <div class="carte__pied">
-            <a class="btn btn--ligne" href="/first">Découvrir &rarr;</a>
-          </div>
-        </article>
-
-        <article class="carte coins">
-          <div class="mono">Pour les start-ups</div>
-          <div class="carte__nom">Board Pack</div>
-          <h3>Générez votre reporting investisseur en un clic.</h3>
-          <p>Répondre à la question de votre board ne devrait pas vous prendre la semaine.</p>
-          <div class="carte__pied">
-            <a class="btn btn--ligne" href="/board-pack">Découvrir &rarr;</a>
-          </div>
-        </article>
-
+      <div class="autres">
+        <a class="autre" href="/next">
+          <span class="autre__nom">Next</span>
+          <span class="autre__texte">Un poste vacant n&rsquo;est pas un trou à combler. C&rsquo;est l&rsquo;occasion de repenser l&rsquo;équipe.</span>
+          <span class="mono">Pour les PME &rarr;</span>
+        </a>
+        <a class="autre" href="/first">
+          <span class="autre__nom">First</span>
+          <span class="autre__texte">Votre prochaine opération, tenue sans recruter.</span>
+          <span class="mono">Pour les start-ups &rarr;</span>
+        </a>
+        <a class="autre" href="/board-pack">
+          <span class="autre__nom">Board Pack</span>
+          <span class="autre__texte">Générez votre reporting investisseur en un clic.</span>
+          <span class="mono">Pour les start-ups &rarr;</span>
+        </a>
       </div>
     </div>
   </section>
@@ -300,10 +331,10 @@
   <section class="section" id="cta">
     <div class="wrap">
       <div class="cta">
-        <div class="mono" style="color:var(--acier-400)">Prendre rendez-vous</div>
+        <div class="mono" style="color:var(--acier-400)">30 minutes</div>
         <h2>Un projet que vos équipes n&rsquo;ont pas la capacité de porter&nbsp;?</h2>
         <p>30 minutes pour le cadrer ensemble et vous dire si nous sommes le bon interlocuteur.</p>
-        <a class="btn" href="/rdv">Réserver l&rsquo;appel de cadrage &rarr;</a>
+        <a class="btn" href="/rdv">Réserver 30 minutes &rarr;</a>
       </div>
     </div>
   </section>
@@ -322,7 +353,7 @@
       <div>
         <h4>Nous joindre</h4>
         <ul>
-          <li><a href="/rdv">Réserver un cadrage gratuit</a></li>
+          <li><a href="/rdv">Réserver 30 minutes</a></li>
           <li><a href="https://wa.me/33679341331?text=Bonjour%20Amaury%2C%20je%20viens%20du%20site%20ada-s.com." target="_blank" rel="noopener">WhatsApp</a></li>
           <li><a href="mailto:amaury.amal@ada-s.com">amaury.amal@ada-s.com</a></li>
           <li><a href="tel:+33679341331">+33 6 79 34 13 31</a></li>
@@ -331,9 +362,10 @@
       <div>
         <h4>Découvrir</h4>
         <ul>
-          <li><a href="#programmes">Nos programmes</a></li>
+          <li><a href="/cerveau-d-entreprise">Cerveau d&rsquo;entreprise</a></li>
+          <li><a href="/#programmes">Nos programmes</a></li>
           <li><a href="/masterclass">Masterclass</a></li>
-          <li><a href="#qui">Qui&nbsp;?</a></li>
+          <li><a href="/#qui">Qui&nbsp;?</a></li>
           <li><a href="/blog/">Blog</a></li>
         </ul>
       </div>
@@ -350,7 +382,7 @@
       </div>
     </div>
     <div class="pied__bas mono">
-      <span>ADA&rsquo;S Group &middot; SASU &middot; Genève &middot; CH-FR</span>
+      <span>ADA&rsquo;S Group &middot; SASU &middot; Les Rousses (Jura), près de Genève</span>
       <span><a href="/mentions-legales.html">Mentions légales</a></span>
     </div>
   </div>

@@ -11,7 +11,8 @@ Le blog est le second point d'entrée : quelqu'un arrive par un article depuis G
 ## Arborescence
 
 ```
-index.html               Accueil : Hook, Différenciants, Qui ?, Nos programmes (Cabinets d'expertise comptable en programme phare), Guides, CTA
+index.html               Accueil : Hook, Différenciants, Qui ?, Nos programmes (Cerveau d'entreprise en premier, puis Cabinets d'expertise comptable), Guides, CTA
+cerveau-d-entreprise.html Page programme Cerveau d'entreprise, servie sur /cerveau-d-entreprise (kit gratuit, formulaire `kit-cerveau`, deux formules)
 board-pack.html          Page programme Board Pack, servie sur /board-pack (URL propres Netlify)
 first.html               Page programme First, servie sur /first
 next.html                Page programme Next, servie sur /next (formulaire d'analyse d'offre)
@@ -62,7 +63,7 @@ Après une modification de `assets/css/style.css`, incrémenter `?v=` dans toute
 
 ## Capture d'email
 
-Deux formulaires : `ressource-<slug>` (articles) et `analyse-offre` (page Next : email, offre collée, contexte facultatif). Les soumissions arrivent dans l'onglet Forms de Netlify. Pour être prévenu à chaque offre, ajouter une notification email sur le formulaire `analyse-offre` (Site configuration > Forms > Form notifications).
+Formulaires principaux : `kit-cerveau` (pages Cerveau d'entreprise et Masterclass, distinguées par le champ `origine`, envoi du kit à la main), `ressource-<slug>` (articles) et `analyse-offre` (page Next : email, offre collée, contexte facultatif). Les soumissions arrivent dans l'onglet Forms de Netlify. Pour être prévenu à chaque offre, ajouter une notification email sur le formulaire `analyse-offre` (Site configuration > Forms > Form notifications).
 
 Netlify Forms. Rien à installer : l'attribut `data-netlify="true"` suffit, Netlify détecte le formulaire au déploiement. Les soumissions arrivent dans l'onglet Forms du site. Le champ `societe` est un piège à robots, il doit rester invisible.
 

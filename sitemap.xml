@@ -2,37 +2,42 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://ada-s.com/</loc>
-    <lastmod>2026-11-01</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <priority>1.0</priority>
   </url>
   <url>
+    <loc>https://ada-s.com/cerveau-d-entreprise</loc>
+    <lastmod>2026-12-31</lastmod>
+    <priority>0.9</priority>
+  </url>
+  <url>
     <loc>https://ada-s.com/board-pack</loc>
-    <lastmod>2026-09-30</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://ada-s.com/first</loc>
-    <lastmod>2026-09-30</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://ada-s.com/next</loc>
-    <lastmod>2026-09-30</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://ada-s.com/experts/</loc>
-    <lastmod>2026-12-18</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://ada-s.com/experts/attio</loc>
-    <lastmod>2026-11-01</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://ada-s.com/masterclass</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
@@ -305,12 +310,12 @@
   </url>
   <url>
     <loc>https://ada-s.com/ia-cabinet-comptable</loc>
-    <lastmod>2026-12-18</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://ada-s.com/notre-pratique-de-claude</loc>
-    <lastmod>2026-12-18</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
@@ -321,6 +326,31 @@
   <url>
     <loc>https://ada-s.com/blog/ranger-procedures-entreprise-ia-retrouve-la-bonne.html</loc>
     <lastmod>2026-12-26</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://ada-s.com/blog/que-faire-d-un-agent-ia-deja-deploye-sans-regles-ecrites.html</loc>
+    <lastmod>2026-12-28</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://ada-s.com/blog/un-agent-ia-unique-coute-t-il-toujours-moins-cher-qu-une-equipe-d-agents.html</loc>
+    <lastmod>2026-12-29</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://ada-s.com/blog/combien-d-executions-observer-avant-de-faire-confiance-automatisation-ia.html</loc>
+    <lastmod>2026-12-30</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://ada-s.com/blog/ruptures-de-stock-mauvaise-prevision-ou-autre-cause.html</loc>
+    <lastmod>2026-12-31</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://ada-s.com/blog/passer-de-claude-pro-a-claude-team.html</loc>
+    <lastmod>2026-12-31</lastmod>
     <priority>0.7</priority>
   </url>
 </urlset>

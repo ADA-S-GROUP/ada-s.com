@@ -23,6 +23,12 @@
   to = "/rdv"
   status = 301
 
+# Adresse courte à dicter au téléphone.
+[[redirects]]
+  from = "/comptables"
+  to = "/ia-cabinet-comptable"
+  status = 301
+
 # Board Pack, First, Next et Experts vivent sur ce site (board-pack.html, first.html, next.html, experts/), sans redirection.
 
 # --- En-tetes ---
