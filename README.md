@@ -63,7 +63,7 @@ Après une modification de `assets/css/style.css`, incrémenter `?v=` dans toute
 
 ## Capture d'email
 
-Formulaires principaux : `kit-cerveau` (page Cerveau d'entreprise, envoi du kit à la main), `ressource-<slug>` (articles) et `analyse-offre` (page Next : email, offre collée, contexte facultatif). Les soumissions arrivent dans l'onglet Forms de Netlify. Pour être prévenu à chaque offre, ajouter une notification email sur le formulaire `analyse-offre` (Site configuration > Forms > Form notifications).
+Formulaires principaux : `kit-cerveau` (pages Cerveau d'entreprise et Masterclass, distinguées par le champ `origine`, envoi du kit à la main), `ressource-<slug>` (articles) et `analyse-offre` (page Next : email, offre collée, contexte facultatif). Les soumissions arrivent dans l'onglet Forms de Netlify. Pour être prévenu à chaque offre, ajouter une notification email sur le formulaire `analyse-offre` (Site configuration > Forms > Form notifications).
 
 Netlify Forms. Rien à installer : l'attribut `data-netlify="true"` suffit, Netlify détecte le formulaire au déploiement. Les soumissions arrivent dans l'onglet Forms du site. Le champ `societe` est un piège à robots, il doit rester invisible.
 
