@@ -823,3 +823,11 @@ a.carte:hover{ border-color:var(--encre); }
 /* Liste dans une étape ou une formule */
 .liste{ list-style:none; margin:8px 0 0; padding:0; max-width:64ch; }
 .liste li{ padding:10px 0; border-top:1px solid var(--acier-100); font-size:16px; line-height:1.5; color:var(--acier-700); }
+
+/* Accueil : programmes secondaires, en lignes */
+.autres{ margin-top:32px; }
+.autre{ display:grid; grid-template-columns:140px 1fr auto; gap:24px; align-items:baseline; padding:14px 0; border-top:1px solid var(--acier-200); text-decoration:none; color:var(--acier-700); font-size:15px; }
+.autre:last-child{ border-bottom:1px solid var(--acier-200); }
+.autre:hover{ color:var(--encre); border-color:var(--encre); }
+.autre__nom{ font-weight:500; color:var(--encre); }
+@media (max-width:760px){ .autre{ grid-template-columns:1fr; gap:4px; } }
