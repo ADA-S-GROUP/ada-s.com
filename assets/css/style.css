@@ -817,6 +817,7 @@ a.carte:hover{ border-color:var(--encre); }
   .menu__liens{ position:absolute; top:100%; left:0; right:0; padding:8px var(--gouttiere) 16px; background:var(--papier); border-bottom:1px solid var(--encre); }
   .menu__liens a{ display:block; padding:14px 0; border-top:1px solid var(--acier-200); font-size:17px; font-weight:500; text-decoration:none; color:var(--encre); }
   .menu__liens a:first-child{ border-top:0; }
+  .menu__liens .menu__sous{ padding:12px 0 12px 20px; border-top:0; font-size:16px; font-weight:400; color:var(--acier-700); opacity:.8; }
 }
 
 /* Liste dans une étape ou une formule */

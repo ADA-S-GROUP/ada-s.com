@@ -44,9 +44,10 @@
     <details class="menu">
       <summary aria-label="Menu"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></summary>
       <nav class="menu__liens" aria-label="Menu" onclick="this.parentElement.removeAttribute('open')">
-        <a href="/cerveau-d-entreprise">Cerveau d&rsquo;entreprise</a>
-        <a href="/ia-cabinet-comptable">Cabinets comptables</a>
         <a href="/#programmes">Nos programmes</a>
+        <a class="menu__sous" href="/cerveau-d-entreprise">Cerveau d&rsquo;entreprise</a>
+        <a class="menu__sous" href="/ia-cabinet-comptable">Cabinets comptables</a>
+        <a class="menu__sous" href="/#programmes" aria-label="Tous les programmes">&hellip;</a>
         <a href="/masterclass">Masterclass</a>
         <a href="/blog/">Blog</a>
       </nav>
@@ -102,6 +103,7 @@
           <p>Vos connaissances et vos procédures ne sont enfermées nulle part.</p>
         </div>
       </div>
+      <p class="intro" style="margin-top:32px">Cette page décrit la manière dont nous utilisons Claude. La méthode se transpose à d&rsquo;autres outils, comme ChatGPT ou Open WebUI, avec les particularités de chacun&nbsp;: vos fichiers, eux, ne changent pas.</p>
       <p style="margin-top:24px"><a class="btn btn--ligne" href="/masterclass">Voir la masterclass &rarr;</a></p>
     </div>
   </section>
@@ -109,11 +111,11 @@
   <!-- 3 · SHAREPOINT -->
   <section class="section" id="contexte">
     <div class="wrap">
-      <div class="section__tag mono"><span>02</span><span>SharePoint, la base de contexte</span></div>
+      <div class="section__tag mono"><span>02</span><span>Votre cloud, la base de contexte</span></div>
       <h2 class="titre-section">Tout le contexte vit dans le stockage partagé.</h2>
       <div class="colonnes">
-        <p>Chez nous, c&rsquo;est SharePoint&nbsp;; chez un client sur Google, c&rsquo;est un Drive partagé. Rien ne reste dans un skill, un chat ou une tâche planifiée&nbsp;: ils lisent et écrivent dans SharePoint, ils ne stockent rien.</p>
-        <p>À la racine, un <code>CLAUDE.md</code> donne les règles et la façon de lire l&rsquo;arborescence, un <code>INDEX.md</code> dit où se trouve chaque procédure. L&rsquo;IA d&rsquo;un nouveau collaborateur, vierge de tout historique, s&rsquo;y retrouve tout de suite. Les procédures vivent dans un handbook, les documents qu&rsquo;elles produisent dans le dossier du département.</p>
+        <p>Chez nous, c&rsquo;est SharePoint. Chez vous, ce peut être Google Drive, OneDrive ou Dropbox&nbsp;: le principe reste le même. Rien ne reste dans un skill, une conversation ou une tâche planifiée&nbsp;: ils lisent et écrivent dans votre cloud, ils ne gardent rien.</p>
+        <p>À la racine, un <code>CLAUDE.md</code> donne les règles et la façon de lire l&rsquo;arborescence, un <code>INDEX.md</code> dit où se trouve chaque procédure. L&rsquo;IA d&rsquo;un nouveau collaborateur, vierge de tout historique, s&rsquo;y retrouve tout de suite. Les procédures vivent dans le manuel de l&rsquo;entreprise, les documents qu&rsquo;elles produisent dans le dossier du département.</p>
         <p>Les droits de chaque rôle sur le stockage s&rsquo;appliquent à l&rsquo;IA, puisqu&rsquo;elle agit avec les droits de l&rsquo;utilisateur&nbsp;: la direction écrit le contexte de l&rsquo;organisation, les équipes le lisent.</p>
       </div>
       <div class="liste-articles" style="margin-top:32px">
@@ -145,14 +147,14 @@
         <div class="barreau">
           <div class="mono">Skill</div>
           <div>
-            <h3>Un aiguillage, pas un stock.</h3>
-            <p><strong>Votre demande déclenche le skill, qui renvoie vers une seule procédure.</strong> C&rsquo;est la procédure, rangée dans SharePoint, qui liste les fichiers à lire et les étapes. Avec Claude Team, les skills sont partagés à toute l&rsquo;organisation&nbsp;: chacun appelle les mêmes procédures.</p>
+            <h3>Le skill oriente, la procédure explique.</h3>
+            <p><strong>Votre demande déclenche le skill, qui ouvre la bonne procédure.</strong> Il ne la recopie pas&nbsp;: la procédure reste un fichier rangé dans votre cloud, avec les documents à lire et les étapes à suivre. Avec Claude Team, les skills sont partagés à toute l&rsquo;organisation&nbsp;: chacun appelle les mêmes procédures.</p>
           </div>
         </div>
         <div class="barreau">
           <div class="mono">Tâche planifiée</div>
           <div>
-            <h3>Le même chat, à heure fixe.</h3>
+            <h3>La même demande, à heure fixe.</h3>
             <p><strong>Dans le cloud, elle tourne même ordinateur éteint.</strong> Nous la lançons en local quand l&rsquo;IA doit agir dans le navigateur. Son prompt tient en un paragraphe&nbsp;: où se trouve la procédure et, le cas échéant, quel agent l&rsquo;utilise. Exemple&nbsp;: le brief du matin, qui ordonne la journée et met à jour le tableau de bord.</p>
           </div>
         </div>
@@ -185,21 +187,22 @@
     <div class="wrap">
       <div class="section__tag mono"><span>04</span><span>Le passage de Pro à Team</span></div>
       <h2 class="titre-section">Nous l&rsquo;avons fait en décembre 2026. Les tâches tournent.</h2>
-      <p class="intro">D&rsquo;un abonnement Claude Pro personnel à un plan Claude Team sur notre tenant Microsoft. La difficulté n&rsquo;est pas technique&nbsp;: c&rsquo;est de retrouver les mêmes habitudes et les mêmes résultats sur le nouveau compte.</p>
+      <p class="intro">D&rsquo;un abonnement Claude Pro personnel à un plan Claude Team, dans notre environnement Microsoft 365. La démarche est la même avec Google Workspace. La difficulté n&rsquo;est pas technique&nbsp;: c&rsquo;est de retrouver les mêmes habitudes et les mêmes résultats sur le nouveau compte.</p>
 
+      <h3 style="font-size:22px;margin:0 0 16px">Trois raisons de passer à Team</h3>
       <div class="triptyque">
         <div class="bloc coins">
-          <div class="bloc__num mono">Cas 01</div>
+          <div class="bloc__num mono">Raison 01</div>
           <h3>Le test devient un déploiement.</h3>
           <p>Pro vous a permis de tester&nbsp;; maintenant, vous déployez dans l&rsquo;équipe.</p>
         </div>
         <div class="bloc coins">
-          <div class="bloc__num mono">Cas 02</div>
+          <div class="bloc__num mono">Raison 02</div>
           <h3>Le besoin de sécurité.</h3>
           <p>Vous passez sur Team pour avoir le DPA, et être mieux couvert sur les données manipulées.</p>
         </div>
         <div class="bloc coins">
-          <div class="bloc__num mono">Cas 03</div>
+          <div class="bloc__num mono">Raison 03</div>
           <h3>La croissance.</h3>
           <p>Vous avez démarré seul ou à deux, et l&rsquo;entreprise grandit.</p>
         </div>
@@ -207,7 +210,14 @@
 
       <div style="margin-top:40px">
         <h3 style="font-size:22px">Ce que nous avons retenu</h3>
-        <p style="color:var(--acier-700);font-size:16px;line-height:1.65;margin:16px 0 0">Garder Pro et Team en parallèle un mois. Travailler avec deux fenêtres, dont une en navigation privée. Prévoir un compte dédié aux automatisations, qui porte ce qui sert à toute l&rsquo;organisation. Puis, dans l&rsquo;ordre&nbsp;: la mémoire (retranscrite au bon endroit, pas importée telle quelle), les artefacts, le connecteur Microsoft 365, les tâches planifiées cloud, les skills partagés à l&rsquo;organisation, les autres connecteurs, la bascule de Claude Desktop, les tâches planifiées locales, et une seconde passe sur la mémoire.</p>
+        <p style="color:var(--acier-700);font-size:16px;line-height:1.65;margin:16px 0 0">Gardez les deux abonnements en parallèle pendant un mois. Les skills, les connecteurs et les tâches planifiées sont à remettre en place sur le nouveau compte&nbsp;: quand les procédures sont rangées dans votre cloud, il suffit d&rsquo;y renvoyer.</p>
+      </div>
+      <div class="liste-articles" style="margin-top:32px">
+        <a class="ligne-article" href="/blog/passer-de-claude-pro-a-claude-team.html">
+          <div class="mono">Article</div>
+          <div><h3>Comment passer de Claude Pro à Claude Team sans perdre son travail&nbsp;?</h3></div>
+          <div class="mono">Lire &rarr;</div>
+        </a>
       </div>
     </div>
   </section>
